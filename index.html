@@ -648,6 +648,12 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 .lk8 a.lk:not([href]) .ar{display:none}
 .lk8 a.lk:not([href]):hover{background:var(--crema-2);color:var(--petroleo);transform:none}
 .lk8 a.lk:not([href]):hover .rot{color:var(--rosa)}
+
+/* v18: Va y viene se arma en 3D */
+.preg.live3d{background:var(--crema-2);border-radius:clamp(12px,1.25vw,24px)}
+.preg.live3d img{display:none}
+.vyv-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
+#pregunta:has(.live3d){height:340vh}
 </style>
 
 <main>
@@ -966,6 +972,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 <script src="js/crayon.js"></script>
 <script src="js/glue.js"></script>
 <script type="module" src="js/sym3d.js"></script>
+<script type="module" src="js/vyv3d.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1017,7 +1024,7 @@ function frame(){
   { const p=prog($('#vscene')); const a=ease(map(p,.05,.7)); const vf=$('#vframe'); const c8=$('#vframe').parentElement.clientWidth;
     vf.style.width=`calc(${lerp(1,0,a)} * (var(--col)*8 + var(--g)*7) + ${a*100}vw)`; }
   /* PREGUNTA: la foto se acerca y sube el cartel amarillo */
-  { const p=prog($('#pregunta')); $('#qMk').classList.toggle('in',p>.35); $('#pregImg').style.transform=`scale(${lerp(1.22,1,ease(map(p,0,.6)))})`; $('#pregBox').style.transform=`translateY(${lerp(105,0,ease(map(p,.12,.45)))}%)`; }
+  { const p=prog($('#pregunta')); const L3=$('#preg').classList.contains('live3d'); $('#qMk').classList.toggle('in',p>(L3?.75:.35)); $('#pregImg').style.transform=`scale(${lerp(1.22,1,ease(map(p,0,.6)))})`; $('#pregBox').style.transform=`translateY(${lerp(105,0,L3?ease(map(p,.62,.86)):ease(map(p,.12,.45)))}%)`; }
   /* USUARIOS: los bichos flotan */
   $$('.act .ab').forEach((b,i)=>{const p=inview(b); b.style.transform=`translateY(${lerp(60,-30,p)}px) rotate(${(p-.5)*(i?-16:16)}deg)`;});
   /* CAMINO horizontal */
