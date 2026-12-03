@@ -633,6 +633,14 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 .sym-cell.live img{opacity:0}
 .sym-cell figcaption b{font-weight:500;color:var(--rosa)}
 @media (max-width:900px){.valor .it:nth-child(n){grid-column:1/-1}.sym-cell{grid-column:span 6}}
+
+/* v16: sin líneas separadoras, web fija, sin fondo en "Vení a jugar" */
+.hd::before,.ch::before{display:none}
+.st,.valor .it,.saw,.lk,.esc-sz,#sen4 .sticky,.cond4 .c:nth-child(n+3){border-top:0}
+.web-scene{height:340vh;position:relative}
+.web-scene #web{position:sticky;top:0;height:100vh;align-content:center}
+.web-scene .browser{height:min(78vh,calc(100vh - 120px))}
+.pill{background:none;color:var(--rosa);padding:0;border-radius:0}
 </style>
 
 <main>
@@ -817,10 +825,10 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
         <div class="phone"><img src="img/app2_ficha.jpg" alt="App: ficha del juego Gira gira"></div>
       </div>
     </div>
-    <div class="grid blk saw" id="web">
+    <div class="web-scene" id="webScene"><div class="grid blk saw" id="web">
       <div class="saw-t"><span class="rot">03 · Web</span><h3 class="t-l">Entender para acompañar.</h3><p class="body">Soporte informativo y educativo para adultos: qué es el juego libre y el reglado, qué aporta cada juego y por qué la ciudad y los recorridos amplían el juego.</p></div>
       <div class="browser"><div class="bar"><i></i><i></i><i></i><span>jugando.ar</span></div><div class="view"><img src="img/web2.jpg" alt="Web de jugando: Cada paso una nueva oportunidad para jugar, los 18 juegos, el color y qué es jugar" id="webimg"></div></div>
-    </div>
+    </div></div>
   </div>
 </section>
 
@@ -1027,7 +1035,7 @@ function frame(){
   /* APP: las pantallas suben escalonadas */
   { const a=ease(map(inview($('#phones')),.05,.55)); $$('#phones .phone').forEach((ph,i)=>{ph.style.transform=`translateY(${lerp(160+i*50,[0,56,16,72][i],a)}px) rotate(${lerp([-6,4,-3,5][i],0,a)}deg)`;}); }
   /* WEB: la página corre dentro del navegador */
-  { const im=$('#webimg'); const vh=im.parentElement.offsetHeight; im.style.transform=`translateY(${-(im.offsetHeight-vh)*ease(map(inview(im.parentElement),.2,.85))}px)`; }
+  { const im=$('#webimg'); const vh=im.parentElement.offsetHeight; im.style.transform=`translateY(${-(im.offsetHeight-vh)*map(prog($('#webScene')),.06,.94)}px)`; }
   /* PALETA */
   $$('#paleta .sw').forEach((d,i)=>{const p=inview($('#paleta')); d.style.transform=`translateY(${lerp(60,0,ease(map(p,.05+i*.03,.35+i*.03)))}%)`;});
   /* BICHOS: saltan de a uno */
