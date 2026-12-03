@@ -9,7 +9,7 @@ window.JG_HERO=JGv.street($('#heroStreet'),{seed:5,start:30,gap:110,tgap:150,wal
 $('#heroStreet').setAttribute('preserveAspectRatio','xMidYMax meet');
 const SAY={spin:'¡A girar!',hop:'¡Saltá!',wave:'¡Escuchá!',shine:'¡Mirá!',slide:'¡Deslizá la bolita!',xo:'¡Tres en línea!'};
 const tr=$('#camTramos'); let tramoEls=[];
-window.JG_CAM=JGv.street($('#camSvg'),{seed:21,start:40,gap:200,tgap:420,casa:true,escuela:true,walker:true,names:true,tramoLabels:false,branch:{after:6},tramos:[
+window.JG_CAM=JGv.street($('#camSvg'),{seed:21,start:40,gap:200,tgap:420,casa:true,escuela:true,walker:true,names:true,tramoLabels:false,tramos:[
   {name:'Pared',kind:'pared',j:[{id:'18',t:'E',h:180,lift:220,act:'slide',n:'Por acá pasa',ctx:'pared'},{id:'10',t:'S',h:204,lift:170,act:'wave',n:'Toca toca',ctx:'pared'},{id:'03',t:'F',h:396,act:'hop',n:'A ver si llego',ctx:'pared'},{id:'16',t:'E',h:190,lift:120,act:'spin',n:'Dale color',ctx:'pared'}]},
   {name:'Reja',kind:'reja',j:[{id:'06',t:'E',h:264,act:'spin',n:'Gira gira',ctx:'reja'},{id:'05',t:'E',h:300,act:'spin',n:'Dalo vuelta',ctx:'reja'}]},
   {name:'Ochava',kind:'ochava',j:[{id:'04',t:'S',h:180,lift:120,act:'wave',n:'¿Me escuchás?',ctx:'ochava'},{id:'15',t:'F',h:264,act:'hop',n:'Trepa trepa',ctx:'ochava'}]},

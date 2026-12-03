@@ -654,6 +654,13 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 .preg.live3d img{display:none}
 .vyv-cv{position:absolute;inset:0;width:100%;height:100%;display:block}
 #pregunta:has(.live3d){height:340vh}
+
+/* v19: app = un celular apagado que se prende y se abre en 4 */
+.app-scene{height:300vh;position:relative}
+.app-scene #app{position:sticky;top:0;height:100vh;align-content:center}
+#phones{position:relative}
+.phone .off{position:absolute;inset:0;background:linear-gradient(150deg,#123a4a 0%,#0b2a36 55%,#07202a 100%);pointer-events:none}
+.phone .off::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(254,247,236,.08) 48%,transparent 56%)}
 </style>
 
 <main>
@@ -829,15 +836,15 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
     </div>
   </div>
   <div class="wrap">
-    <div class="grid blk saw" id="app">
+    <div class="app-scene" id="appScene"><div class="grid blk saw" id="app">
       <div class="saw-t"><span class="rot">02 · App</span><h3 class="t-l">Antes de salir.</h3><p class="body">Desde el destino, la app muestra los juegos del camino y deja elegir el recorrido según la preferencia: por tipo de juego o por distancia. Anticipa el recorrido y cuenta qué aporta cada juego.</p></div>
       <div class="phones4" id="phones">
-        <div class="phone"><img src="img/app2_inicio.jpg" alt="App: mapa del barrio con los juegos y la Plaza Jugando"></div>
+        <div class="phone"><img src="img/app2_inicio.jpg" alt="App: mapa del barrio con los juegos y la Plaza Jugando"><span class="off" aria-hidden="true"></span></div>
         <div class="phone"><img src="img/app2_explorar.jpg" alt="App: explorar juegos por tipología"></div>
         <div class="phone"><img src="img/app2_recorrido.jpg" alt="App: recorrido por Ayacucho con 4 juegos"></div>
         <div class="phone"><img src="img/app2_ficha.jpg" alt="App: ficha del juego Gira gira"></div>
       </div>
-    </div>
+    </div></div>
     <div class="web-scene" id="webScene"><div class="grid blk saw" id="web">
       <div class="saw-t"><span class="rot">03 · Web</span><h3 class="t-l">Entender para acompañar.</h3><p class="body">Soporte informativo y educativo para adultos: qué es el juego libre y el reglado, qué aporta cada juego y por qué la ciudad y los recorridos amplían el juego.</p></div>
       <div class="browser"><div class="bar"><i></i><i></i><i></i><span>jugando.ar</span></div><div class="view"><img src="img/web2.jpg" alt="Web de jugando: Cada paso una nueva oportunidad para jugar, los 18 juegos, el color y qué es jugar" id="webimg"></div></div>
@@ -1045,7 +1052,10 @@ function frame(){
   { const p=prog($('#sen4')); const k=p*4; $$('#senStack .sp').forEach((f,i)=>{ if(!i){f.style.transform=`scale(${lerp(1,.96,clamp(k-1))})`;return;} const a=ease(clamp(k-i+.35)); f.style.transform=`translateY(${(1-a)*110}%) rotate(${(1-a)*(i%2?4:-4)}deg) scale(${lerp(1,.96,clamp(k-i-1))})`; f.style.opacity=a>0?1:0; });
     const st=Math.min(3,Math.floor(k+.35)); $$('#senSteps span').forEach((d,i)=>d.classList.toggle('on',i===st)); }
   /* APP: las pantallas suben escalonadas */
-  { const a=ease(map(inview($('#phones')),.05,.55)); $$('#phones .phone').forEach((ph,i)=>{ph.style.transform=`translateY(${lerp(160+i*50,[0,56,16,72][i],a)}px) rotate(${lerp([-6,4,-3,5][i],0,a)}deg)`;}); }
+  { const p=prog($('#appScene')); const box=$('#phones').getBoundingClientRect(); const cx=box.left+box.width/2; const on=ease(map(p,.12,.3)); const a=ease(map(p,.36,.8));
+    $$('#phones .phone').forEach((ph,i)=>{ const b=ph.offsetLeft+ph.offsetWidth/2; const dx=(box.width/2-b)*(1-a);
+      ph.style.transform=`translate(${dx}px,${lerp(40,[0,56,16,72][i],a)}px)`; ph.style.zIndex=4-i; ph.style.opacity=i?clamp(a*6):1; });
+    $('#phones .off').style.opacity=1-on; }
   /* WEB: la página corre dentro del navegador */
   { const im=$('#webimg'); const vh=im.parentElement.offsetHeight; im.style.transform=`translateY(${-(im.offsetHeight-vh)*map(prog($('#webScene')),.06,.94)}px)`; }
   /* PALETA */

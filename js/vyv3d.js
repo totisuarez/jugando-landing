@@ -11,7 +11,7 @@ async function init(){
   const meta=await fetch('js/vyv.json').then(r=>r.json()); const raw=atob(meta.b64); const buf=new ArrayBuffer(raw.length); const u8=new Uint8Array(buf); for(let i=0;i<raw.length;i++) u8[i]=raw.charCodeAt(i);
   const P=new Float32Array(buf,0,meta.nv*3), N=new Float32Array(buf,meta.nv*12,meta.nv*3), I=new Uint32Array(buf,meta.nv*24,meta.ni);
   const cv=document.createElement('canvas'); cv.className='vyv-cv'; cv.setAttribute('role','img');
-  cv.setAttribute('aria-label','El juego Va y viene se arma pieza por pieza: primero las bases, después los caños petróleo, amarillo y violeta, y al final las manijas de flor y corazón');
+  cv.setAttribute('aria-label','El juego Va y viene se arma: primero las bases, después crecen los caños petróleo, amarillo y violeta, y al final aparecen las manijas de flor y corazón');
   host.insertBefore(cv,host.firstChild);
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   R.setPixelRatio(Math.min(2,devicePixelRatio)); R.outputColorSpace=THREE.SRGBColorSpace; R.shadowMap.enabled=true; R.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -24,7 +24,7 @@ async function init(){
   const cam=new THREE.PerspectiveCamera(30,1,.05,40);
   const root=new THREE.Group(); S.add(root);
   // piezas
-  const parts=meta.parts.map(p=>{
+  const parts=meta.parts.filter(p=>p.k!=='cano').map(p=>{
     const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.BufferAttribute(P.slice(p.v0*3,(p.v0+p.nv)*3),3));
     const idx=I.slice(p.i0,p.i0+p.ni); for(let i=0;i<idx.length;i++) idx[i]-=p.v0; g.setIndex(new THREE.BufferAttribute(idx,1));
@@ -34,30 +34,38 @@ async function init(){
     const mesh=new THREE.Mesh(g,m); mesh.position.copy(c); mesh.castShadow=true; mesh.visible=false; root.add(mesh);
     return {...p,mesh,home:c};
   });
+  // caños continuos a lo largo de las curvas guía del Rhino (sin cortes entre tramos)
+  class Poly extends THREE.Curve{ constructor(a){super(); this.p=[]; for(let i=0;i<a.length;i+=3)this.p.push(new THREE.Vector3(a[i],a[i+1],a[i+2])); this.n=this.p.length-1;}
+    getPoint(t,o=new THREE.Vector3()){ const f=t*this.n, i=Math.min(this.n-1,Math.floor(f)); return o.copy(this.p[i]).lerp(this.p[i+1],f-i);} }
+  const COLC={teal:'#003E55',amarillo:'#FFC721',violeta:'#6E44FF'}, RAD=24, tubes={};
+  for(const k of ['teal','amarillo','violeta']){ const cv=new Poly(meta.guides[k]); const segs=cv.n;
+    const g=new THREE.TubeGeometry(cv,segs,meta.r,RAD,false);
+    const mat=new THREE.MeshStandardMaterial({color:new THREE.Color(COLC[k]),roughness:.42,side:THREE.DoubleSide});
+    const m=new THREE.Mesh(g,mat); m.castShadow=true; m.visible=false; root.add(m);
+    const tip=new THREE.Mesh(new THREE.SphereGeometry(meta.r,RAD,12),mat); tip.visible=false; root.add(tip);
+    tubes[k]={m,tip,cv,segs}; }
   // orden de armado: bases → caño petróleo → amarillo → violeta → manijas
-  const ord={base:0,tornillo:0,cano:1,manija:2}, gord={teal:0,amarillo:1,violeta:2};
-  const seq=[...parts].sort((a,b)=>ord[a.k]-ord[b.k]||(gord[a.g]??0)-(gord[b.g]??0)||a.t-b.t||a.home.x-b.home.x);
-  const W={0:[0,.14],1:[.14,.8],2:[.8,1]};
-  for(const k of [0,1,2]){ const L=seq.filter(p=>ord[p.k]===k); const [a,b]=W[k]; const n=L.length;
-    L.forEach((p,i)=>{ const span=k===1?(b-a)/n*3.2:(b-a)/n*2.2; const s=a+(b-a-span)*(n>1?i/(n-1):0); p.win=[s,s+span]; }); }
+  const TW={teal:[.14,.4],amarillo:[.36,.64],violeta:[.6,.8]};
+  const bases=parts.filter(p=>p.k!=='manija').sort((a,b)=>a.home.x-b.home.x), man=parts.filter(p=>p.k==='manija').sort((a,b)=>a.home.x-b.home.x);
+  bases.forEach((p,i)=>{const n=bases.length, span=.06; const s=(.14-span)*(i/(n-1)); p.win=[s,s+span];});
+  man.forEach((p,i)=>{const n=man.length, span=.08; const s=.8+(.2-span)*(i/(n-1)); p.win=[s,s+span];});
   const resize=()=>{const r=host.getBoundingClientRect(); if(!r.width)return; R.setSize(r.width,r.height,false); cam.aspect=r.width/r.height; cam.updateProjectionMatrix();};
   new ResizeObserver(resize).observe(host); resize();
   const prog=()=>{const r=scene0.getBoundingClientRect(); const tot=r.height-innerHeight; return tot>0?clamp(-r.top/tot):0;};
   let seen=true; new IntersectionObserver(es=>{seen=es[0].isIntersecting;}).observe(host);
   const tgt=new THREE.Vector3(0,.62,0);
   (function loop(now){ requestAnimationFrame(loop); if(!seen)return;
-    const p=prog(), u=map(p,.02,.6), box=ease(map(p,.62,.86));
+    const p=prog(), u=map(p,.02,.6);
+    for(const k in tubes){ const T=tubes[k], t=ease(map(u,...TW[k])); const n=Math.round(t*T.segs);
+      T.m.visible=n>0; T.m.geometry.setDrawRange(0,n*RAD*6); T.tip.visible=t>0&&t<1; if(T.tip.visible) T.cv.getPoint(t,T.tip.position); }
     for(const q of parts){ const t=map(u,q.win[0],q.win[1]); const m=q.mesh; m.visible=t>0; if(!t)continue;
       m.material.opacity=clamp(t*2.5); m.material.transparent=t<.4;
       if(q.k==='manija'){ const s=back(t); m.scale.setScalar(Math.max(.001,s)); m.position.copy(q.home); m.rotation.set(0,0,(1-t)*2.2); }
-      else if(q.k==='cano'){ const e=ease(t); m.position.set(q.home.x,q.home.y+(1-e)*.55,q.home.z); m.scale.setScalar(1); }
       else { const e=ease(t); m.position.set(q.home.x,q.home.y-(1-e)*.08,q.home.z); m.scale.set(1,Math.max(.001,e),1); }
     }
     // cámara: gira despacio alrededor del juego mientras se arma
-    const a=-.62+ease(u)*.5+Math.sin(now/4200)*.03, el=.3-ease(u)*.06, d=4.1-ease(u)*.4+box*2.4;
+    const a=-.62+ease(u)*.5+Math.sin(now/4200)*.03, el=.3-ease(u)*.06, d=4.1-ease(u)*.4;
     cam.position.set(tgt.x+Math.sin(a)*d*Math.cos(el),tgt.y+Math.sin(el)*d,tgt.z+Math.cos(a)*d*Math.cos(el)); cam.lookAt(tgt);
-    // cuando sube el cartel, el juego se corre a la derecha
-    const w=R.domElement.width,h=R.domElement.height; cam.setViewOffset(w,h,-w*.3*box,h*.06*box,w,h); cam.updateProjectionMatrix();
     R.render(S,cam); })(performance.now());
   host.classList.add('live3d');
 }
