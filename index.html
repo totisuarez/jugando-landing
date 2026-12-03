@@ -661,6 +661,23 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 #phones{position:relative}
 .phone .off{position:absolute;inset:0;background:linear-gradient(150deg,#123a4a 0%,#0b2a36 55%,#07202a 100%);pointer-events:none}
 .phone .off::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 40%,rgba(254,247,236,.08) 48%,transparent 56%)}
+
+/* v20: portada con más identidad: crayón que se dibuja y personajes que entran */
+.hero-deco,.hero-chars{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hm{position:absolute;height:auto;rotate:var(--r);animation:hmw 1.1s cubic-bezier(.5,.1,.3,1) var(--d) both,hmf 5s ease-in-out calc(var(--d) + 1.2s) infinite}
+.hm.round{animation-name:hmr,hmf}
+.hm.down{animation-name:hmd,hmf}
+@keyframes hmw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hmd{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes hmr{from{clip-path:circle(0% at 50% 50%)}to{clip-path:circle(75% at 50% 50%)}}
+@keyframes hmf{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(3deg)}}
+.hc{position:absolute;bottom:2.4vh;height:auto;animation:hcl 2.2s cubic-bezier(.3,.7,.3,1) var(--d) both,hcb .9s ease-in-out calc(var(--d) + 2.2s) infinite alternate}
+.hc.r{animation-name:hcr,hcb}
+@keyframes hcl{0%{transform:translateX(-30vw);opacity:0}10%{opacity:1}20%,40%,60%,80%{translate:0 -10px}30%,50%,70%,90%{translate:0 0}100%{transform:translateX(0)}}
+@keyframes hcr{0%{transform:translateX(30vw);opacity:0}10%{opacity:1}20%,40%,60%,80%{translate:0 -10px}30%,50%,70%,90%{translate:0 0}100%{transform:translateX(0)}}
+@keyframes hcb{from{transform:translateY(0) rotate(-2deg)}to{transform:translateY(-8px) rotate(2deg)}}
+@media (max-width:900px){.hm{width:12vw!important}.hc{width:14vw!important}}
+@media (prefers-reduced-motion:reduce){.hm,.hc{animation:none}}
 </style>
 
 <main>
@@ -671,6 +688,8 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
       <h1 class="word">jugando<img src="img/b_gusano.png" alt=""></h1>
       <p class="tag">Donde el <span class="mk u" data-c="rosa" id="heroMk">camino</span> de todos los días se vuelve juego.</p>
     </div>
+    <div class="hero-deco" aria-hidden="true"><img class="hm wipe" src="img/rc_estrella_violeta.png" alt="" style="left:8%;top:9%;width:6.4vw;--r:-12deg;--d:0.9s"><img class="hm round" src="img/rc_sol_naranja.png" alt="" style="right:7%;top:7%;width:8.4vw;--r:6deg;--d:1.15s"><img class="hm wipe" src="img/rc_arcoiris_amarillo.png" alt="" style="left:4%;top:31%;width:7.6vw;--r:-6deg;--d:1.4s"><img class="hm round" src="img/rc_flor_rosa.png" alt="" style="right:5%;top:29%;width:6.6vw;--r:10deg;--d:1.65s"><img class="hm wipe" src="img/rc_corazon_rosa.png" alt="" style="left:15%;top:47%;width:3.6vw;--r:-14deg;--d:1.9s"><img class="hm down" src="img/rc_zigzag_celeste.png" alt="" style="right:15%;top:45%;width:3.4vw;--r:18deg;--d:2.1s"><img class="hm wipe" src="img/rc_onda_violeta.png" alt="" style="left:29%;top:6%;width:5vw;--r:-4deg;--d:2.3s"><img class="hm round" src="img/rc_garabato_amarillo.png" alt="" style="right:27%;top:3%;width:3.6vw;--r:0deg;--d:2.5s"></div>
+    <div class="hero-chars" aria-hidden="true"><img class="hc l" src="img/b_amarillo.png" alt="" style="left:calc(var(--m) - 1vw);width:7.2vw;--d:0.6s"><img class="hc l" src="img/b_banana.png" alt="" style="left:calc(var(--m) + 5.4vw);width:4.2vw;--d:1.3s"><img class="hc r" src="img/b_trompeta.png" alt="" style="right:calc(var(--m) - 1vw);width:9vw;--d:0.9s"><img class="hc r" src="img/b_violeta.png" alt="" style="right:calc(var(--m) + 7.4vw);width:6.4vw;--d:1.6s"></div>
     <div class="hero-street"><svg id="heroStreet" role="img" aria-label="Una cuadra dibujada: al bajar, un camino de crayón rosa la recorre y los juegos aparecen en la pared, la reja y la vereda"></svg></div>
   </div>
 </section>
@@ -1023,7 +1042,7 @@ function frame(){
   
     if(lite()){ JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); return; }
   /* PORTADA */
-  { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); }
+  { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); $('.hero-deco').style.transform=`translateY(${-p*60}px)`; }
   /* SCRUB */
   { const r=sc.getBoundingClientRect(); const p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35)); const n=Math.round(p*ws.length); ws.forEach((w,i)=>w.classList.toggle('on',i<n)); }
   if(!counted){ const r=$('#stats').getBoundingClientRect(); if(r.top<innerHeight*.85){counted=true; counters.forEach(c=>{const end=+c.dataset.count;const t0=performance.now();const tick=t=>{const k=clamp((t-t0)/1200);c.textContent=Math.round(end*ease(k));if(k<1)requestAnimationFrame(tick)};c.textContent='0';requestAnimationFrame(tick);});}}
