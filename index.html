@@ -1,0 +1,1042 @@
+<meta charset="utf-8">
+<title>jugando · Landing de tesis</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Calistoga&family=Nunito:wght@400;500;700&family=Shantell+Sans:wght@500;600&display=swap">
+<style>
+/* =========================================================
+   jugando · landing de tesis · v3
+   Lienzo 1920 · grilla 12 columnas · margen 120 · gutter 24
+   Reglas de la identidad: Calistoga = lo primero que se lee,
+   nunca en texto corrido. Gotham Rounded = información; rótulos
+   en Medium, mayúsculas, con interletra. Shantell Sans = sólo lo
+   que dicen los bichos, máx. 2 líneas, en color y con crayón.
+   No hay blanco: donde iría blanco va crema.
+   ========================================================= */
+@font-face{font-family:"Gotham Rounded";src:url(fonts/gothamrnd_book.otf) format("opentype");font-weight:400;font-display:swap}
+@font-face{font-family:"Gotham Rounded";src:url(fonts/gothamrnd_medium.otf) format("opentype");font-weight:500 600;font-display:swap}
+@font-face{font-family:"Gotham Rounded";src:url(fonts/gothamrnd_bold.otf) format("opentype");font-weight:700 900;font-display:swap}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+:root{
+  --rosa:#FF004F; --petroleo:#003E55; --violeta:#6E44FF; --naranja:#FF3D00; --celeste:#00C4FF; --amarillo:#FFC721; --crema:#FEF7EC; --crema-2:#F6EBDA;
+  --linea:rgba(0,62,85,.16);
+  --f-voz:"Calistoga", Georgia, serif;
+  --f-info:"Gotham Rounded","Nunito","Arial Rounded MT Bold",system-ui,sans-serif;
+  --f-bicho:"Shantell Sans","Comic Sans MS",cursive;
+  --m:max(16px,6.25vw);            /* 120 en 1920 */
+  --g:clamp(10px,1.25vw,24px);     /* 24 en 1920 */
+  --col:calc((100vw - 2*var(--m) - 11*var(--g))/12);
+  --sec:clamp(96px,10.4vw,200px);  /* aire entre capítulos */
+  --row:clamp(48px,5vw,96px);      /* aire dentro de un capítulo */
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{margin:0;background:var(--crema);color:var(--petroleo);font-family:var(--f-info);font-size:clamp(15px,1.04vw,20px);line-height:1.5;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--violeta);outline-offset:3px}
+.wrap{padding-inline:var(--m);max-width:1920px;margin-inline:auto}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--g)}
+/* tipografía */
+.rot{font-family:var(--f-info);font-weight:500;font-size:clamp(11px,.73vw,14px);letter-spacing:.14em;text-transform:uppercase;line-height:1.3}
+.t-xl{font-family:var(--f-voz);font-weight:400;font-size:clamp(42px,5.42vw,104px);line-height:.98;letter-spacing:-.01em;margin:0;text-wrap:balance}
+.t-l{font-family:var(--f-voz);font-weight:400;font-size:clamp(30px,3.33vw,64px);line-height:1;margin:0;text-wrap:balance}
+.t-m{font-family:var(--f-voz);font-weight:400;font-size:clamp(22px,1.88vw,36px);line-height:1.05;margin:0}
+.lead{font-weight:400;font-size:clamp(18px,1.46vw,28px);line-height:1.32;margin:0}
+.body{font-weight:400;margin:0}
+.small{font-size:clamp(13px,.83vw,16px);line-height:1.45;margin:0}
+.dice{font-family:var(--f-bicho);font-weight:600;font-size:clamp(18px,1.56vw,30px);line-height:1.15;color:var(--violeta);margin:0}
+section{position:relative}
+.scene{position:relative}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* ---------- marcas de crayón reales (escaneos de la identidad) ---------- */
+.mk{position:relative;white-space:nowrap;display:inline-block}
+.mk.u::after{content:"";position:absolute;left:-3%;width:106%;bottom:-.14em;height:.26em;background:var(--img) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.6,.1,.3,1) .35s;pointer-events:none}
+.mk.o::after{content:"";position:absolute;left:-14%;right:-14%;top:-.22em;bottom:-.26em;background:var(--img) center/100% 100% no-repeat;-webkit-mask:conic-gradient(from 250deg,#000 var(--a),transparent 0);mask:conic-gradient(from 250deg,#000 var(--a),transparent 0);transition:--a 1.1s cubic-bezier(.5,0,.3,1) .5s;pointer-events:none}
+.in .mk.u::after,.mk.u.in::after{clip-path:inset(0 0 0 0)}
+.in .mk.o::after,.mk.o.in::after{--a:360deg}
+.rv{opacity:0;transform:translateY(40px);transition:opacity .7s ease,transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:var(--rd,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- encabezado de capítulo: el mismo en todo el sitio ---------- */
+.ch{padding-top:var(--sec);row-gap:clamp(20px,2vw,40px)}
+.ch::before{content:"";grid-column:1/-1;height:2px;background:var(--petroleo);margin-bottom:clamp(14px,1.25vw,24px)}
+.ch-n{grid-column:1/4;display:flex;flex-direction:column;gap:10px}
+.ch-n .n{font-family:var(--f-voz);font-size:clamp(40px,4.17vw,80px);line-height:.9;color:var(--rosa)}
+.ch-t{grid-column:4/13}
+.ch-p{grid-column:4/10}
+.ch + .blk,.blk{margin-top:var(--row)}
+
+/* ---------- NAV ---------- */
+.nav{position:fixed;inset:0 0 auto;z-index:50;transition:transform .4s ease,background .3s}
+.nav .wrap{height:64px;align-items:center}
+.nav .logo{grid-column:1/3;font-family:var(--f-voz);color:var(--rosa);font-size:28px;text-decoration:none;line-height:1;position:relative;justify-self:start}
+.nav .logo img{position:absolute;left:40%;top:-30%;width:29%;transform:rotate(7deg);transform-origin:0 0}
+.nav ol{grid-column:3/13;display:flex;justify-content:flex-end;gap:clamp(10px,1.25vw,24px);white-space:nowrap;list-style:none;margin:0;padding:0}
+.nav ol a{text-decoration:none}
+.nav ol a b{color:var(--rosa);font-weight:500;margin-right:6px}
+.nav ol a:hover{color:var(--rosa)}
+.nav.solid{background:rgba(254,247,236,.94);backdrop-filter:blur(8px);box-shadow:0 1px 0 var(--linea)}
+
+/* ---------- PORTADA ---------- */
+#hero{height:300vh}
+.hero-top{position:absolute;top:96px;left:0;right:0}
+.hero-top .rot:first-child{grid-column:1/7}
+.hero-top .rot:last-child{grid-column:7/13;text-align:right}
+.hero-logo{position:absolute;left:0;right:0;top:max(140px,15vh);z-index:3;text-align:center}
+.hero-logo .word{margin:0;font-family:var(--f-voz);font-weight:400;color:var(--rosa);font-size:clamp(100px,16.7vw,320px);line-height:.85;letter-spacing:-.02em;display:inline-block;position:relative}
+.hero-logo .word img{position:absolute;left:39%;top:-37%;width:31.7%;transform:rotate(7deg);transform-origin:0 0}
+.hero-logo .tag{font-weight:500;font-size:clamp(17px,1.56vw,30px);margin:1.4em auto 0;max-width:none;padding-inline:var(--m);line-height:1.3}
+.hero-street{position:absolute;left:0;right:0;bottom:0;height:50vh}
+.hero-street svg{width:100%;height:100%;display:block}
+.hint{position:absolute;bottom:20px;left:var(--m)}
+
+/* ---------- 01 SÍNTESIS ---------- */
+.scrub{grid-column:4/13;font-weight:500;font-size:clamp(22px,2.5vw,48px);line-height:1.2;margin:0}
+.scrub span{opacity:.16;transition:opacity .25s}
+.scrub span.on{opacity:1}
+.scrub span.hl.on{color:var(--rosa)}
+.valor .it{grid-column:span 4;border-top:2px solid var(--petroleo);padding-top:20px;display:flex;flex-direction:column;gap:14px}
+.valor .it .rot{color:var(--rosa)}
+.stats{row-gap:var(--g)}
+.stat{grid-column:span 3;background:var(--crema-2);padding:clamp(20px,1.67vw,32px);display:flex;flex-direction:column;justify-content:space-between;min-height:clamp(180px,14.6vw,280px)}
+.stat .n{font-family:var(--f-voz);font-size:clamp(56px,6.25vw,120px);line-height:.85;color:var(--rosa)}
+
+/* ---------- 02 AUDIOVISUAL ---------- */
+.vframe{position:relative;width:calc(var(--col)*8 + var(--g)*7);aspect-ratio:16/9;max-height:100vh;background:var(--petroleo);overflow:hidden;will-change:width}
+.vframe img{width:100%;height:100%;object-fit:cover;opacity:.55}
+.vframe .vlab{position:absolute;inset:auto 0 0 0;padding:clamp(20px,2vw,40px);display:flex;justify-content:space-between;align-items:flex-end;color:var(--crema);gap:20px}
+.vframe .play{position:absolute;left:50%;top:50%;width:clamp(72px,6.7vw,128px);aspect-ratio:1;border-radius:50%;background:var(--rosa);transform:translate(-50%,-50%);display:grid;place-items:center}
+.vframe .play::after{content:"";border-left:28px solid var(--crema);border-top:17px solid transparent;border-bottom:17px solid transparent;margin-left:8px}
+
+/* ---------- 03 PROBLEMÁTICA ---------- */
+.inv .b1{grid-column:4/9}
+.inv .b2{grid-column:10/13;display:flex;flex-direction:column;gap:12px}
+.chips{display:flex;flex-direction:column;border-top:2px solid var(--petroleo)}
+.chips span{border-bottom:1px solid var(--linea);padding:10px 0}
+.cond .c{grid-column:span 3;display:flex;flex-direction:column;gap:14px}
+.cond .ph{aspect-ratio:1;background:var(--crema-2);display:grid;place-items:center;padding:16%}
+.cond .ph img{width:100%;height:100%;object-fit:contain}
+.cond .k{font-family:var(--f-voz);font-size:clamp(20px,1.67vw,32px);line-height:1.05}
+#pregunta{height:240vh}
+#pregunta .sticky{display:grid;align-content:center}
+#pregunta .q{grid-column:1/13;text-align:center;font-size:clamp(52px,8.3vw,160px)}
+#pregunta .pre{grid-column:1/13;text-align:center;color:var(--rosa);margin-bottom:28px}
+#pregunta .bich{position:absolute;width:calc(var(--col)*2 + var(--g));bottom:9vh;transition:transform 1s cubic-bezier(.3,1.5,.5,1)}
+
+/* ---------- 04 EL CAMINO ---------- */
+#camino{height:820vh}
+#camino .sticky{display:flex;flex-direction:column}
+.cam-top{padding-top:96px;align-items:start}
+.cam-top .rot{grid-column:1/4}
+.cam-tramos{grid-column:4/10;display:flex;gap:var(--g)}
+.cam-tramos span{flex:1;border-top:2px solid var(--linea);padding-top:8px;transition:border-color .3s,color .3s;color:rgba(0,62,85,.45)}
+.cam-tramos span.on{border-color:var(--rosa);color:var(--petroleo)}
+.cam-cnt{grid-column:10/13;text-align:right}
+.cam-cnt b{font-family:var(--f-voz);font-weight:400;font-size:clamp(40px,3.75vw,72px);line-height:.9;color:var(--rosa);display:block}
+.cam-track{flex:1;position:relative}
+.cam-track svg{position:absolute;left:0;bottom:2vh;height:min(70vh,calc(100% - 2vh));width:auto;will-change:transform;overflow:visible}
+.cam-dice{position:absolute;right:var(--m);bottom:32px;display:flex;gap:10px;align-items:center}
+.cam-dice img{width:64px}
+.cam-dice .dice{transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.cam-dice .dice.pop{transform:scale(1.12) rotate(-3deg)}
+
+/* escena svg */
+.cy-p{stroke-dasharray:1 1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.6,.1,.3,1) var(--d,0s)}
+.cy.on .cy-p,.act.on .cy-p,.bub.on .cy-p{stroke-dashoffset:0}
+.road .cy-p{transition:none}
+.branch .cy-p{transition-duration:1.1s}
+.fillcy .cy-p{transition:stroke-dashoffset 1.3s cubic-bezier(.5,0,.2,1)}
+.bub{transform:scale(0);transition:transform .7s cubic-bezier(.3,1.6,.5,1) .7s}
+.bub.on{transform:scale(1)}
+.jg{transform-box:fill-box;transform-origin:50% 100%;transform:scale(.15) translateY(60px);opacity:0;transition:transform .75s cubic-bezier(.3,1.65,.5,1),opacity .25s}
+.jg.on{transform:none;opacity:1}
+.jg-img{transform-box:fill-box;transform-origin:50% 100%}
+.jg.on.act-spin .jg-img{animation:jwob 2.6s ease-in-out .9s infinite}
+.jg.on.act-hop .jg-img{animation:jhop 1.15s cubic-bezier(.3,0,.4,1) .9s infinite}
+.jg.on.act-wave .jg-img,.jg.on.act-shine .jg-img{animation:jpul 1.5s ease-in-out .9s infinite}
+.jg.on.act-slide .jg-img{animation:jsway 2.2s ease-in-out .9s infinite}
+.jg.on.act-xo .jg-img{animation:jwob 3s ease-in-out .9s infinite}
+@keyframes jwob{0%,100%{transform:rotate(0)}25%{transform:rotate(-2.2deg)}75%{transform:rotate(2.2deg)}}
+@keyframes jhop{0%,100%{transform:translateY(0) scale(1,1)}12%{transform:translateY(0) scale(1.04,.95)}45%{transform:translateY(-22px) scale(.98,1.03)}80%{transform:translateY(0) scale(1.03,.97)}}
+@keyframes jpul{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes jsway{0%,100%{transform:translateX(0)}50%{transform:translateX(10px)}}
+.act-dot{opacity:0;transform-box:fill-box}
+.act.on .act-dot{opacity:1;animation:dotgo 2.4s ease-in-out 1s infinite}
+@keyframes dotgo{0%,100%{transform:translateX(0)}50%{transform:translateX(var(--dx))}}
+.jg-lab{opacity:0;transform:translateY(24px);transition:opacity .4s ease .35s,transform .5s cubic-bezier(.3,1.5,.5,1) .35s}
+.jg-lab.on{opacity:1;transform:none}
+.st-big{font-family:var(--f-voz);font-size:72px;fill:var(--rosa)}
+.st-name{font-family:var(--f-voz);font-size:44px;fill:var(--petroleo)}
+.st-tipo{font-family:var(--f-info);font-weight:500;font-size:17px;letter-spacing:.14em}
+.walker{transform-box:fill-box}
+
+/* ---------- 05 SISTEMA ---------- */
+.vars .v{grid-column:span 3;border-top:2px solid var(--petroleo);padding-top:16px;display:flex;flex-direction:column;gap:10px}
+.vars .v .rot{color:var(--rosa)}
+.tipos{row-gap:var(--g)}
+.tc{grid-column:span 3;display:flex;flex-direction:column}
+.tc-sym{aspect-ratio:1;background:var(--crema-2);position:relative;overflow:hidden}
+.tc-sym img{position:absolute;left:20%;top:18%;width:60%;height:72%;object-fit:contain;object-position:50% 100%;transform-origin:50% 100%;will-change:transform}
+.tc-sym .rot{position:absolute;top:clamp(14px,1.25vw,24px);left:clamp(14px,1.25vw,24px);right:clamp(14px,1.25vw,24px);display:flex;justify-content:space-between}
+.tc-txt{background:var(--bg);color:var(--fg);padding:clamp(18px,1.67vw,32px);display:flex;flex-direction:column;gap:12px;flex:1}
+.tc-n{font-family:var(--f-voz);font-weight:400;font-size:clamp(36px,3.33vw,64px);line-height:.9;margin:0}
+.tc-txt ul{list-style:none;margin:auto 0 0;padding:12px 0 0;border-top:2px solid currentColor;display:flex;flex-wrap:wrap;gap:4px 14px}
+#girar{height:440vh}
+.g3-text{grid-column:1/5;position:relative}
+.g3-panel{position:absolute;inset:120px 0 auto 0;display:flex;flex-direction:column;gap:18px;opacity:0;transform:translateY(24px);transition:opacity .4s,transform .4s}
+.g3-panel.on{opacity:1;transform:none}
+.g3-panel .tp{display:flex;align-items:center;gap:10px}
+.g3-panel .tp img{width:28px}
+.g3-foot{position:absolute;left:0;bottom:40px;display:flex;gap:20px;align-items:center}
+.g3-idx{display:flex;gap:8px}
+.g3-stage{grid-column:5/13;position:relative}
+.g3-fb{position:absolute;inset:0;transition:opacity .4s}
+.g3-fb img{position:absolute;inset:16% 6% 12%;width:88%;height:72%;object-fit:contain;object-position:50% 100%;opacity:0;transform:translateY(20px);transition:opacity .45s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.g3-fb img.on{opacity:1;transform:none}
+.g3-stage.live .g3-fb{opacity:0}
+#girar:not(.live3d) .g3-foot .rot{visibility:hidden}
+.g3-stage canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.g3-stage canvas.grab{cursor:grabbing}
+
+.jg-row{border-top:2px solid var(--petroleo);padding-top:clamp(16px,1.25vw,24px);margin-top:var(--row)}
+.jg-row:first-of-type{margin-top:0}
+.jgl{grid-column:1/4;align-self:start;position:sticky;top:96px;display:flex;flex-direction:column;gap:12px}
+.jgl .t-l{color:var(--c)}
+.jgl.dark .t-l{color:var(--petroleo)}
+.jgl img{width:clamp(36px,2.9vw,56px);height:auto;margin-top:8px}
+.jg-cards{grid-column:4/13;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(32px,2.9vw,56px) var(--g)}
+.jc{display:flex;flex-direction:column;gap:12px;margin:0}
+.jc .ph{aspect-ratio:4/3;background:var(--crema-2);position:relative;overflow:hidden}
+.jc .ph::before{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--c)}
+.jc .ph img{position:absolute;inset:12% 9% 14%;width:82%;height:74%;object-fit:contain;object-position:50% 100%;transition:transform .6s cubic-bezier(.3,1.4,.5,1)}
+.jc:hover .ph img{transform:translateY(-6px) scale(1.04)}
+.jc figcaption{display:flex;align-items:baseline;gap:12px}
+.jc .no{color:var(--rosa)}
+.jc .nm{font-family:var(--f-voz);font-size:clamp(20px,1.46vw,28px);line-height:1}
+
+/* ---------- 06 USUARIOS ---------- */
+.act-a{grid-column:1/8;background:var(--amarillo);padding:clamp(24px,2.5vw,48px);position:relative;min-height:clamp(380px,29vw,560px);overflow:hidden;display:flex;flex-direction:column;gap:16px}
+.act-a .t-l{color:var(--rosa);max-width:8ch}
+.act-a .bichos{position:absolute;right:clamp(16px,2vw,40px);bottom:0;display:flex;align-items:flex-end;gap:12px;width:58%}
+.act-a .bichos img{flex:1 1 0;min-width:0;will-change:transform}
+.act-b{grid-column:8/13;background:var(--petroleo);color:var(--crema);padding:clamp(24px,2.5vw,48px);display:flex;flex-direction:column;gap:16px}
+.act-b .t-l{color:var(--amarillo)}
+.act-b .lead{margin-top:auto}
+#escalas{height:330vh}
+.esc-img{position:absolute;inset:0;will-change:transform,opacity}
+.esc-img img{width:100%;height:100%;object-fit:cover}
+.esc-card{position:absolute;left:var(--m);bottom:var(--m);width:calc(var(--col)*4 + var(--g)*3);background:var(--crema);padding:clamp(20px,1.67vw,32px)}
+#escCard > div{display:none;flex-direction:column;gap:10px}
+#escCard > div.on{display:flex}
+.esc-steps{display:flex;gap:var(--g);margin-bottom:18px}
+.esc-steps span{flex:1;border-top:3px solid var(--linea);padding-top:6px;color:rgba(0,62,85,.45)}
+.esc-steps span.on{border-color:var(--rosa);color:var(--petroleo)}
+#esquema{height:330vh}
+#esquema .sticky{align-items:center}
+.esq-text{grid-column:1/5;display:flex;flex-direction:column;gap:24px}
+.esq-steps{display:flex;flex-direction:column;border-top:2px solid var(--petroleo)}
+.esq-steps div{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--linea);opacity:.28;transition:opacity .35s}
+.esq-steps div.on{opacity:1}
+.esq-steps b{font-family:var(--f-voz);font-weight:400;color:var(--rosa);font-size:26px;line-height:1}
+.esq-box{grid-column:6/13;position:relative;height:88vh;aspect-ratio:497/590;justify-self:center}
+.esq-box > img{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
+.ctx .f{grid-column:span 2;margin:0;display:flex;flex-direction:column;gap:10px}
+.ctx .f .ph{aspect-ratio:3/4;overflow:hidden}
+.ctx .f img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- 07 USO ---------- */
+#ruta{height:300vh}
+#ruta .sticky{display:grid;align-content:center;row-gap:40px}
+.ruta-svg{grid-column:1/13;width:100%;height:auto}
+.ruta-steps .s{grid-column:span 3;border-top:3px solid var(--linea);padding-top:14px;display:flex;flex-direction:column;gap:8px;opacity:.35;transition:opacity .4s,border-color .4s}
+.ruta-steps .s.on{opacity:1;border-color:var(--rosa)}
+.ruta-steps .s .n{font-family:var(--f-voz);color:var(--rosa);font-size:clamp(24px,1.88vw,36px);line-height:1}
+.paso{align-items:end}
+.paso .ptxt{grid-column:1/5;display:flex;flex-direction:column;gap:18px;align-self:center}
+.paso .ptxt .n{font-family:var(--f-voz);color:var(--rosa);font-size:clamp(40px,4.17vw,80px);line-height:.9}
+#app{height:260vh}
+#app .sticky{align-items:center}
+.phones{grid-column:5/13;position:relative;height:80vh}
+.phone{position:absolute;left:50%;top:50%;width:calc(var(--col)*2 + var(--g));aspect-ratio:480/1040;margin-left:calc((var(--col)*2 + var(--g))/-2);border-radius:clamp(20px,1.8vw,34px);overflow:hidden;border:6px solid var(--petroleo);background:var(--petroleo);will-change:transform;transform:translateY(-50%)}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:top}
+.senal figure{margin:0;overflow:hidden}
+.senal figure img{width:100%;height:100%;object-fit:cover}
+.rol .r{grid-column:span 6;padding:clamp(24px,2.5vw,48px);display:flex;flex-direction:column;gap:12px;min-height:clamp(220px,15vw,290px)}
+#web{height:280vh}
+#web .sticky{align-items:center}
+.browser{grid-column:6/13;background:var(--petroleo);border-radius:14px;overflow:hidden;height:80vh;display:flex;flex-direction:column}
+.browser .bar{height:40px;display:flex;align-items:center;gap:8px;padding:0 16px}
+.browser .bar i{width:11px;height:11px;border-radius:50%;background:var(--crema);opacity:.5}
+.browser .bar span{margin-left:14px;background:rgba(254,247,236,.14);color:var(--crema);font-size:13px;padding:3px 14px;border-radius:99px}
+.browser .view{flex:1;overflow:hidden;background:var(--crema)}
+.browser .view img{width:100%;will-change:transform}
+.impl .itx{grid-column:1/6;display:flex;flex-direction:column;gap:22px}
+.impl .iim{grid-column:7/13;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:var(--g)}
+.tecbox{background:var(--crema-2);padding:clamp(14px,1.25vw,24px);display:grid;place-items:center}
+.tecbox img{width:100%;height:100%;object-fit:contain}
+.diam{display:flex;align-items:flex-end;gap:clamp(18px,2vw,40px)}
+.diam div{display:flex;flex-direction:column;align-items:center;gap:8px}
+.diam i{display:block;border-radius:50%;border:6px solid var(--amarillo)}
+.spec{display:grid;grid-template-columns:calc(var(--col) + var(--g)) 1fr;margin:0;border-top:2px solid var(--petroleo)}
+.spec dt,.spec dd{margin:0;padding:10px 0;border-bottom:1px solid var(--linea)}
+
+#senal{height:260vh}
+#senal .sticky{align-items:center}
+.sen-zoom{grid-column:5/13;aspect-ratio:3/2;position:relative;overflow:hidden;background:var(--crema-2)}
+.sen-zoom img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;will-change:transform,opacity}
+.sen-steps{display:flex;gap:var(--g);margin-top:8px}
+.sen-steps span{flex:1;border-top:3px solid var(--linea);padding-top:6px;color:rgba(0,62,85,.45);transition:border-color .3s,color .3s}
+.sen-steps span.on{border-color:var(--rosa);color:var(--petroleo)}
+.sen-pair figure{grid-column:span 6;margin:0;display:flex;flex-direction:column;gap:12px}
+.sen-pair .ph{aspect-ratio:3/2;overflow:hidden}
+.sen-pair img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- 08 KIT ---------- */
+.kit-logo .a{grid-column:1/9;background:var(--crema-2);display:grid;place-items:center;aspect-ratio:16/9}
+.kit-logo .a .w{font-family:var(--f-voz);color:var(--rosa);font-size:clamp(64px,10.4vw,200px);line-height:.85;position:relative}
+.kit-logo .a .w img{position:absolute;left:39%;top:-37%;width:31.7%;transform:rotate(7deg);transform-origin:0 0}
+.kit-logo .b{grid-column:9/13;display:grid;grid-template-rows:1fr 1fr;gap:var(--g)}
+.kit-logo .b div{display:grid;place-items:center;font-family:var(--f-voz);font-size:clamp(36px,4.2vw,80px)}
+.pal .sw{grid-column:span 2;aspect-ratio:1/1.15;padding:clamp(14px,1.25vw,24px);display:flex;flex-direction:column;justify-content:space-between;will-change:transform}
+.pal .sw .t-m{font-size:clamp(20px,1.67vw,32px)}
+.combos .cb{grid-column:span 2;aspect-ratio:2/1;display:grid;place-items:center;font-family:var(--f-voz);font-size:clamp(28px,2.9vw,56px)}
+.tipos-kit .tk{grid-column:span 4;border-top:2px solid var(--petroleo);padding-top:16px;display:flex;flex-direction:column;gap:12px}
+.tipos-kit .s1{font-family:var(--f-voz);font-size:clamp(44px,5vw,96px);line-height:1}
+.tipos-kit .s2{font-family:var(--f-info);font-weight:500;font-size:clamp(28px,2.9vw,56px);line-height:1}
+.tipos-kit .s3{font-family:var(--f-bicho);font-weight:600;font-size:clamp(30px,3.3vw,64px);line-height:1;color:var(--violeta)}
+.trazos .tz{grid-column:span 2;aspect-ratio:1;background:var(--crema-2);display:grid;place-items:center;padding:14%}
+.trazos .tz img{width:100%;max-height:100%;object-fit:contain;clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.6,.1,.3,1) var(--rd,0s)}
+.trazos.in .tz img{clip-path:inset(0 0 0 0)}
+.bichos-row{overflow:hidden;background:var(--crema-2);position:relative;padding:clamp(40px,4vw,80px) 0}
+.strip{display:flex;gap:var(--g);width:max-content;will-change:transform;align-items:flex-end}
+.strip img{height:clamp(140px,12.5vw,240px);width:auto}
+.sims .sm{grid-column:span 3;aspect-ratio:1;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(14px,1.25vw,24px)}
+.sims .sm img{width:52%;align-self:center;will-change:transform}
+.sims .sm .rot{border-top:4px solid var(--c);padding-top:10px}
+
+#afiches{height:340vh}
+#afiches .sticky{display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,2.5vw,48px)}
+.af-track{display:flex;gap:var(--g);padding-inline:var(--m);width:max-content;will-change:transform;align-items:flex-end}
+.af-track figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.af-track img{max-width:none;height:min(62vh,calc((100vw - 2*var(--m))*.42));width:auto}
+.af-track figcaption{display:flex;gap:14px;align-items:baseline}
+.af-track figcaption .rot{color:var(--rosa)}
+.sims .sm{background:var(--crema-2)}
+
+/* ---------- 09 EFICACIA ---------- */
+.efv .e{grid-column:span 4;display:flex;flex-direction:column;gap:16px}
+.efv .e .bar{height:10px}
+.efv ul{list-style:none;margin:0;padding:0;border-top:2px solid var(--petroleo)}
+.efv li{padding:14px 0;border-bottom:1px solid var(--linea)}
+
+
+/* ---------- 10 MATERIAL ---------- */
+.lk{grid-column:span 3;text-decoration:none;border-top:2px solid var(--petroleo);padding:16px 0 28px;display:flex;flex-direction:column;gap:10px;transition:color .2s}
+.lk:hover{color:var(--rosa)}
+.lk .t-m{display:flex;justify-content:space-between;gap:12px}
+.lk .ar{display:inline-block;transform:rotate(-45deg);font-family:var(--f-info)}
+footer{margin-top:var(--sec);background:var(--petroleo);color:var(--crema);padding:clamp(96px,10vw,190px) 0}
+footer .wrap{align-items:center}
+footer .w{grid-column:1/9;font-family:var(--f-voz);font-size:clamp(64px,12.8vw,246px);line-height:.85;color:var(--rosa);position:relative;width:max-content;margin-left:-.06em}
+footer .w img{position:absolute;left:43%;top:-37%;width:30.5%;transform:rotate(7deg);transform-origin:0 0}
+footer .cred{grid-column:9/13;display:flex;flex-direction:column;gap:14px}
+footer .cred .t-m{font-size:clamp(32px,2.9vw,56px);color:var(--crema)}
+footer .cred p{margin:0;font-weight:500;font-size:clamp(16px,1.15vw,22px);line-height:1.5}
+
+/* ---------- grilla visible (botón o tecla G) ---------- */
+.gridov{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}
+.gridov .wrap{height:100%}
+.gridov i{background:rgba(255,0,79,.07);border-inline:1px solid rgba(255,0,79,.25)}
+body.showgrid .gridov{opacity:1}
+.gridbtn{border:0;background:none;color:inherit;padding:0;cursor:pointer;font:inherit;letter-spacing:inherit;text-transform:inherit}
+.gridbtn b{display:inline-block;width:10px;height:10px;border:2px solid var(--rosa);margin-right:6px;vertical-align:-1px}
+body.showgrid .gridbtn b{background:var(--rosa)}
+
+/* ---------- responsive ---------- */
+@media (max-width:900px){
+  .nav ol{display:none}
+  .ch-n,.ch-t,.ch-p,.scrub,.inv .b1,.inv .b2,.g3-text,.g3-stage,.act-a,.act-b,.esq-text,.esq-box,.paso .ptxt,.phones,.browser,.impl .itx,.impl .iim,.kit-logo .a,.kit-logo .b,.cam-top .rot,.cam-tramos,.cam-cnt{grid-column:1/-1}
+  footer .w,footer .cred{grid-column:1/-1}
+  .valor .it,.efv .e,.tipos-kit .tk,.rol .r{grid-column:1/-1}
+  .stat,.cond .c,.vars .v,.lk,.sims .sm,.ruta-steps .s{grid-column:span 6}
+  .ctx .f,.pal .sw,.combos .cb,.trazos .tz{grid-column:span 4}
+  .tc{grid-column:span 6}
+  .jgl,.jg-cards{grid-column:1/-1;position:static}
+  .jg-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .sen-zoom,.sen-pair figure{grid-column:1/-1}
+  #senal,#afiches,#girar,#escalas,#esquema,#app,#web,#pregunta,#video,#ruta{height:auto}
+  #senal .sticky,#girar .sticky,#escalas .sticky,#esquema .sticky,#app .sticky,#web .sticky,#pregunta .sticky,#video .sticky,#ruta .sticky{position:relative;height:auto;min-height:100vh}
+  .g3-panel{position:relative;inset:auto}
+  .af-track{flex-wrap:wrap;width:auto}.af-track img{height:auto;width:100%}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{transition:none !important;animation:none !important}.rv{opacity:1;transform:none}}
+
+/* =========================================================
+   v5 · orden y diseño del frame "Landing jugando · 1920 · v5"
+   ========================================================= */
+/* encabezado de sección: filete, rótulo, título, bajada */
+.hd{padding-top:var(--sec);row-gap:clamp(18px,1.67vw,32px);align-items:end}
+.hd::before{content:"";grid-column:1/-1;height:1px;background:var(--petroleo);opacity:.6;margin-bottom:clamp(20px,2.4vw,46px)}
+.hd-eb{grid-column:1/-1;color:var(--petroleo)}
+.hd-t{grid-column:1/12;text-wrap:initial}
+.hd-l{grid-column:1/6;margin-top:clamp(16px,2.4vw,46px)}
+.hd-r{grid-column:7/13;display:flex;flex-direction:column;gap:18px;margin-top:clamp(32px,5vw,96px)}
+.hd-rp{grid-column:9/13;margin-top:clamp(16px,2vw,40px)}
+.hd.off .hd-eb{grid-column:1/4;align-self:end;padding-bottom:.9em}
+.hd.off .hd-t{grid-column:4/13;grid-row:2}
+.hd.off .hd-eb{grid-row:2}
+.eb{display:block;margin-bottom:clamp(16px,1.67vw,32px)}
+.pills{display:flex;flex-wrap:wrap;gap:10px}
+.pills span{border:1px solid var(--petroleo);border-radius:99px;padding:7px 16px;font-size:clamp(12px,.78vw,15px);line-height:1.2}
+.pills span.on{background:var(--petroleo);color:var(--crema)}
+.ph{overflow:hidden;border-radius:clamp(10px,.83vw,16px);background:var(--crema-2)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+figure{margin:0}
+
+/* 01 problemática */
+.cond4{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--petroleo)}
+.cond4 .c{padding:clamp(20px,1.67vw,32px);display:flex;flex-direction:column;gap:12px;min-height:clamp(200px,15vw,290px)}
+.cond4 .c + .c{border-left:1px solid var(--petroleo)}
+.cond4 .c img{height:clamp(52px,5.2vw,100px);width:auto;max-width:70%;object-fit:contain;object-position:0 100%;margin-bottom:auto}
+.cond4 .c.in img{animation:bob 2.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-6px) rotate(-3deg)}}
+#pregunta{height:200vh;margin-top:var(--row)}
+#pregunta .sticky{display:flex;align-items:center}
+.preg-wrap{width:100%}
+.preg{position:relative;overflow:hidden;aspect-ratio:1680/860;max-height:92vh;margin-inline:auto}
+.preg img{width:100%;height:100%;object-fit:cover;will-change:transform}
+.preg-box{position:absolute;left:0;bottom:0;width:calc(var(--col)*7 + var(--g)*6);background:var(--amarillo);padding:clamp(24px,2.9vw,56px);display:flex;flex-direction:column;gap:16px;will-change:transform}
+.preg-box .t-xl{color:var(--rosa)}
+
+/* 02 usuarios */
+.actores{row-gap:var(--g)}
+.act{grid-column:span 6;position:relative;overflow:hidden;padding:clamp(28px,2.9vw,56px);min-height:clamp(420px,32vw,620px);display:flex;flex-direction:column;gap:18px;border-radius:clamp(10px,.83vw,16px)}
+.act .t-l{font-size:clamp(36px,3.75vw,72px)}
+.act .body{max-width:34ch;margin-top:auto}
+.act:first-child .t-l{color:var(--petroleo)}
+.act .ab{position:absolute;right:clamp(20px,2.5vw,48px);top:clamp(28px,3vw,56px);width:clamp(90px,11vw,210px);will-change:transform}
+
+/* 03 propuesta */
+.scrub{grid-column:1/12;font-size:clamp(24px,2.6vw,50px)}
+.stats3{row-gap:var(--g)}
+.st{grid-column:span 4;border-top:1px solid var(--petroleo);padding-top:clamp(14px,1.25vw,24px)}
+.st .n{font-family:var(--f-voz);font-size:clamp(88px,10vw,192px);line-height:.85;color:var(--rosa)}
+.valor .it{border-top:1px solid var(--petroleo)}
+
+/* 04 audiovisual */
+.vframe{border-radius:clamp(12px,1.25vw,24px)}
+.vframe img{opacity:1}
+.vframe .vlab{background:linear-gradient(transparent,rgba(0,62,85,.6))}
+
+/* 05 camino */
+#camino-ch .pills{margin-top:6px}
+
+/* 06 sistema */
+.cats{row-gap:var(--g)}
+.cat{grid-column:span 3;padding:clamp(22px,2.1vw,40px);min-height:clamp(260px,20vw,380px);display:flex;flex-direction:column;gap:14px;border-radius:clamp(10px,.83vw,16px)}
+.cat .t-m{color:var(--k);font-size:clamp(26px,2.3vw,44px);margin-top:auto}
+
+/* 18 juegos */
+.j18{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:var(--g)}
+.j18 .jc{background:var(--crema-2);border-top:6px solid var(--c);display:flex;flex-direction:column;border-radius:0 0 8px 8px}
+.j18 .jc .ph{aspect-ratio:255/215;border-radius:0;background:none;border-bottom:1px solid var(--petroleo);margin:0 6%}
+.j18 .jc .ph img{object-fit:contain;padding:10% 0}
+.j18 .jc:hover .ph img{transform:scale(1.07) rotate(-1deg)}
+.j18 figcaption{padding:clamp(12px,1vw,18px) 8% clamp(14px,1.1vw,20px);display:flex;flex-direction:column;gap:8px}
+.j18 .nm{font-family:var(--f-voz);font-size:clamp(17px,1.25vw,24px);line-height:1.05}
+.j18 .tg{display:flex;align-items:center;gap:8px}
+.j18 .tg i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+
+/* 08 escalas y contextos */
+.esc3 figure{grid-column:span 4;display:flex;flex-direction:column;gap:12px}
+.esc3 .ph{aspect-ratio:544/440}
+.esc3 figcaption{display:flex;flex-direction:column;gap:8px;padding-top:8px}
+.esc3 figcaption .rot{color:var(--rosa)}
+.ctx6 figure{grid-column:span 2;display:flex;flex-direction:column;gap:10px}
+.ctx6 .ph{aspect-ratio:260/220;border-radius:12px}
+.ctx6 figcaption{display:flex;flex-direction:column;gap:4px}
+.ctx6 figcaption .t-m{font-size:clamp(18px,1.35vw,26px)}
+.rv.in .ph img{animation:zoomout 1.4s cubic-bezier(.2,.8,.2,1)}
+@keyframes zoomout{from{transform:scale(1.18)}to{transform:none}}
+
+/* 10 señalética · app · web */
+.saw{border-top:1px solid var(--petroleo);padding-top:clamp(28px,2.5vw,48px);row-gap:var(--g);align-items:start}
+.saw-t{grid-column:1/5;display:flex;flex-direction:column;gap:18px}
+.saw-t > .rot{color:var(--rosa)}
+.sen3{grid-column:5/13;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--g)}
+.sen3 figure{display:flex;flex-direction:column;gap:12px}
+.sen3 .ph{aspect-ratio:355/520}
+.phones4{grid-column:5/13;display:grid;grid-template-columns:repeat(4,1fr);gap:var(--g);align-items:start;padding-bottom:clamp(40px,4vw,80px)}
+.phones4 .phone{position:relative;left:auto;top:auto;margin:0;width:auto;will-change:transform}
+.saw .browser{grid-column:5/13;height:clamp(360px,30vw,580px)}
+#app,#web{height:auto}
+
+/* 11 kit */
+.logos3{row-gap:var(--g)}
+.logos3 .lg{grid-column:span 4;aspect-ratio:544/380;display:grid;place-items:center;border-radius:clamp(10px,.83vw,16px)}
+.logos3 .w{font-family:var(--f-voz);font-size:clamp(44px,5.2vw,100px);line-height:.85;position:relative}
+.logos3 .w img{position:absolute;left:39%;top:-37%;width:31.7%;transform:rotate(7deg);transform-origin:0 0}
+.pal7{display:grid;grid-template-columns:repeat(7,1fr);gap:var(--g)}
+.pal7 .sw{display:flex;flex-direction:column;gap:6px;will-change:transform}
+.pal7 .sw i{display:block;aspect-ratio:1/.9;border-radius:clamp(10px,.83vw,16px);margin-bottom:8px}
+.pal7 .sw b{font-weight:500}
+.combos .cb{border-radius:clamp(10px,.83vw,16px)}
+.tipos3 article{grid-column:span 4;display:flex;flex-direction:column;gap:10px}
+.tipos3 .aa{font-size:clamp(90px,10vw,190px);line-height:1;margin-bottom:8px}
+.bys{row-gap:var(--row)}
+.by{grid-column:1/9;display:flex;flex-direction:column}
+.by6{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--g);align-items:end;min-height:clamp(120px,10vw,200px)}
+.by6 img{width:100%;max-height:clamp(110px,9vw,170px);object-fit:contain;object-position:50% 100%;will-change:transform}
+.pill{align-self:flex-start;margin-top:clamp(28px,3vw,56px);background:var(--rosa);color:var(--crema);border-radius:99px;padding:.35em 1em}
+.sy{grid-column:9/13;display:flex;flex-direction:column}
+.sy .ph{aspect-ratio:544/330}
+.sy4{display:grid;grid-template-columns:1fr 1fr;gap:8px var(--g);margin-top:14px}
+.af6{row-gap:clamp(32px,3vw,56px)}
+.af6 figure{grid-column:span 4;display:flex;flex-direction:column;gap:14px}
+.af6 .ph{aspect-ratio:544/408}
+.af6 figcaption b{color:var(--rosa);font-weight:500;margin-right:1.4em}
+
+/* 12 eficacia: fondo petróleo */
+#eficacia{background:var(--petroleo);color:var(--crema);margin-top:var(--sec);padding-bottom:var(--sec)}
+#eficacia .hd::before{background:var(--crema);opacity:.5}
+#eficacia .hd-eb{color:var(--crema)}
+.efv3 article{grid-column:span 4;display:flex;flex-direction:column;gap:14px}
+.efv3 .n{font-family:var(--f-voz);font-weight:400;color:var(--amarillo);font-size:clamp(28px,2.3vw,44px);line-height:1}
+.efv3 ul{list-style:none;margin:10px 0 0;padding:0}
+.efv3 li{padding:16px 0;border-top:1px solid rgba(254,247,236,.3)}
+
+/* 13 material */
+.lk8{row-gap:var(--g)}
+.lk8 .lk{grid-column:span 3;position:relative;background:var(--crema-2);border:0;border-radius:clamp(10px,.83vw,16px);padding:clamp(22px,1.67vw,32px);min-height:clamp(200px,13vw,250px);transition:background .25s,color .25s,transform .25s}
+.lk8 .lk .rot{color:var(--rosa)}
+.lk8 .lk .t-m{margin-top:auto;display:block}
+.lk8 .lk .ar{position:absolute;right:clamp(22px,1.67vw,32px);top:clamp(18px,1.4vw,28px);font-size:clamp(20px,1.5vw,28px)}
+.lk8 .lk:hover{background:var(--rosa);color:var(--crema);transform:translateY(-4px)}
+.lk8 .lk:hover .rot{color:var(--amarillo)}
+
+/* nav con 13 capítulos */
+.nav ol{gap:clamp(8px,.9vw,18px)}
+@media (max-width:1700px){.nav ol a span{display:none}.nav ol a b{margin-right:0}}
+
+/* portada: la cuadra un poco más angosta y centrada */
+.hero-street{left:calc(var(--m) + var(--col) + var(--g));right:calc(var(--m) + var(--col) + var(--g))}
+
+@media (max-width:900px){
+  .hd-t,.hd-l,.hd-r,.hd-rp,.hd.off .hd-eb,.hd.off .hd-t,.saw-t,.sen3,.phones4,.saw .browser,.by,.sy{grid-column:1/-1}
+  .hd.off .hd-eb{grid-row:auto}.hd.off .hd-t{grid-row:auto}
+  .cond4{grid-template-columns:1fr 1fr}.cond4 .c:nth-child(3){border-left:0}.cond4 .c:nth-child(n+3){border-top:1px solid var(--petroleo)}
+  .act,.esc3 figure,.af6 figure,.efv3 article,.tipos3 article,.logos3 .lg,.st{grid-column:1/-1}
+  .cat,.lk8 .lk,.ctx6 figure{grid-column:span 6}
+  .j18{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .pal7{grid-template-columns:repeat(4,1fr)}
+  .phones4{grid-template-columns:1fr 1fr}
+  .g3-stage{grid-column:1/-1;height:80vh}
+  .preg-box{position:relative;width:auto}.preg{aspect-ratio:auto}
+  #pregunta{height:auto}#pregunta .sticky{position:relative;height:auto}
+  .nav ol{display:none}
+}
+
+/* v9 · ajustes de toti */
+.hd-w{grid-column:1/8;margin-top:clamp(20px,2.4vw,46px)}
+.cond4{border:0;gap:var(--g)}
+.cond4 .c{padding:0;min-height:0}
+.cond4 .c + .c{border-left:0}
+#girar{height:1300vh}
+.g3-text{position:relative;height:100%}
+.g3-panel{position:absolute;inset:auto 0 auto 0;top:50%;transform:translateY(-40%);gap:16px}
+.g3-panel.on{transform:translateY(-50%)}
+.g3-foot{position:absolute;left:0;bottom:40px;display:flex;gap:10px;align-items:baseline}
+.g3-n{font-family:var(--f-voz);font-weight:400;font-size:clamp(40px,3.75vw,72px);line-height:.9;transition:color .3s}
+.g3-drag{margin-left:20px}
+#girar .g3-foot .rot{visibility:visible}
+.g3-stage{grid-column:5/13;position:relative;align-self:stretch;cursor:grab}
+.g3-fb{transition:opacity .4s,transform .3s ease-out;transform-origin:50% 70%}
+.g3-fb img{inset:14% 4% 10%;width:92%;height:76%}
+.g3-stage canvas{inset:0;width:100%;height:100%}
+@media (max-width:900px){.hd-w{grid-column:1/-1}.cond4{grid-template-columns:1fr 1fr}.cond4 .c:nth-child(n+3){border-top:0}#girar{height:auto}.g3-stage{height:70vh}}
+
+/* v9b · escalas de cada juego, afiches en recorrido */
+#escalas,#senal{height:auto}
+.esc2{row-gap:var(--row)}
+.esc2 article{grid-column:span 6;display:flex;flex-direction:column;gap:14px}
+.esc2 article > .rot{color:var(--rosa)}
+.esc-svg{width:100%;height:auto;margin-top:clamp(16px,2vw,40px);overflow:visible}
+.esc-svg text{font-family:var(--f-info);font-size:13px;font-weight:500;letter-spacing:.12em;text-transform:uppercase;fill:var(--petroleo)}
+.esc-svg .gr,.esc-svg .cu{stroke:var(--petroleo);stroke-width:2;opacity:.5}
+.esc-svg .pp circle{fill:none;stroke:var(--petroleo);stroke-width:3}
+.esc-svg .pp path{fill:none;stroke:var(--petroleo);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.esc-svg .md path{fill:none;stroke-width:12;stroke-linecap:round;transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .9s cubic-bezier(.3,1.4,.5,1) var(--d)}
+.esc-svg .bar{stroke-width:14;stroke-linecap:round;transform-box:fill-box;transform-origin:0 50%;transform:scaleX(0);transition:transform 1.1s cubic-bezier(.2,.8,.2,1) var(--d)}
+.esc-svg .cap{font-size:11px;opacity:.6}
+.rv.in .esc-svg .md path{transform:none}
+.rv.in .esc-svg .bar{transform:none}
+.esc-sz{display:flex;flex-wrap:wrap;gap:12px 28px;margin-top:clamp(24px,2.5vw,48px);padding-top:16px;border-top:1px solid var(--linea)}
+.esc-sz span{display:flex;align-items:center;gap:8px}
+.esc-sz i{width:12px;height:12px;border-radius:50%}
+.esc-sz .nt{margin-left:auto;text-transform:none;letter-spacing:0;font-weight:400}
+#afiches{margin-top:var(--row)}
+@media (max-width:900px){.esc2 article{grid-column:1/-1}.esc-sz .nt{margin-left:0}}
+
+/* v11 · ajustes de toti (ronda 3) */
+p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
+.hero-logo .tag{margin-top:2.2em;font-size:clamp(20px,1.9vw,36px)}
+.hero-logo .word img{animation:walkin 2.6s cubic-bezier(.25,.7,.3,1) .25s both}
+@keyframes walkin{0%{translate:-75vw 0;opacity:0}8%{opacity:1}18%{translate:-58vw -14px}30%{translate:-44vw 0}42%{translate:-31vw -14px}54%{translate:-20vw 0}66%{translate:-11vw -12px}78%{translate:-4vw 0}88%{translate:-1vw -6px}100%{translate:0 0}}
+.esc-svg .md path{stroke-width:14}
+.esc-svg .pl{fill:var(--petroleo);opacity:.7}
+.esc-svg text.nm,.esc-svg text.vz{font-family:var(--f-voz);font-size:20px;letter-spacing:0;text-transform:none;font-weight:400}
+.esc-svg text.vz{font-size:16px;opacity:.75}
+.esc-svg .hl{clip-path:inset(0 100% 0 0);transition:clip-path 1.2s ease .1s}
+.rv.in .esc-svg .hl{clip-path:inset(0 0 0 0)}
+.esc-svg .bar{stroke:none;transform:none;clip-path:inset(0 100% 0 0);transition:clip-path 1.2s cubic-bezier(.5,0,.3,1) var(--d)}
+.rv.in .esc-svg .bar{clip-path:inset(0 0 0 0)}
+.esc-svg .fa{fill:var(--crema-2);stroke:var(--petroleo);stroke-width:2;opacity:.9}
+.esc-svg .w{fill:none;stroke:var(--petroleo);stroke-width:2;opacity:.6}
+.esc-svg .cap{font-size:11px;opacity:.6}
+#camino-ch .hd-w .lead{max-width:none}
+.esq-text{grid-column:1/6}
+.esq-text .t-l{text-wrap:balance}
+.esq-steps div{grid-template-columns:40px 1fr}
+#esquema{height:460vh}
+#esquema .sticky{overflow:hidden}
+#sen4{height:420vh;margin-top:var(--row)}
+#sen4 .sticky{align-items:center;border-top:1px solid var(--petroleo)}
+.sen-stack{grid-column:5/13;position:relative;aspect-ratio:1400/934;width:100%;max-height:78vh;justify-self:center}
+.sen-stack .sp{position:absolute;inset:0;margin:0;border-radius:clamp(10px,.83vw,16px);overflow:hidden;box-shadow:0 18px 50px -18px rgba(0,62,85,.45);will-change:transform}
+.sen-stack .sp img{width:100%;height:100%;object-fit:contain;background:var(--crema-2)}
+.sen-stack .sp:not(:first-child){opacity:0}
+.sen-steps{display:flex;flex-direction:column;gap:10px;margin-top:20px}
+.sen-steps span{opacity:.3;transition:opacity .3s;display:flex;gap:14px}
+.sen-steps span.on{opacity:1}
+.sen-steps b{color:var(--rosa);font-weight:500}
+@media (max-width:900px){.esq-text{grid-column:1/-1}#sen4{height:auto}#sen4 .sticky{position:relative;height:auto}.sen-stack{grid-column:1/-1}}
+
+/* v12 */
+#esquema{height:560vh}
+.esq-render{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;pointer-events:none;will-change:transform,opacity;z-index:5}
+
+/* v13 */
+.cam-top{width:100%}
+.valor .it{grid-column:span 3}
+.valor .it:nth-child(1){grid-column:1/4}.valor .it:nth-child(2){grid-column:5/8}.valor .it:nth-child(3){grid-column:9/12}
+.by{grid-column:1/-1}
+.sym4{row-gap:var(--g)}
+.sym-cell{grid-column:span 3;display:flex;flex-direction:column;gap:14px}
+.sym-st{position:relative;aspect-ratio:1;background:var(--crema-2);border-radius:clamp(10px,.83vw,16px);overflow:hidden}
+.sym-st img{position:absolute;inset:14%;width:72%;height:72%;object-fit:contain;transition:opacity .4s}
+.sym-st canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.sym-st canvas.grab{cursor:grabbing}
+.sym-cell.live img{opacity:0}
+.sym-cell figcaption b{font-weight:500;color:var(--rosa)}
+@media (max-width:900px){.valor .it:nth-child(n){grid-column:1/-1}.sym-cell{grid-column:span 6}}
+</style>
+
+<main>
+<!-- 00 · PORTADA -->
+<section id="hero" class="scene" aria-label="jugando, título del proyecto">
+  <div class="sticky">
+    <div class="hero-logo">
+      <h1 class="word">jugando<img src="img/b_gusano.png" alt=""></h1>
+      <p class="tag">Donde el <span class="mk u" data-c="rosa" id="heroMk">camino</span> de todos los días se vuelve juego.</p>
+    </div>
+    <div class="hero-street"><svg id="heroStreet" role="img" aria-label="Una cuadra dibujada: al bajar, un camino de crayón rosa la recorre y los juegos aparecen en la pared, la reja y la vereda"></svg></div>
+    <span class="rot hint" id="hint">Bajá y el camino se pinta ↓</span>
+  </div>
+</section>
+
+<!-- 01 · PROBLEMÁTICA · INVESTIGACIÓN -->
+<section id="problema" aria-label="Problemática e investigación">
+  <div class="wrap">
+    <header class="hd grid">
+      <h2 class="t-xl hd-t">En Balvanera el juego libre<br>quedó <span class="mk u" data-c="petroleo">relegado</span><br>a lo programado.</h2>
+      <p class="lead hd-w rv">En barrios densos como Balvanera hay poco verde y mucho tránsito. Los niños van siempre acompañados y casi no hay lugar para jugar sin un horario ni un destino. Pero todos los días caminan: a la escuela, a la plaza, a casa. Ese recorrido es el tiempo que el proyecto recupera.</p>
+    </header>
+  </div>
+  <div class="scene" id="pregunta">
+    <div class="sticky"><div class="wrap preg-wrap">
+      <div class="preg" id="preg">
+        <img src="img/r_flores.jpg" alt="Dos niños juegan con caños de colores y manijas en forma de flor amurados a una fachada de Balvanera" id="pregImg">
+        <div class="preg-box" id="pregBox"><span class="rot">La pregunta del proyecto</span><h2 class="t-xl">¿Y si el juego estuviera en el <span class="mk o" data-c="rosa" id="qMk">camino?</span></h2></div>
+      </div>
+    </div></div>
+  </div>
+</section>
+
+<!-- 03 · PROPUESTA · QUÉ ES JUGANDO -->
+<section id="propuesta" aria-label="Propuesta: qué es jugando">
+  <div class="wrap">
+    <header class="hd grid">
+      <h2 class="t-xl hd-t">Cada paso, una <span class="mk u" data-c="rosa">nueva</span><br>oportunidad para <span class="mk o" data-c="rosa">jugar.</span></h2>
+    </header>
+    <div class="grid blk"><p class="scrub" id="scrub">Sistema de juegos urbanos para que los recorridos de todos los días amplíen las oportunidades de juego de las infancias. Puede empezar en el camino, durar un ratito y continuar más adelante.</p></div>
+    <div class="grid blk stats3" id="stats">
+      <div class="st rv"><div class="n" data-count="18">18</div><p class="lead">juegos en el camino</p></div>
+      <div class="st rv" style="--rd:.1s"><div class="n" data-count="4">4</div><p class="lead">tipologías</p></div>
+      <div class="st rv" style="--rd:.2s"><div class="n" data-count="3">3</div><p class="lead">escalas: pieza, cuadra y plaza</p></div>
+    </div>
+    <div class="blk">
+      <div class="grid valor">
+        <article class="it rv"><h3 class="t-m">El juego sale de la plaza</h3><p class="body">Se reparte por el barrio: en la pared, la reja, la ochava y el piso que los niños ya recorren.</p></article>
+        <article class="it rv" style="--rd:.12s"><h3 class="t-m">Un ratito, muchas veces</h3><p class="body">Cada juego invita a explorar e inventar, sin una única forma de usarlo.</p></article>
+        <article class="it rv" style="--rd:.24s"><h3 class="t-m">Un sistema, no un objeto</h3><p class="body">Juegos, señalética, app y web hablan el mismo idioma: caño de color, cuatro símbolos y bichos de crayón.</p></article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 02 · USUARIOS · PARA QUIÉN -->
+<section id="usuarios" aria-label="Usuarios, para quién">
+  <div class="wrap">
+    <header class="hd grid">
+      <h2 class="t-xl hd-t">¿Para quién <span class="mk u" data-c="violeta">es?</span></h2>
+      <p class="lead hd-l rv">Jugando está pensado para el niño que juega y para el adulto que lo acompaña en el recorrido de todos los días.</p>
+    </header>
+    <div class="grid blk actores">
+      <div class="act" style="background:var(--amarillo)"><span class="rot">Actor principal</span><h3 class="t-l">Infancias de<br>2 a 8 años</h3><p class="body">Juegan con el cuerpo, la cabeza y los sentidos, siempre acompañados. Para ellos el camino es el lugar de juego.</p><img class="ab" src="img/b_arco.png" alt="Bicho violeta"></div>
+      <div class="act" style="background:var(--petroleo);color:var(--crema)"><span class="rot">Acompañan</span><h3 class="t-l">Adultos<br>responsables</h3><p class="body">Madres, padres, abuelos, cuidadores y docentes. Acompañan el recorrido, se suman al juego y deciden cuánto dura el ratito.</p><img class="ab" src="img/b_pan.png" alt="Bicho naranja"></div>
+    </div>
+    <div class="blk"><span class="rot eb">Cuatro condiciones para que el sistema funcione</span>
+      <div class="cond4">
+        <div class="c rv"><img src="img/b_trompeta.png" alt=""><h3 class="t-m">Presencia infantil</h3><p class="small">Cuadras donde los niños ya están: escuelas, jardines, clubes.</p></div>
+        <div class="c rv" style="--rd:.08s"><img src="img/b_gusano.png" alt=""><h3 class="t-m">Recorrido habitual</h3><p class="small">Los caminos de todos los días: casa, escuela, plaza.</p></div>
+        <div class="c rv" style="--rd:.16s"><img src="img/b_amarillo.png" alt=""><h3 class="t-m">Seguridad y visibilidad</h3><p class="small">Veredas anchas, retiros y ochavas, a la vista del adulto.</p></div>
+        <div class="c rv" style="--rd:.24s"><img src="img/b_violeta.png" alt=""><h3 class="t-m">Conectividad</h3><p class="small">Juegos cerca unos de otros para que el juego continúe.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 06 · SISTEMA · CATEGORÍAS Y TIPOLOGÍAS -->
+<section id="sistema" aria-label="Sistema de piezas">
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">Sistema de piezas</span>
+      <h2 class="t-xl hd-t">Un sistema de piezas que se<br>arma con la <span class="mk u" data-c="naranja">ciudad.</span></h2>
+    </header>
+    <div class="grid blk cats">
+      <div class="cat rv" style="background:var(--petroleo);color:var(--crema);--k:var(--amarillo)"><span class="rot">Entorno</span><h3 class="t-m">Dónde se implanta</h3><p class="body">Pared, reja o piso.</p></div>
+      <div class="cat rv" style="background:var(--amarillo);--k:var(--rosa);--rd:.08s"><span class="rot">Experiencia</span><h3 class="t-m">Cómo se juega</h3><p class="body">Tipología, juego de rol libre o reglado, dinámica y participación.</p></div>
+      <div class="cat rv" style="background:var(--violeta);color:var(--crema);--k:var(--celeste);--rd:.16s"><span class="rot">Escala</span><h3 class="t-m">Qué tamaño tiene</h3><p class="body">Objetual en la vereda, territorial en la plaza.</p></div>
+      <div class="cat rv" style="background:var(--naranja);--k:var(--petroleo);--rd:.24s"><span class="rot">Material</span><h3 class="t-m">Cómo se construye</h3><p class="body">Acero galvanizado pintado, chapa y PEAD.</p></div>
+    </div>
+    <div class="grid blk"><span class="rot" style="grid-column:1/4;color:var(--rosa)">Cuatro tipologías</span><p class="lead" style="grid-column:4/10">Los juegos se ordenan por cómo se juega. Cada tipología tiene su color y su símbolo, que se repiten en el juego, en la señalética y en la app para reconocerla.</p></div>
+    <div class="grid blk tipos" id="tipos"></div>
+  </div>
+</section>
+
+
+<!-- 08 · ESCALAS · CONTEXTOS -->
+<section id="escalas" aria-label="Escalas y contextos">
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">Escalas</span>
+      <h2 class="t-xl hd-t">Cada juego, su <span class="mk u" data-c="violeta">escala.</span></h2>
+      <p class="lead hd-w rv">Cada juego tiene dos escalas, y en cada una puede ser pequeño, mediano o grande.</p>
+    </header>
+    <div class="grid blk esc2">
+      <article class="rv"><span class="rot">Escala objetual</span><h3 class="t-l">Frente al niño y al adulto</h3><p class="body">El tamaño del módulo comparado con el niño y el adulto.</p><svg class="esc-svg" viewBox="0 0 600 310" role="img" aria-label="Tres módulos de caño, pequeño, mediano y grande, comparados con la altura de un niño y de un adulto"><image href="img/cy/l_petroleo.png" x="0" y="266" width="600" height="10" preserveAspectRatio="none" opacity=".55"/><image href="img/cy/l_rosa.png" x="0" y="8" width="600" height="7" preserveAspectRatio="none" opacity=".45" class="hl"/><text x="0" y="-2" class="vz">adulto</text><image href="img/cy/l_celeste.png" x="0" y="118" width="600" height="7" preserveAspectRatio="none" opacity=".6" class="hl"/><text x="0" y="108" class="vz">niño</text><image href="img/b_gusano.png" x="22" y="222" width="90" height="50"/><g class="md" style="--d:0.15s"><path d="M170 270 V224 Q170 208 186 208 H224 Q240 208 240 224 V270" stroke="#FFC721"/><rect x="159" y="264" width="22" height="7" rx="2" class="pl"/><rect x="229" y="264" width="22" height="7" rx="2" class="pl"/><text x="205.0" y="300" text-anchor="middle" class="nm">pequeña</text></g><g class="md" style="--d:0.32999999999999996s"><path d="M285 270 V182 Q285 166 301 166 H364 Q380 166 380 182 V270" stroke="#FF3D00"/><rect x="274" y="264" width="22" height="7" rx="2" class="pl"/><rect x="369" y="264" width="22" height="7" rx="2" class="pl"/><text x="332.5" y="300" text-anchor="middle" class="nm">mediana</text></g><g class="md" style="--d:0.51s"><path d="M425 270 V136 Q425 120 441 120 H539 Q555 120 555 136 V270" stroke="#6E44FF"/><rect x="414" y="264" width="22" height="7" rx="2" class="pl"/><rect x="544" y="264" width="22" height="7" rx="2" class="pl"/><text x="490.0" y="300" text-anchor="middle" class="nm">grande</text></g></svg></article>
+      <article class="rv" style="--rd:.12s"><span class="rot">Escala territorial</span><h3 class="t-l">A lo largo de la cuadra</h3><p class="body">Cuánto ocupa el juego a lo largo de la cuadra.</p><svg class="esc-svg" viewBox="0 0 600 310" role="img" aria-label="Una cuadra con su fachada: el juego pequeño ocupa un tramo corto de vereda, el mediano un tercio y el grande casi toda la cuadra"><path d="M10 170 V30 H300 V20 H590 V170" class="fa"/><rect x="40" y="58" width="34" height="46" class="w"/><rect x="100" y="58" width="34" height="46" class="w"/><rect x="200" y="58" width="34" height="46" class="w"/><rect x="260" y="58" width="34" height="46" class="w"/><rect x="360" y="58" width="34" height="46" class="w"/><rect x="420" y="58" width="34" height="46" class="w"/><rect x="520" y="58" width="34" height="46" class="w"/><rect x="152" y="118" width="30" height="52" class="w"/><image href="img/cy/l_petroleo.png" x="0" y="166" width="600" height="9" preserveAspectRatio="none" opacity=".55"/><g class="tr" style="--d:0.2s"><image href="img/cy/l_amarillo.png" x="40" y="187" width="110" height="18" preserveAspectRatio="none" class="bar"/><text x="160" y="202" class="nm">pequeña</text></g><g class="tr" style="--d:0.4s"><image href="img/cy/l_naranja.png" x="40" y="221" width="230" height="18" preserveAspectRatio="none" class="bar"/><text x="280" y="236" class="nm">mediana</text></g><g class="tr" style="--d:0.6000000000000001s"><image href="img/cy/l_violeta.png" x="40" y="255" width="430" height="18" preserveAspectRatio="none" class="bar"/><text x="480" y="270" class="nm">grande</text></g><text x="10" y="300" class="cap">esquina</text><text x="590" y="300" text-anchor="end" class="cap">esquina</text></svg></article>
+    </div>
+  </div>
+</section>
+
+<!-- 05 · PROPUESTA · EL JUEGO EN EL CAMINO -->
+<section id="camino-ch" aria-label="El juego en el camino, de casa a la escuela">
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">La respuesta · el camino</span>
+      <h2 class="t-xl hd-t">El juego aparece en el <span class="mk u" data-c="rosa">camino.</span></h2>
+      <div class="hd-w rv"><p class="lead">No hay un único recorrido. Los juegos se reparten por el barrio, en la pared, la reja, la ochava y el piso, y cualquier camino de todos los días puede cruzarse con uno. Se juega un ratito y se sigue.</p></div>
+    </header>
+  </div>
+  <div class="scene" id="camino">
+    <div class="sticky">
+      <div class="cam-top wrap grid">
+        <span class="rot">Un recorrido posible · los 18 juegos</span>
+        <div class="cam-tramos rot" id="camTramos"></div>
+        <div class="cam-cnt"><b id="camN">0</b><span class="rot">de <span id="camT">18</span> juegos</span></div>
+      </div>
+      <div class="cam-track" id="camTrack"><svg id="camSvg" role="img" aria-label="Alzado de una cuadra de Balvanera de casa a la escuela: al avanzar aparecen los 18 juegos y un desvío hacia la plaza"></svg></div>
+      <div class="cam-dice" aria-hidden="true"><p class="dice" id="camDice">¡Vamos!</p><img src="img/b_gusano.png" alt=""></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 · PLAZA · UNA RAMA DEL CAMINO -->
+<section id="plaza" aria-label="La plaza, el nodo del sistema">
+  <div class="scene" id="esquema" style="margin-top:var(--sec)">
+    <div class="sticky wrap grid">
+      <div class="esq-text">
+        <span class="rot" style="color:var(--rosa)">Plaza · el nodo</span>
+        <h2 class="t-l">Y cuando los caminos se cruzan, la plaza.</h2>
+        <p class="body">Donde los caminos se cruzan, la plaza de Ayacucho y Perón es el nodo del sistema: el lugar donde las cuatro tipologías se unen.</p>
+        <div class="esq-steps small" id="esqSteps">
+          <div><b>01</b><span><span class="rot">La plaza · el nodo</span><br>Donde los caminos se cruzan, una manzana reúne todo.</span></div>
+          <div><b>02</b><span><span class="rot">4 tipologías</span><br>Físico, exploración, ingenio y sensorial, cada una en su zona.</span></div>
+          <div><b>03</b><span><span class="rot">Juegos</span><br>Un lugar para ver todo junto. Suma al sistema, no lo reemplaza.</span></div>
+        </div>
+      </div>
+      <div class="esq-box" id="esqBox">
+        <img src="img/esq_base.svg" alt="Axonometría de 3 por 3 manzanas con juegos en las veredas y la plaza en el centro" id="l1">
+        <img src="img/esq_lineas.svg" alt="" id="llin">
+        <img src="img/esq_l2.svg" alt="Capa de las 4 tipologías" id="l2">
+        <img src="img/esq_l3.svg" alt="Capa de los juegos en la plaza" id="l3">
+      </div>
+      <img class="esq-render" id="l4" src="img/plaza_hero.jpg" alt="Render de la plaza de Ayacucho y Perón: niños jugando en los juegos de las cuatro tipologías, unidos por caminos de colores">
+    </div>
+  </div>
+</section>
+
+<!-- 10 · SEÑALÉTICA · APP · WEB -->
+<section id="senal" aria-label="Señalética, app y web">
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">Señalética · app · web</span>
+      <h2 class="t-xl hd-t">Encontrar, planificar y entender.</h2>
+      <p class="lead hd-w rv">El adulto que acompaña también es parte del sistema: decide el camino, reconoce los juegos en la calle y entiende qué aporta jugar.</p>
+    </header>
+  </div>
+  <div class="scene" id="sen4">
+    <div class="sticky wrap grid">
+      <div class="saw-t"><span class="rot">01 · Señalética</span><h3 class="t-l">En la calle.</h3><p class="body">El símbolo de la tipología sale de la pared, como un cartel de local, y se ve desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
+        <div class="sen-steps rot" id="senSteps"><span class="on"><b>01</b>Desde la esquina</span><span><b>02</b>Más cerca, el símbolo</span><span><b>03</b>La placa nube</span><span><b>04</b>El juego completo</span></div></div>
+      <div class="sen-stack" id="senStack"><figure class="sp" style="--i:0"><img src="img/sen_calle.jpg" alt="Una cuadra de Balvanera: a lo lejos, el símbolo espiral violeta sale de la pared"></figure><figure class="sp" style="--i:1"><img src="img/sen_brazo.jpg" alt="El símbolo espiral violeta amurado a la fachada"></figure><figure class="sp" style="--i:2"><img src="img/sen_placa2.jpg" alt="Placa nube del juego Ta te tú con QR"></figure><figure class="sp" style="--i:3"><img src="img/sen_tateti.jpg" alt="Niños jugando al Ta te tú en una pared, con la placa nube y el símbolo de Ingenio"></figure></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="grid blk saw" id="app">
+      <div class="saw-t"><span class="rot">02 · App</span><h3 class="t-l">Antes de salir.</h3><p class="body">Desde el destino, la app muestra los juegos del camino y deja elegir el recorrido según la preferencia: por tipo de juego o por distancia. Anticipa el recorrido y cuenta qué aporta cada juego.</p></div>
+      <div class="phones4" id="phones">
+        <div class="phone"><img src="img/app_inicio.jpg" alt="App: mapa de inicio"></div>
+        <div class="phone"><img src="img/app_explorar.jpg" alt="App: explorar juegos por tipología"></div>
+        <div class="phone"><img src="img/app_recorrido.jpg" alt="App: recorrido por Ayacucho"></div>
+        <div class="phone"><img src="img/app_ficha.jpg" alt="App: ficha del juego Gira gira"></div>
+      </div>
+    </div>
+    <div class="grid blk saw" id="web">
+      <div class="saw-t"><span class="rot">03 · Web</span><h3 class="t-l">Entender para acompañar.</h3><p class="body">Soporte informativo y educativo para adultos: qué es el juego libre y el reglado, qué aporta cada juego y por qué la ciudad y los recorridos amplían el juego.</p></div>
+      <div class="browser"><div class="bar"><i></i><i></i><i></i><span>jugando.ar</span></div><div class="view"><img src="img/web_full.jpg" alt="Web de jugando: Cada paso una nueva oportunidad para jugar" id="webimg"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 11 · KIT DE IDENTIDAD -->
+<section id="kit" aria-label="Kit de identidad">
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">Kit de identidad</span>
+      <h2 class="t-xl hd-t">Una identidad hecha con<br><span class="mk o" data-c="amarillo">crayón</span> y caño.</h2>
+      <p class="body hd-l rv">Colores planos, una tipografía para cada voz y bichos dibujados con crayón real. Todo sale del mismo lenguaje que los juegos.</p>
+    </header>
+    <div class="grid blk logos3">
+      <div class="lg rv" style="background:var(--crema-2);color:var(--rosa)"><span class="w">jugando<img src="img/b_gusano.png" alt=""></span></div>
+      <div class="lg rv" style="background:var(--amarillo);color:var(--rosa);--rd:.1s"><span class="w">jugando<img src="img/b_gusano.png" alt=""></span></div>
+      <div class="lg rv" style="background:var(--petroleo);color:var(--amarillo);--rd:.2s"><span class="w">jugando<img src="img/b_gusano.png" alt=""></span></div>
+    </div>
+    <div class="blk"><span class="rot eb">Paleta</span>
+      <div class="pal7" id="paleta">
+        <div class="sw"><i style="background:var(--rosa)"></i><b class="small">Rosa</b><span class="rot">#FF004F</span></div>
+        <div class="sw"><i style="background:var(--petroleo)"></i><b class="small">Petróleo</b><span class="rot">#003E55</span></div>
+        <div class="sw"><i style="background:var(--violeta)"></i><b class="small">Violeta</b><span class="rot">#6E44FF</span></div>
+        <div class="sw"><i style="background:var(--naranja)"></i><b class="small">Naranja</b><span class="rot">#FF3D00</span></div>
+        <div class="sw"><i style="background:var(--celeste)"></i><b class="small">Celeste</b><span class="rot">#00C4FF</span></div>
+        <div class="sw"><i style="background:var(--amarillo)"></i><b class="small">Amarillo</b><span class="rot">#FFC721</span></div>
+        <div class="sw"><i style="background:var(--crema);border:1px solid var(--linea)"></i><b class="small">Crema</b><span class="rot">#FEF7EC</span></div>
+      </div>
+    </div>
+    <div class="blk"><span class="rot eb">Superposiciones permitidas · no hay blanco: donde iría blanco va crema</span>
+      <div class="grid combos">
+        <div class="cb" style="background:var(--celeste);color:var(--violeta)">Aa</div><div class="cb" style="background:var(--celeste);color:var(--rosa)">Aa</div><div class="cb" style="background:var(--amarillo);color:var(--rosa)">Aa</div><div class="cb" style="background:var(--amarillo);color:var(--violeta)">Aa</div><div class="cb" style="background:var(--naranja);color:var(--petroleo)">Aa</div><div class="cb" style="background:var(--petroleo);color:var(--amarillo)">Aa</div>
+      </div>
+    </div>
+    <div class="blk"><span class="rot eb">Tipografías</span>
+      <div class="grid tipos3">
+        <article class="rv"><div class="aa" style="font-family:var(--f-voz);color:var(--rosa)">Aa</div><span class="rot">La voz de jugando · títulos</span><h3 class="t-m">Calistoga</h3><p class="small">Títulos, nombres de juegos y frases cortas.<br>Es lo primero que se lee. Nunca en texto corrido.</p></article>
+        <article class="rv" style="--rd:.1s"><div class="aa" style="font-family:var(--f-info);font-weight:500">Aa</div><span class="rot">La información · textos</span><h3 class="t-m">Gotham Rounded</h3><p class="small">Textos para adultos, tipologías, datos técnicos y rótulos.<br>Book, Medium y Bold.</p></article>
+        <article class="rv" style="--rd:.2s"><div class="aa" style="font-family:var(--f-bicho);font-weight:600;color:var(--violeta)">Aa</div><span class="rot">La voz de los personajes</span><h3 class="t-m">Shantell Sans</h3><p class="small">Sólo lo que dicen los personajes, en globos o frases con flecha. Máximo dos líneas.</p></article>
+      </div>
+    </div>
+    <div class="grid blk bys">
+      <div class="by" id="bichoRow"><span class="rot eb">Bichos · crayón real escaneado</span>
+        <div class="by6"><img src="img/b_celesteA.png" alt="Bicho celeste"><img src="img/b_amarillo.png" alt="Bicho amarillo"><img src="img/b_violeta.png" alt="Bicho violeta"><img src="img/b_banana.png" alt="Bicho banana"><img src="img/b_trompeta.png" alt="Bicho trompeta"><img src="img/b_rosa.png" alt="Bicho rosa"></div>
+        <p class="dice pill">¡Vení a jugar!</p></div>
+    </div>
+    <div class="blk"><span class="rot eb">Símbolos 3D · uno por tipología · arrastrá para girarlos</span>
+      <div class="grid sym4"><figure class="sym-cell rv" data-k="fisico" style="--rd:0.0s"><div class="sym-st"><img src="img/sym_fisico.png" alt="Símbolo de Físico: onda"><canvas aria-label="Símbolo de Físico en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Físico</b> · onda</figcaption></figure><figure class="sym-cell rv" data-k="exploracion" style="--rd:0.08s"><div class="sym-st"><img src="img/sym_exploracion.png" alt="Símbolo de Exploración: triángulo"><canvas aria-label="Símbolo de Exploración en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Exploración</b> · triángulo</figcaption></figure><figure class="sym-cell rv" data-k="ingenio" style="--rd:0.16s"><div class="sym-st"><img src="img/sym_ingenio.png" alt="Símbolo de Ingenio: asterisco"><canvas aria-label="Símbolo de Ingenio en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Ingenio</b> · asterisco</figcaption></figure><figure class="sym-cell rv" data-k="sensorial" style="--rd:0.24s"><div class="sym-st"><img src="img/sym_sensorial.png" alt="Símbolo de Sensorial: espiral"><canvas aria-label="Símbolo de Sensorial en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Sensorial</b> · espiral</figcaption></figure></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">En la calle · afiches</span>
+      <h2 class="t-xl hd-t">La identidad sale a la <span class="mk u" data-c="amarillo">vereda.</span></h2>
+    </header>
+  </div>
+  <div class="scene" id="afiches">
+    <div class="sticky">
+      <div class="af-track" id="afTrack">
+        <figure><img src="img/af_1.jpg" alt="Afiche amarillo: Cada paso una nueva oportunidad para jugar"><figcaption><span class="rot">01</span><span class="rot">Cada paso, una nueva oportunidad</span></figcaption></figure>
+        <figure><img src="img/af_4.jpg" alt="Afiche crema: Girando, dale una vuelta al camino de siempre"><figcaption><span class="rot">02</span><span class="rot">Girando</span></figcaption></figure>
+        <figure><img src="img/af_3.jpg" alt="Afiche frente a una escuela: Mirá. Probá. Inventá."><figcaption><span class="rot">03</span><span class="rot">Mirá. Probá. Inventá.</span></figcaption></figure>
+        <figure><img src="img/af_6.jpg" alt="Afiche: Salgan a descubrir, con una membrana y un bicho"><figcaption><span class="rot">04</span><span class="rot">Salgan a descubrir</span></figcaption></figure>
+        <figure><img src="img/af_2.jpg" alt="Afiche: ¿Me escuchás? Hay sonidos por descubrir cerca de casa"><figcaption><span class="rot">05</span><span class="rot">¿Me escuchás?</span></figcaption></figure>
+        <figure><img src="img/af_5.jpg" alt="Afiche: disco giratorio en una reja, Más rápido"><figcaption><span class="rot">06</span><span class="rot">Más rápido</span></figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- 04 · AUDIOVISUAL -->
+<section id="video" aria-label="Audiovisual">
+  <div class="wrap"><header class="hd grid">
+    <h2 class="t-xl hd-t">Un día en Balvanera, <span class="mk u" data-c="amarillo">jugando.</span></h2>
+  </header></div>
+  <div class="scene" id="vscene" style="height:220vh">
+    <div class="sticky" style="display:grid;place-items:center">
+      <div class="vframe" id="vframe">
+        <img src="img/video_poster.jpg" alt="Fotograma provisorio: un niño se cuelga de los arcos amarillos en una ochava de Balvanera">
+        <span class="play" aria-hidden="true"></span>
+        <div class="vlab"><span class="rot">Audiovisual · en edición</span><span class="rot">G22_Audiovisual_Bulbarella-DeVicentis-Suarez</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 13 · MATERIAL · LINKS -->
+<section id="links" aria-label="Material y links">
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">Material · links</span>
+      <h2 class="t-xl hd-t">Todo el <span class="mk u" data-c="rosa">proyecto.</span></h2>
+      <p class="lead hd-w rv">Manuales, piezas y materiales para conocer el sistema completo.</p>
+    </header>
+    <div class="grid blk lk8">
+      <a class="lk rv" href="#"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Manual de identidad</span><span class="small">Logo, paleta, tipografías, bichos y símbolos</span></a>
+      <a class="lk rv" href="#" style="--rd:.06s"><span class="rot">Impreso</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Catálogo de juegos</span><span class="small">Los 18 juegos por tipología</span></a>
+      <a class="lk rv" href="#" style="--rd:.12s"><span class="rot">Prototipo</span><span class="ar" aria-hidden="true">→</span><span class="t-m">App</span><span class="small">Planificar el recorrido</span></a>
+      <a class="lk rv" href="#" style="--rd:.18s"><span class="rot">Sitio</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Web</span><span class="small">Entender para acompañar</span></a>
+      <a class="lk rv" href="#"><span class="rot">Técnico</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Fichas técnicas</span><span class="small">Medidas, fijaciones y materiales</span></a>
+      <a class="lk rv" href="#" style="--rd:.06s"><span class="rot">Rhino · PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Señalética</span><span class="small">Símbolos de pared y placa nube</span></a>
+      <a class="lk rv" href="#" style="--rd:.12s"><span class="rot">Impreso</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Librito para niños</span><span class="small">Colorear, stickers y bichos escondidos</span></a>
+      <a class="lk rv" href="#" style="--rd:.18s"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Bitácora</span><span class="small">El proceso completo del semestre</span></a>
+    </div>
+  </div>
+</section>
+
+
+
+
+
+
+
+
+
+
+
+
+
+</main>
+
+
+<footer>
+  <div class="wrap grid">
+    <div class="w">jugando<img src="img/b_gusano.png" alt=""></div>
+    <div class="cred"><span class="rot">Laboratorio de Diseño VIII · UTDT 2026</span><span class="t-m">Grupo 22</span><p>Josefina Bulbarella<br>Josefina De Vicentis<br>Victoria Suárez</p></div>
+  </div>
+</footer>
+
+<div class="gridov" aria-hidden="true"><div class="wrap grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+<script src="js/crayon.js"></script>
+<script src="js/glue.js"></script>
+<script type="module" src="js/sym3d.js"></script>
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), map=(v,a,b)=>clamp((v-a)/(b-a));
+const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2, lerp=(a,b,t)=>a+(b-a)*t;
+const lite=()=>innerWidth<=900||matchMedia('(prefers-reduced-motion: reduce)').matches;
+const prog=el=>{const r=el.getBoundingClientRect();const tot=r.height-innerHeight;return tot>0?clamp(-r.top/tot):clamp((innerHeight-r.top)/(innerHeight+r.height));};
+const inview=el=>{const r=el.getBoundingClientRect();return clamp((innerHeight-r.top)/(innerHeight+r.height));};
+
+/* marcas de crayón: cada una usa un trazo escaneado */
+$$('.mk').forEach(m=>{const c=m.dataset.c||'rosa'; m.style.setProperty('--img',`url(img/cy/${m.classList.contains('o')?'c':'l'}_${c}.png)`);});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -18% 0px'});
+$$('.ch,.hd,.rv').forEach(e=>io.observe(e));
+setTimeout(()=>$('#heroMk').classList.add('in'),900);
+
+/* datos */
+const T={F:{n:'Físico',c:'#FFC721',sub:'Cuerpo en juego',d:'Equilibrio y movimiento: trepar, saltar, pasar por arriba y por abajo.',ico:'fisico'},
+E:{n:'Exploración',c:'#FF3D00',sub:'Creatividad en juego',d:'Girar, deslizar y combinar para probar qué pasa.',ico:'exploracion'},
+I:{n:'Ingenio',c:'#00C4FF',sub:'Cabeza en juego',d:'Memoria, estrategia y turnos.',ico:'ingenio'},
+S:{n:'Sensorial',c:'#6E44FF',sub:'Sentidos en juego',d:'Escuchar, mirar y tocar.',ico:'sensorial'}};
+const J=[['03','A ver si llego','F'],['08','Paso a paso','F'],['11','Seguí que llegás','F'],['13','Arriba y abajo','F'],['14','Paso a nivel','F'],['15','Trepa trepa','F'],
+['01','Va y viene','E'],['05','Dalo vuelta','E'],['06','Gira gira','E'],['12','Banco loco','E'],['16','Dale color','E'],['17','Vuelta y vuelta','E'],['18','Por acá pasa','E'],
+['02','¿Dónde está?','I'],['07','Ta te tú','I'],['04','¿Me escuchás?','S'],['10','Toca toca','S'],['20','¿Qué ves?','S']];
+const ORDER=['F','E','I','S'];
+const FG={F:['#FFC721','#FF004F'],E:['#FF3D00','#003E55'],I:['#00C4FF','#6E44FF'],S:['#6E44FF','#FFC721']};
+const tg=$('#tipos');
+ORDER.forEach((k,i)=>{const t=T[k];const js=J.filter(j=>j[2]===k);
+  tg.insertAdjacentHTML('beforeend',`<article class="tc rv" style="--bg:${FG[k][0]};--fg:${FG[k][1]};--rd:${i*.1}s"><div class="tc-sym"><span class="rot"><span>0${i+1}</span></span><img src="img/pin_${t.ico}.png" alt="Símbolo ${t.n}"></div><div class="tc-txt"><span class="rot">${t.sub}</span><h3 class="tc-n">${t.n}</h3><p class="small">${t.d}</p></div></article>`);});
+$$('#tipos .rv').forEach(e=>io.observe(e));
+const tgl=()=>document.body.classList.toggle('showgrid');
+addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))tgl();});
+
+/* scrub */
+const sc=$('#scrub');const words=sc.textContent.trim().split(/\s+/);
+sc.innerHTML=words.map(w=>`<span class="${/urbanos|infancias|camino|ratito/i.test(w)?'hl':''}">${w}</span>`).join(' ');
+const ws=$$('#scrub span');
+
+const counters=$$('[data-count]');let counted=false;
+
+function frame(){
+  
+    if(lite()){ JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); return; }
+  /* PORTADA */
+  { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); $('#hint').style.opacity=1-map(p,0,.08); }
+  /* SCRUB */
+  { const r=sc.getBoundingClientRect(); const p=clamp((innerHeight*.85-r.top)/(r.height+innerHeight*.35)); const n=Math.round(p*ws.length); ws.forEach((w,i)=>w.classList.toggle('on',i<n)); }
+  if(!counted){ const r=$('#stats').getBoundingClientRect(); if(r.top<innerHeight*.85){counted=true; counters.forEach(c=>{const end=+c.dataset.count;const t0=performance.now();const tick=t=>{const k=clamp((t-t0)/1200);c.textContent=Math.round(end*ease(k));if(k<1)requestAnimationFrame(tick)};c.textContent='0';requestAnimationFrame(tick);});}}
+  /* AUDIOVISUAL: el cuadro crece de 8 columnas a pantalla completa */
+  { const p=prog($('#vscene')); const a=ease(map(p,.05,.7)); const vf=$('#vframe'); const c8=$('#vframe').parentElement.clientWidth;
+    vf.style.width=`calc(${lerp(1,0,a)} * (var(--col)*8 + var(--g)*7) + ${a*100}vw)`; }
+  /* PREGUNTA: la foto se acerca y sube el cartel amarillo */
+  { const p=prog($('#pregunta')); $('#qMk').classList.toggle('in',p>.35); $('#pregImg').style.transform=`scale(${lerp(1.22,1,ease(map(p,0,.6)))})`; $('#pregBox').style.transform=`translateY(${lerp(105,0,ease(map(p,.12,.45)))}%)`; }
+  /* USUARIOS: los bichos flotan */
+  $$('.act .ab').forEach((b,i)=>{const p=inview(b); b.style.transform=`translateY(${lerp(60,-30,p)}px) rotate(${(p-.5)*(i?-16:16)}deg)`;});
+  /* CAMINO horizontal */
+  { const p=prog($('#camino')); const sv=$('#camSvg'); const hpx=sv.getBoundingClientRect().height; const s=hpx/1000; const wpx=JG_CAM.W*s;
+    if(sv._w!==wpx){sv.style.width=wpx+'px';sv._w=wpx;} const max=Math.max(0,wpx-innerWidth); const q=map(p,.03,.97);
+    sv.style.transform=`translateX(${-max*q}px)`; JG_CAM.update((max*q+innerWidth*(.25+.75*q))/s); }
+  /* TIPOLOGÍAS: el cartel se mece con el scroll */
+  $$('#tipos .tc-sym img').forEach((im,i)=>{const p=inview(im); im.style.transform=`rotate(${(p-.5)*(i%2?-8:8)}deg)`;});
+  /* AFICHES: recorrido horizontal */
+  { const p=prog($('#afiches')); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
+  /* ESQUEMA: capas y después se entra en la última */
+  { const p0=prog($('#esquema')); const p=map(p0,0,.58); const a2=ease(map(p,.12,.45)), a3=ease(map(p,.42,.78)); const z=ease(map(p0,.6,.8)); const r4=ease(map(p0,.76,.9)); const L4=$('#l4'); L4.style.opacity=r4; L4.style.transform=`scale(${lerp(1.25,1,ease(map(p0,.76,1)))})`;
+    $('#l2').style.opacity=map(p,.1,.18)*(1-z); $('#l3').style.opacity=map(p,.4,.48);
+    $('#l2').style.transform=`translateY(${lerp(25.9,0,a2)}%) scale(${lerp(1/1.3,1,a2)})`;
+    $('#l3').style.transformOrigin='50% 21%'; $('#l3').style.transform=`translateY(${lerp(51.9,0,a3)+z*26}%) scale(${lerp(1/1.7,1,a3)*(1+z*1.5)})`;
+    $('#l1').style.opacity=1-z; $('#llin').style.opacity=map(p,.78,.9)*(1-z); $('.esq-text').style.opacity=1-z*1.4; const step=p<.3?0:(p<.6?1:2); $$('#esqSteps > div').forEach((d,i)=>d.classList.toggle('on',i<=step)); }
+  /* SEÑALÉTICA: las fotos se superponen, de lejos a cerca */
+  { const p=prog($('#sen4')); const k=p*4; $$('#senStack .sp').forEach((f,i)=>{ if(!i){f.style.transform=`scale(${lerp(1,.96,clamp(k-1))})`;return;} const a=ease(clamp(k-i+.35)); f.style.transform=`translateY(${(1-a)*110}%) rotate(${(1-a)*(i%2?4:-4)}deg) scale(${lerp(1,.96,clamp(k-i-1))})`; f.style.opacity=a>0?1:0; });
+    const st=Math.min(3,Math.floor(k+.35)); $$('#senSteps span').forEach((d,i)=>d.classList.toggle('on',i===st)); }
+  /* APP: las pantallas suben escalonadas */
+  { const a=ease(map(inview($('#phones')),.05,.55)); $$('#phones .phone').forEach((ph,i)=>{ph.style.transform=`translateY(${lerp(160+i*50,[0,56,16,72][i],a)}px) rotate(${lerp([-6,4,-3,5][i],0,a)}deg)`;}); }
+  /* WEB: la página corre dentro del navegador */
+  { const im=$('#webimg'); const vh=im.parentElement.offsetHeight; im.style.transform=`translateY(${-(im.offsetHeight-vh)*ease(map(inview(im.parentElement),.2,.85))}px)`; }
+  /* PALETA */
+  $$('#paleta .sw').forEach((d,i)=>{const p=inview($('#paleta')); d.style.transform=`translateY(${lerp(60,0,ease(map(p,.05+i*.03,.35+i*.03)))}%)`;});
+  /* BICHOS: saltan de a uno */
+  { const p=inview($('#bichoRow')); $$('.by6 img').forEach((b,i)=>{const a=ease(map(p,.08+i*.04,.3+i*.04)); b.style.transform=`translateY(${lerp(80,0,a)}%) rotate(${Math.sin(p*12+i)*6*a}deg)`; b.style.opacity=a;}); }
+}
+let ticking=false;
+addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false;});}},{passive:true});
+addEventListener('resize',frame); addEventListener('load',frame); frame();
+})();
+</script>
+
