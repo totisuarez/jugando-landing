@@ -641,6 +641,13 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 .web-scene #web{position:sticky;top:0;height:100vh;align-content:center}
 .web-scene .browser{height:min(78vh,calc(100vh - 120px))}
 .pill{background:none;color:var(--rosa);padding:0;border-radius:0}
+
+/* v17: video real */
+.vframe video{width:100%;height:100%;object-fit:contain;background:var(--petroleo);display:block}
+.lk8 a.lk:not([href]){cursor:default}
+.lk8 a.lk:not([href]) .ar{display:none}
+.lk8 a.lk:not([href]):hover{background:var(--crema-2);color:var(--petroleo);transform:none}
+.lk8 a.lk:not([href]):hover .rot{color:var(--rosa)}
 </style>
 
 <main>
@@ -845,7 +852,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
       <div class="lg rv" style="background:var(--amarillo);color:var(--rosa);--rd:.1s"><span class="w">jugando<img src="img/b_gusano.png" alt=""></span></div>
       <div class="lg rv" style="background:var(--petroleo);color:var(--amarillo);--rd:.2s"><span class="w">jugando<img src="img/b_gusano_osc.png" alt=""></span></div>
     </div>
-    <div class="blk"><span class="rot eb">Paleta</span>
+    <div class="blk"><span class="rot eb">Paleta de colores</span>
       <div class="pal7" id="paleta">
         <div class="sw"><i style="background:var(--rosa)"></i><b class="small">Rosa</b><span class="rot">#FF004F</span></div>
         <div class="sw"><i style="background:var(--petroleo)"></i><b class="small">Petróleo</b><span class="rot">#003E55</span></div>
@@ -856,7 +863,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
         <div class="sw"><i style="background:var(--crema);border:1px solid var(--linea)"></i><b class="small">Crema</b><span class="rot">#FEF7EC</span></div>
       </div>
     </div>
-    <div class="blk"><span class="rot eb">Superposiciones permitidas · no hay blanco: donde iría blanco va crema</span>
+    <div class="blk"><span class="rot eb">Superposiciones permitidas</span>
       <div class="grid combos">
         <div class="cb" style="background:var(--celeste);color:var(--violeta)">Aa</div><div class="cb" style="background:var(--celeste);color:var(--rosa)">Aa</div><div class="cb" style="background:var(--amarillo);color:var(--rosa)">Aa</div><div class="cb" style="background:var(--amarillo);color:var(--violeta)">Aa</div><div class="cb" style="background:var(--naranja);color:var(--petroleo)">Aa</div><div class="cb" style="background:var(--petroleo);color:var(--amarillo)">Aa</div>
       </div>
@@ -869,7 +876,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
       </div>
     </div>
     <div class="grid blk bys">
-      <div class="by" id="bichoRow"><span class="rot eb">Bichos · crayón real escaneado</span>
+      <div class="by" id="bichoRow"><span class="rot eb">Personajes · crayón real escaneado</span>
         <div class="by6"><img src="img/b_celesteA.png" alt="Bicho celeste"><img src="img/b_amarillo.png" alt="Bicho amarillo"><img src="img/b_violeta.png" alt="Bicho violeta"><img src="img/b_banana.png" alt="Bicho banana"><img src="img/b_trompeta.png" alt="Bicho trompeta"><img src="img/b_rosa.png" alt="Bicho rosa"></div>
         <p class="dice pill">¡Vení a jugar!</p></div>
     </div>
@@ -906,9 +913,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
   <div class="scene" id="vscene" style="height:220vh">
     <div class="sticky" style="display:grid;place-items:center">
       <div class="vframe" id="vframe">
-        <img src="img/video_poster.jpg" alt="Fotograma provisorio: un niño se cuelga de los arcos amarillos en una ochava de Balvanera">
-        <span class="play" aria-hidden="true"></span>
-        <div class="vlab"><span class="rot">Audiovisual · en edición</span><span class="rot">G22_Audiovisual_Bulbarella-DeVicentis-Suarez</span></div>
+        <video src="video/jugando_audiovisual.mp4" poster="img/video_poster2.jpg" controls playsinline preload="metadata" aria-label="Audiovisual de jugando: un día en Balvanera"></video>
       </div>
     </div>
   </div>
@@ -923,14 +928,14 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
       <p class="lead hd-w rv">Manuales, piezas y materiales para conocer el sistema completo.</p>
     </header>
     <div class="grid blk lk8">
-      <a class="lk rv" href="#"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Manual de identidad</span><span class="small">Logo, paleta, tipografías, bichos y símbolos</span></a>
-      <a class="lk rv" href="#" style="--rd:.06s"><span class="rot">Impreso</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Catálogo de juegos</span><span class="small">Los 18 juegos por tipología</span></a>
-      <a class="lk rv" href="#" style="--rd:.12s"><span class="rot">Prototipo</span><span class="ar" aria-hidden="true">→</span><span class="t-m">App</span><span class="small">Planificar el recorrido</span></a>
-      <a class="lk rv" href="#" style="--rd:.18s"><span class="rot">Sitio</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Web</span><span class="small">Entender para acompañar</span></a>
-      <a class="lk rv" href="#"><span class="rot">Técnico</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Fichas técnicas</span><span class="small">Medidas, fijaciones y materiales</span></a>
-      <a class="lk rv" href="#" style="--rd:.06s"><span class="rot">Rhino · PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Señalética</span><span class="small">Símbolos de pared y placa nube</span></a>
-      <a class="lk rv" href="#" style="--rd:.12s"><span class="rot">Impreso</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Librito para niños</span><span class="small">Colorear, stickers y bichos escondidos</span></a>
-      <a class="lk rv" href="#" style="--rd:.18s"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Bitácora</span><span class="small">El proceso completo del semestre</span></a>
+      <a class="lk rv" href="https://drive.google.com/file/d/1RRsgPsizfulCdUYDiTV6iyq6vMqTMsgQ/view?usp=sharing" target="_blank" rel="noopener"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Catálogo de juegos</span><span class="small">Los 18 juegos por tipología</span></a>
+      <a class="lk rv" href="https://drive.google.com/file/d/1bScLLPDMXcnEFYzci8xnHH1XJDq6PoM8/view?usp=drivesdk" target="_blank" rel="noopener" style="--rd:0.06s"><span class="rot">Prototipo</span><span class="ar" aria-hidden="true">→</span><span class="t-m">App</span><span class="small">Planificar el recorrido</span></a>
+      <a class="lk rv" href="https://finibulbarella.github.io/jugando-web/" target="_blank" rel="noopener" style="--rd:0.12s"><span class="rot">Sitio</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Web</span><span class="small">Entender para acompañar</span></a>
+      <a class="lk rv" href="https://drive.google.com/file/d/13oPTnEblUi4jmJcv4hsUXlJGju1f6YVU/view?usp=sharing" target="_blank" rel="noopener" style="--rd:0.18s"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Librito para niños</span><span class="small">Colorear, stickers y personajes escondidos</span></a>
+      <a class="lk rv" href="https://drive.google.com/file/d/16Jil07xGmKs2Qr0OpeTHxtPpWwWybGN6/view?usp=sharing" target="_blank" rel="noopener"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Tarjetas para padres</span><span class="small">Ideas para acompañar el juego en el camino</span></a>
+      <a class="lk rv" style="--rd:0.06s"><span class="rot">Imágenes</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Secuencia de imágenes</span><span class="small">El juego en el camino, paso a paso</span></a>
+      <a class="lk rv" style="--rd:0.12s"><span class="rot">Rhino · PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Señalética</span><span class="small">Símbolos de pared y placa nube</span></a>
+      <a class="lk rv" style="--rd:0.18s"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Bitácora</span><span class="small">El proceso completo del semestre</span></a>
     </div>
   </div>
 </section>

@@ -49,8 +49,8 @@ Calistoga y Shantell Sans se cargan desde Google Fonts.
 
 ## Cosas para completar
 
-- Links reales de los 8 materiales: buscá `href="#"` en la sección «13 · Material» de `index.html`.
-- Video: cuando esté, reemplazá la imagen de `#vframe` (sección «04 · Audiovisual») por un `<video>` o un iframe de YouTube/Vimeo.
+- Links que faltan: «Secuencia de imágenes», «Señalética» y «Bitácora» en la sección «Material» de `index.html` (son `<a class="lk">` sin href: agregá `href="..." target="_blank"`).
+- Video: `video/jugando_audiovisual.mp4` (sección «Audiovisual»).
 
 ## Tipografías
 
