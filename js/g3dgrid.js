@@ -37,7 +37,7 @@ async function init(){
 uniform float uU; attribute vec4 aCtr;
 float backE(float t){ float c=1.6; float q=t-1.; return 1.+(c+1.)*q*q*q+c*q*q; }`)
     .replace('#include <begin_vertex>',`#include <begin_vertex>
-float tt=clamp((uU-aCtr.w*.7)/.3,0.,1.); float e=tt>=1.?1.:backE(tt);
+float tt=clamp((uU-aCtr.w*.6)/.4,0.,1.); float e=tt>=1.?1.:backE(tt);
 vec3 pv=vec3(aCtr.x,aCtr.y,aCtr.z);
 transformed=pv+(transformed-pv)*max(e,0.);`); };
   const shad=new THREE.Mesh(new THREE.CircleGeometry(.5,48),new THREE.MeshBasicMaterial({color:0x003E55,transparent:true,opacity:.07,depthWrite:false}));
@@ -67,7 +67,7 @@ transformed=pv+(transformed-pv)*max(e,0.);`); };
   const tgt=new THREE.Vector3(), V=new THREE.Vector3();
   (function loop(now){ requestAnimationFrame(loop); if(!seen)return;
     const p=prog(); const W=stage.clientWidth, H=stage.clientHeight; const port=W<H;
-    const si=Math.min(STAGES.length-1,Math.floor(map(p,.04,.62)*STAGES.length)); let [k,cx,cy]=STAGES[si]; if(port)[cx,cy]=[Math.min(cx,cy),Math.max(cx,cy)];
+    const si=Math.min(STAGES.length-1,Math.floor(map(p,.03,.7)*STAGES.length)); let [k,cx,cy]=STAGES[si]; if(port)[cx,cy]=[Math.min(cx,cy),Math.max(cx,cy)];
     if(port&&k===18){cx=3;cy=6;}
     const gap=Math.max(8,Math.min(18,W*.009)), cw=(W-gap*(cx-1))/cx, ch=(H-gap*(cy-1))/cy;
     U.value=map(p,.03,.92);
@@ -76,9 +76,9 @@ transformed=pv+(transformed-pv)*max(e,0.);`); };
     cells.forEach((c,i)=>{ const on=i<k;
       if(on){ const col=i%cx, row=Math.floor(i/cx); const T={x:col*(cw+gap),y:row*(ch+gap),w:cw,h:ch};
         if(!c.r){ c.r={x:T.x+T.w/2,y:T.y+T.h/2,w:0,h:0}; }
-        for(const q of ['x','y','w','h']) c.r[q]+=(T[q]-c.r[q])*.16; }
+        for(const q of ['x','y','w','h']) c.r[q]+=(T[q]-c.r[q])*.07; }
       else if(c.r){ c.r.w*=.8; c.r.h*=.8; if(c.r.w<2)c.r=null; }
-      c.a+=((on?1:0)-c.a)*.14;
+      c.a+=((on?1:0)-c.a)*.06;
       const el=c.el; if(!c.r){ el.style.opacity=0; return; }
       el.style.opacity=c.a.toFixed(3); el.style.transform=`translate(${c.r.x}px,${c.r.y}px)`; el.style.width=c.r.w+'px'; el.style.height=c.r.h+'px';
       const M=models[c.gi]; if(!M||c.r.w<20||c.r.h<20) return;
