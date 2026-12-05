@@ -31,7 +31,7 @@ async function init(){
   const sun=new THREE.DirectionalLight(0xffffff,1.5); sun.position.set(-1.6,3.4,2.6); S.add(sun);
   const cam=new THREE.PerspectiveCamera(24,1,.02,60);
   const U={value:0};
-  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:0});
+  const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:0,side:THREE.DoubleSide});
   mat.onBeforeCompile=sh=>{ sh.uniforms.uU=U;
     sh.vertexShader=sh.vertexShader.replace('#include <common>',`#include <common>
 uniform float uU; attribute vec4 aCtr;
