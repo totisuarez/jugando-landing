@@ -120,7 +120,7 @@ function street(svg,cfg){
   const W=x+(cfg.end||60);
   // fondos por tramo
   tramos.forEach((t,i)=>{
-    if(cfg.tramoLabels){el('text',{x:t.x0,y:118,class:'st-tramo'},top).textContent=t.name;}
+    if(cfg.tramoLabels){el('text',{x:t.x0-10,y:G+118,class:'st-tramo'},top).textContent=t.name.toLowerCase();}
     if(t.kind==='reja'){facade(back,t.x0-40,t.x1-t.x0-60,0,G,'reja');return;}
     if(t.kind==='ochava'){const mid=t.x0+(t.x1-t.x0)*.18; facade(back,t.x0-40,mid-t.x0-40,600,G);
       const cz=el('g',{},back); for(let k=0;k<6;k++)el('rect',{x:mid+20+k*42,y:G+30,width:22,height:70,fill:'#003E55',opacity:.12},cz);

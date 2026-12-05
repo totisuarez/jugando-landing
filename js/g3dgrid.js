@@ -9,6 +9,7 @@ const G=[['Por acá pasa','E'],['Toca toca','S'],['A ver si llego','F'],['Dale c
 const TN={F:'Físico',E:'Exploración',I:'Ingenio',S:'Sensorial'}, TC={F:'#FFC721',E:'#FF3D00',I:'#00C4FF',S:'#6E44FF'};
 // orden en que se suman a la pantalla (mezcla tipologías)
 const ORDER=[8,1,16,12,3,15,5,9,2,13,11,4,0,14,6,10,7,17];
+const SAY=['¡Mirá, se arman!','¡Uno más!','¡Y otro!','¡Cuántos juegos!','¡Ya casi!','¡Los 18 juntos!']; let lastSi=-1;
 const STAGES=[[2,2,1],[4,2,2],[6,3,2],[9,3,3],[12,4,3],[18,6,3]];
 let gl=false; try{ gl=!!(document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl')); }catch(e){}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), map=(v,a,b)=>clamp((v-a)/(b-a)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -70,6 +71,7 @@ transformed=pv+(transformed-pv)*max(e,0.);`); };
     if(port&&k===18){cx=3;cy=6;}
     const gap=Math.max(8,Math.min(18,W*.009)), cw=(W-gap*(cx-1))/cx, ch=(H-gap*(cy-1))/cy;
     U.value=map(p,.03,.92);
+    if(si!==lastSi){ lastSi=si; const N=document.getElementById('j3N'), D=document.getElementById('j3Dice'); if(N)N.textContent=k; if(D){ D.textContent=SAY[si]; D.classList.add('pop'); setTimeout(()=>D.classList.remove('pop'),320);} }
     R.setScissor(0,0,W,H); R.setViewport(0,0,W,H); R.clear();
     cells.forEach((c,i)=>{ const on=i<k;
       if(on){ const col=i%cx, row=Math.floor(i/cx); const T={x:col*(cw+gap),y:row*(ch+gap),w:cw,h:ch};
