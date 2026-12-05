@@ -39,7 +39,7 @@ index.html        toda la página: estructura, estilos y animaciones de scroll
 js/crayon.js      trazos de crayón (camino de la portada y del recorrido)
 js/glue.js        dibujo de la cuadra de la portada y del camino horizontal
 js/sym3d.js       los 4 símbolos de tipología en 3D (se giran arrastrando)
-js/vyv3d.js       «Va y viene» se arma en 3D al bajar (js/vyv.json: modelo exportado del Rhino)
+js/g3dgrid (los 18 juegos en 3D).js       «Va y viene» se arma en 3D al bajar (js/vyv.json: modelo exportado del Rhino)
 js/three/         three.js (librería 3D, local)
 img/              fotos, renders, bichos, afiches, app y web
 img/cy/           trazos de crayón escaneados
