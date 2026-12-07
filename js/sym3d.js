@@ -57,4 +57,4 @@ function cell(el){
     renderer.render(scene,cam); })(performance.now());
   el.classList.add('live');
 }
-if(ok) document.querySelectorAll('.sym-cell').forEach(el=>{try{cell(el);}catch(e){console.warn('símbolo 3D',e);}});
+if(ok) document.querySelectorAll(".sym3d").forEach(el=>{try{cell(el);}catch(e){console.warn('símbolo 3D',e);}});

@@ -761,6 +761,75 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 .lp-base{display:block;width:112%;height:clamp(14px,1.2vw,22px);background:linear-gradient(#cfd3d4,#9ea5a8);border-radius:2px 2px clamp(14px,1.3vw,24px) clamp(14px,1.3vw,24px);position:relative}
 .lp-base::before{content:"";position:absolute;left:50%;top:0;width:16%;height:40%;background:#b4babc;border-radius:0 0 10px 10px;transform:translateX(-50%)}
 @media (max-width:900px){.laptop,.sen-txt .saw-t,.sen-b,.sen-say{grid-column:1/-1}.sen-say{justify-self:start}#sen4{height:auto}#sen4 .sticky{position:relative;height:auto}.sen-split{display:grid;grid-template-columns:1fr 1fr;gap:10px;height:auto}.sen-split .sq{position:relative;width:auto!important;height:auto!important;transform:none!important;opacity:1!important}.sen-split .sq img{aspect-ratio:3/2}}
+
+/* v27 · cajas con respuesta */
+.cat{position:relative;overflow:hidden;cursor:pointer;outline:none;transition:transform .45s cubic-bezier(.3,1.4,.5,1)}
+.cat .t-m{transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.cat-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s cubic-bezier(.2,.8,.2,1)}
+.cat-a > p{overflow:hidden;opacity:0;transform:translateY(14px);transition:opacity .35s,transform .5s cubic-bezier(.2,.8,.2,1);font-size:clamp(17px,1.3vw,25px)}
+.cat-plus{position:absolute;top:clamp(18px,1.9vw,36px);right:clamp(18px,1.9vw,36px);width:clamp(26px,2vw,38px);aspect-ratio:1;border-radius:50%;border:2px solid currentColor;transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s}
+.cat-plus::before,.cat-plus::after{content:"";position:absolute;left:50%;top:50%;width:44%;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.cat-plus::after{transform:translate(-50%,-50%) rotate(90deg)}
+.cat-b{position:absolute;right:clamp(14px,1.5vw,28px);top:clamp(12px,1.2vw,22px);width:clamp(54px,5vw,96px);transform:translateY(-140%) rotate(-25deg);transition:transform .6s cubic-bezier(.3,1.5,.5,1);pointer-events:none}
+.cat:hover,.cat:focus-visible,.cat.open{transform:translateY(-6px)}
+.cat:hover .cat-a,.cat:focus-visible .cat-a,.cat.open .cat-a{grid-template-rows:1fr}
+.cat:hover .cat-a > p,.cat:focus-visible .cat-a > p,.cat.open .cat-a > p{opacity:1;transform:none;transition-delay:.12s}
+.cat:hover .cat-plus,.cat:focus-visible .cat-plus,.cat.open .cat-plus{transform:scale(0) rotate(90deg);opacity:0}
+.cat:hover .cat-b,.cat:focus-visible .cat-b,.cat.open .cat-b{transform:none;animation:hcb .9s ease-in-out .5s infinite alternate}
+/* v27 · escalas en escena */
+#escScene{height:260vh;margin-top:var(--row)}
+#escScene .sticky{display:flex;align-items:center}
+.esc-in{width:100%}
+.esc2{row-gap:var(--row)}
+.esc2 article{grid-column:span 6;display:flex;flex-direction:column;gap:14px}
+.esc-svg{margin-top:clamp(10px,1.2vw,24px)}
+.esc-svg .ref{stroke:var(--petroleo);stroke-width:1.5;stroke-dasharray:4 6;opacity:.45}
+.esc-svg text.vz{font-family:var(--f-info);font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;opacity:.7}
+.esc-svg .md{opacity:.16;transition:opacity .5s}
+.esc-svg .md path{transform:scaleY(.15);transition:transform .8s cubic-bezier(.3,1.4,.5,1)}
+.esc-svg .md.past path,.esc-svg .md.on path{transform:none}
+.esc-svg .md.past{opacity:.28}
+.esc-svg .md.on{opacity:1}
+.esc-svg .tr .bar{clip-path:inset(0 100% 0 0);transition:clip-path 1s cubic-bezier(.5,0,.3,1)}
+.esc-svg .tr.on .bar{clip-path:inset(0 0 0 0)}
+.esc-svg .tr.past .bar{clip-path:inset(0 0 0 0);opacity:0}
+.esc-svg .tk{stroke:var(--petroleo);stroke-width:2;opacity:.25}
+.esc-svg .tr.on .tk{opacity:.8}
+.esc-svg .fa{fill:var(--crema-2);stroke:var(--petroleo);stroke-width:2;opacity:.9}
+.esc-svg .vd{fill:var(--crema-2);opacity:.6}
+.esc-sz{display:flex;align-items:center;justify-content:center;gap:clamp(10px,1.5vw,30px);margin-top:clamp(20px,2.6vw,50px);flex-wrap:wrap}
+.esc-sz button{font:inherit;font-family:var(--f-voz);font-size:clamp(24px,2.3vw,44px);line-height:1;color:var(--petroleo);background:none;border:0;padding:.15em .1em .3em;cursor:pointer;opacity:.35;position:relative;transition:opacity .3s}
+.esc-sz button::after{content:"";position:absolute;left:-6%;width:112%;bottom:-.05em;height:.32em;background:url(img/cy/l_rosa.png) center/100% 100% no-repeat;clip-path:inset(0 100% 0 0);transition:clip-path .6s cubic-bezier(.6,.1,.3,1)}
+.esc-sz button.on{opacity:1}
+.esc-sz button.on::after{clip-path:inset(0 0 0 0)}
+.esc-sz button:hover{opacity:.8}
+.esc-sz .say{margin-left:clamp(10px,2vw,40px)}
+@media (max-width:900px){#escScene{height:auto}#escScene .sticky{position:relative;height:auto;padding-block:40px}.esc2 article{grid-column:1/-1}.esc-sz .say{margin-left:0}}
+/* v27 · señalética */
+.sen-txt{align-items:start}
+.sen-txt .saw-t{grid-column:1/6}
+.sen-r{grid-column:7/13;display:flex;flex-direction:column;gap:clamp(18px,1.6vw,30px);padding-top:calc(clamp(11px,.73vw,14px)*1.3 + 18px)}
+.sen-r .lead{margin:0}
+@media (max-width:900px){.sen-r{grid-column:1/-1;padding-top:0}}
+/* v27 · logos nuevos */
+.logos6{row-gap:clamp(30px,4vw,80px);align-items:center;margin-top:calc(var(--row)*1.2)}
+.logos6 .lg{grid-column:span 4;margin:0;display:grid;place-items:center;padding-inline:clamp(4px,1.4vw,28px);transition:transform .5s cubic-bezier(.3,1.5,.5,1)}
+.logos6 .lg img{width:100%;height:auto;max-height:clamp(90px,8.6vw,166px);object-fit:contain}
+.logos6 .lg:hover{transform:rotate(-3deg) scale(1.06)}
+.logos6 .lg:nth-child(even):hover{transform:rotate(3deg) scale(1.06)}
+@media (max-width:900px){.logos6 .lg{grid-column:span 6}}
+/* v27 · símbolos de tipología girables */
+.tc-sym img{left:16%;top:16%;width:68%;height:68%;object-position:50% 50%;transition:opacity .4s}
+.tc-sym canvas{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:pan-y}
+.tc-sym canvas.grab{cursor:grabbing}
+.tc-sym.live img{opacity:0}
+.tc-sym .rot{z-index:1;pointer-events:none}
+.tc-sym .drag{opacity:.55}
+.tc-sym:not(.live) .drag{visibility:hidden}
+main{position:relative}
+#trazo{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+main > section{z-index:1}
+#trazo .tz-head{transition:opacity .3s}
 </style>
 
 <main>
@@ -853,10 +922,10 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
       <h2 class="t-xl hd-t">Un sistema de piezas que se<br>arma con la <span class="mk h" data-c="naranja">ciudad.</span></h2>
     </header>
     <div class="grid blk cats">
-      <div class="cat rv" style="background:var(--petroleo);color:var(--crema);--k:var(--amarillo)"><span class="rot">Entorno</span><h3 class="t-m">Dónde se implanta</h3><p class="body">Pared, reja o piso.</p></div>
-      <div class="cat rv" style="background:var(--amarillo);--k:var(--rosa);--rd:.08s"><span class="rot">Experiencia</span><h3 class="t-m">Cómo se juega</h3><p class="body">Tipología, juego de rol libre o reglado, dinámica y participación.</p></div>
-      <div class="cat rv" style="background:var(--violeta);color:var(--crema);--k:var(--celeste);--rd:.16s"><span class="rot">Escala</span><h3 class="t-m">Qué tamaño tiene</h3><p class="body">Objetual en la vereda, territorial en la plaza.</p></div>
-      <div class="cat rv" style="background:var(--naranja);--k:var(--petroleo);--rd:.24s"><span class="rot">Material</span><h3 class="t-m">Cómo se construye</h3><p class="body">Acero galvanizado pintado, chapa y PEAD.</p></div>
+      <div class="cat rv" tabindex="0" style="background:var(--petroleo);color:var(--crema);--k:var(--amarillo);--rd:0.00s"><span class="rot">Entorno</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_amarillo.png" alt=""><h3 class="t-m">Dónde se implanta</h3><div class="cat-a"><p class="lead">En la pared, la reja, la ochava o el piso que los niños ya recorren.</p></div></div>
+      <div class="cat rv" tabindex="0" style="background:var(--amarillo);color:var(--petroleo);--k:var(--rosa);--rd:0.08s"><span class="rot">Experiencia</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_violeta.png" alt=""><h3 class="t-m">Cómo se juega</h3><div class="cat-a"><p class="lead">Según su tipología, libre o con reglas, con su dinámica y su forma de participar.</p></div></div>
+      <div class="cat rv" tabindex="0" style="background:var(--violeta);color:var(--crema);--k:var(--celeste);--rd:0.16s"><span class="rot">Escala</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_trompeta.png" alt=""><h3 class="t-m">Qué tamaño tiene</h3><div class="cat-a"><p class="lead">Objetual, frente al niño y al adulto. Territorial, a lo largo de la cuadra.</p></div></div>
+      <div class="cat rv" tabindex="0" style="background:var(--naranja);color:var(--petroleo);--k:var(--petroleo);--rd:0.24s"><span class="rot">Material</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_celesteA.png" alt=""><h3 class="t-m">Cómo se construye</h3><div class="cat-a"><p class="lead">Caño de acero galvanizado pintado, chapa y PEAD.</p></div></div>
     </div>
     <div class="grid blk"><span class="rot" style="grid-column:1/4;color:var(--rosa)">Cuatro tipologías</span><p class="lead" style="grid-column:4/10">Los juegos se ordenan por cómo se juega. Cada tipología tiene su color y su símbolo, que se repiten en el juego, en la señalética y en la app para reconocerla.</p></div>
     <div class="grid blk tipos" id="tipos"></div>
@@ -872,10 +941,15 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
       <h2 class="t-xl hd-t">Cada juego, su <span class="mk w" data-c="violeta">escala.</span></h2>
       <p class="lead hd-w rv">Cada juego tiene dos escalas, y en cada una puede ser pequeño, mediano o grande.</p>
     </header>
-    <div class="grid blk esc2">
-      <article class="rv"><span class="rot">Escala objetual</span><h3 class="t-l">Frente al niño y al adulto</h3><p class="body">El tamaño del módulo comparado con el niño y el adulto.</p><svg class="esc-svg" viewBox="0 0 600 310" role="img" aria-label="Tres módulos de caño, pequeño, mediano y grande, comparados con la altura de un niño y de un adulto"><image href="img/cy/l_petroleo.png" x="0" y="266" width="600" height="10" preserveAspectRatio="none" opacity=".55"/><image href="img/cy/l_rosa.png" x="0" y="8" width="600" height="7" preserveAspectRatio="none" opacity=".45" class="hl"/><text x="0" y="-2" class="vz">adulto</text><image href="img/cy/l_celeste.png" x="0" y="118" width="600" height="7" preserveAspectRatio="none" opacity=".6" class="hl"/><text x="0" y="108" class="vz">niño</text><image href="img/b_gusano.png" x="22" y="222" width="90" height="50"/><g class="md" style="--d:0.15s"><path d="M170 270 V224 Q170 208 186 208 H224 Q240 208 240 224 V270" stroke="#FFC721"/><rect x="159" y="264" width="22" height="7" rx="2" class="pl"/><rect x="229" y="264" width="22" height="7" rx="2" class="pl"/><text x="205.0" y="300" text-anchor="middle" class="nm">pequeña</text></g><g class="md" style="--d:0.32999999999999996s"><path d="M285 270 V182 Q285 166 301 166 H364 Q380 166 380 182 V270" stroke="#FF3D00"/><rect x="274" y="264" width="22" height="7" rx="2" class="pl"/><rect x="369" y="264" width="22" height="7" rx="2" class="pl"/><text x="332.5" y="300" text-anchor="middle" class="nm">mediana</text></g><g class="md" style="--d:0.51s"><path d="M425 270 V136 Q425 120 441 120 H539 Q555 120 555 136 V270" stroke="#6E44FF"/><rect x="414" y="264" width="22" height="7" rx="2" class="pl"/><rect x="544" y="264" width="22" height="7" rx="2" class="pl"/><text x="490.0" y="300" text-anchor="middle" class="nm">grande</text></g></svg></article>
-      <article class="rv" style="--rd:.12s"><span class="rot">Escala territorial</span><h3 class="t-l">A lo largo de la cuadra</h3><p class="body">Cuánto ocupa el juego a lo largo de la cuadra.</p><svg class="esc-svg" viewBox="0 0 600 310" role="img" aria-label="Una cuadra con su fachada: el juego pequeño ocupa un tramo corto de vereda, el mediano un tercio y el grande casi toda la cuadra"><path d="M10 170 V30 H300 V20 H590 V170" class="fa"/><rect x="40" y="58" width="34" height="46" class="w"/><rect x="100" y="58" width="34" height="46" class="w"/><rect x="200" y="58" width="34" height="46" class="w"/><rect x="260" y="58" width="34" height="46" class="w"/><rect x="360" y="58" width="34" height="46" class="w"/><rect x="420" y="58" width="34" height="46" class="w"/><rect x="520" y="58" width="34" height="46" class="w"/><rect x="152" y="118" width="30" height="52" class="w"/><image href="img/cy/l_petroleo.png" x="0" y="166" width="600" height="9" preserveAspectRatio="none" opacity=".55"/><g class="tr" style="--d:0.2s"><image href="img/cy/l_amarillo.png" x="40" y="187" width="110" height="18" preserveAspectRatio="none" class="bar"/><text x="160" y="202" class="nm">pequeña</text></g><g class="tr" style="--d:0.4s"><image href="img/cy/l_naranja.png" x="40" y="221" width="230" height="18" preserveAspectRatio="none" class="bar"/><text x="280" y="236" class="nm">mediana</text></g><g class="tr" style="--d:0.6000000000000001s"><image href="img/cy/l_violeta.png" x="40" y="255" width="430" height="18" preserveAspectRatio="none" class="bar"/><text x="480" y="270" class="nm">grande</text></g></svg></article>
-    </div>
+  </div>
+  <div class="scene" id="escScene">
+    <div class="sticky"><div class="wrap esc-in">
+      <div class="grid esc2">
+        <article><span class="rot">Escala objetual</span><h3 class="t-l">Frente al niño y al adulto</h3><p class="body">El tamaño del módulo comparado con el niño y el adulto.</p><svg class="esc-svg" viewBox="0 0 600 340" role="img" aria-label="Tres módulos de caño, pequeño, mediano y grande, comparados con la altura de un niño y de un adulto"><line x1="0" x2="600" y1="50" y2="50" class="ref"/><text x="600" y="42" text-anchor="end" class="vz">adulto</text><line x1="0" x2="600" y1="140" y2="140" class="ref"/><text x="600" y="132" text-anchor="end" class="vz">niño</text><image href="img/cy/l_petroleo.png" x="0" y="296" width="600" height="10" preserveAspectRatio="none" opacity=".55"/><g class="md" data-i="0"><path d="M150 300 V246 Q150 230 166 230 H214 Q230 230 230 246 V300" stroke="#FFC721"/><rect x="139" y="294" width="22" height="7" rx="2" class="pl"/><rect x="219" y="294" width="22" height="7" rx="2" class="pl"/></g><g class="md" data-i="1"><path d="M270 300 V194 Q270 178 286 178 H354 Q370 178 370 194 V300" stroke="#FF3D00"/><rect x="259" y="294" width="22" height="7" rx="2" class="pl"/><rect x="359" y="294" width="22" height="7" rx="2" class="pl"/></g><g class="md" data-i="2"><path d="M410 300 V126 Q410 110 426 110 H544 Q560 110 560 126 V300" stroke="#6E44FF"/><rect x="399" y="294" width="22" height="7" rx="2" class="pl"/><rect x="549" y="294" width="22" height="7" rx="2" class="pl"/></g></svg></article>
+        <article><span class="rot">Escala territorial</span><h3 class="t-l">A lo largo de la cuadra</h3><p class="body">Cuánto ocupa el juego a lo largo de la cuadra.</p><svg class="esc-svg" viewBox="0 0 600 340" role="img" aria-label="Una cuadra con sus casas: el juego pequeño ocupa un tramo corto de vereda, el mediano varios frentes y el grande casi toda la cuadra"><rect x="10" y="190" width="140" height="110" class="fa"/><rect x="20" y="212" width="26" height="36" class="w"/><rect x="67" y="212" width="26" height="36" class="w"/><rect x="114" y="212" width="26" height="36" class="w"/><rect x="150" y="150" width="140" height="150" class="fa"/><rect x="160" y="172" width="26" height="36" class="w"/><rect x="207" y="172" width="26" height="36" class="w"/><rect x="254" y="172" width="26" height="36" class="w"/><rect x="290" y="205" width="130" height="95" class="fa"/><rect x="310" y="227" width="26" height="36" class="w"/><rect x="374" y="227" width="26" height="36" class="w"/><rect x="420" y="165" width="170" height="135" class="fa"/><rect x="435" y="187" width="26" height="36" class="w"/><rect x="492" y="187" width="26" height="36" class="w"/><rect x="549" y="187" width="26" height="36" class="w"/><rect x="196" y="248" width="26" height="52" class="w"/><rect x="0" y="300" width="600" height="34" class="vd"/><image href="img/cy/l_petroleo.png" x="0" y="296" width="600" height="10" preserveAspectRatio="none" opacity=".55"/><g class="tr" data-i="0"><image href="img/cy/l_amarillo.png" x="30" y="308" width="100" height="20" preserveAspectRatio="none" class="bar"/><line x1="130" x2="130" y1="304" y2="332" class="tk"/></g><g class="tr" data-i="1"><image href="img/cy/l_naranja.png" x="30" y="308" width="250" height="20" preserveAspectRatio="none" class="bar"/><line x1="280" x2="280" y1="304" y2="332" class="tk"/></g><g class="tr" data-i="2"><image href="img/cy/l_violeta.png" x="30" y="308" width="540" height="20" preserveAspectRatio="none" class="bar"/><line x1="570" x2="570" y1="304" y2="332" class="tk"/></g></svg></article>
+      </div>
+      <div class="esc-sz" id="escSz" role="tablist" aria-label="Tamaño"><button role="tab" data-i="0" class="on">pequeña</button><button role="tab" data-i="1">mediana</button><button role="tab" data-i="2">grande</button><div class="say" aria-hidden="true"><img src="img/b_banana.png" alt=""><p class="dice" id="escDice">¡Bajá y crece!</p></div></div>
+    </div></div>
   </div>
 </section>
 
@@ -946,8 +1020,8 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
   </div>
   <div class="wrap"><div class="grid blk sen-txt">
     <div class="saw-t"><span class="rot">01 · Señalética</span><h3 class="t-l">En la calle.</h3></div>
-    <p class="body sen-b rv">El símbolo de la tipología sale de la pared, como un cartel de local, y se ve desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
-    <div class="say rv sen-say" aria-hidden="true"><img src="img/b_trompeta.png" alt=""><p class="dice">¡Mirá, ahí hay un juego!</p></div>
+    <div class="sen-r rv"><p class="lead">El símbolo de la tipología sale de la pared, como un cartel de local, y se ve desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
+    <div class="say" aria-hidden="true"><img src="img/b_trompeta.png" alt=""><p class="dice">¡Mirá, ahí hay un juego!</p></div></div>
   </div></div>
   <div class="scene" id="sen4">
     <div class="sticky"><div class="sen-split" id="senSplit">
@@ -982,10 +1056,13 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
       <h2 class="t-xl hd-t">Una identidad que sale<br>a <span class="mk o" data-c="amarillo">jugar.</span></h2>
       <p class="body hd-l rv">Colores planos, una tipografía para cada voz y personajes dibujados con crayón real. Todo sale del mismo lenguaje que los juegos.</p>
     </header>
-    <div class="grid blk logos3">
-      <div class="lg rv" style="background:var(--crema-2);color:var(--rosa)"><span class="w">jugando<img src="img/b_gusano.png" alt=""></span></div>
-      <div class="lg rv" style="background:var(--amarillo);color:var(--rosa);--rd:.1s"><span class="w">jugando<img src="img/b_gusano.png" alt=""></span></div>
-      <div class="lg rv" style="background:var(--petroleo);color:var(--amarillo);--rd:.2s"><span class="w">jugando<img src="img/b_gusano_osc.png" alt=""></span></div>
+    <div class="grid blk logos6">
+      <figure class="lg rv" style="--rd:0.00s"><img src="img/logo_n1.png" alt="Logo jugando en rosa con gusano celeste"></figure>
+      <figure class="lg rv" style="--rd:0.08s"><img src="img/logo_n2.png" alt="Logo jugando en violeta con bicho naranja"></figure>
+      <figure class="lg rv" style="--rd:0.16s"><img src="img/logo_n3.png" alt="Logo jugando en naranja con trompeta rosa"></figure>
+      <figure class="lg rv" style="--rd:0.00s"><img src="img/logo_n4.png" alt="Logo jugando en amarillo con bicho violeta"></figure>
+      <figure class="lg rv" style="--rd:0.08s"><img src="img/logo_n5.png" alt="Logo jugando en celeste con bicho violeta"></figure>
+      <figure class="lg rv" style="--rd:0.16s"><img src="img/logo_n6.png" alt="Logo jugando en rosa con bicho amarillo"></figure>
     </div>
     <div class="blk"><span class="rot eb">Paleta de colores</span>
       <div class="pal7" id="paleta">
@@ -1015,10 +1092,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
         <div class="by6"><img src="img/b_celesteA.png" alt="Bicho celeste"><img src="img/b_amarillo.png" alt="Bicho amarillo"><img src="img/b_violeta.png" alt="Bicho violeta"><img src="img/b_banana.png" alt="Bicho banana"><img src="img/b_trompeta.png" alt="Bicho trompeta"><img src="img/b_rosa.png" alt="Bicho rosa"></div>
         <p class="dice pill">¡Vení a jugar!</p></div>
     </div>
-    <div class="blk"><span class="rot eb">Símbolos 3D · uno por tipología · arrastrá para girarlos</span>
-      <div class="grid sym4"><figure class="sym-cell rv" data-k="fisico" style="--rd:0.0s"><div class="sym-st"><img src="img/sym_fisico.png" alt="Símbolo de Físico: onda"><canvas aria-label="Símbolo de Físico en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Físico</b> · onda</figcaption></figure><figure class="sym-cell rv" data-k="exploracion" style="--rd:0.08s"><div class="sym-st"><img src="img/sym_exploracion.png" alt="Símbolo de Exploración: triángulo"><canvas aria-label="Símbolo de Exploración en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Exploración</b> · triángulo</figcaption></figure><figure class="sym-cell rv" data-k="ingenio" style="--rd:0.16s"><div class="sym-st"><img src="img/sym_ingenio.png" alt="Símbolo de Ingenio: asterisco"><canvas aria-label="Símbolo de Ingenio en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Ingenio</b> · asterisco</figcaption></figure><figure class="sym-cell rv" data-k="sensorial" style="--rd:0.24s"><div class="sym-st"><img src="img/sym_sensorial.png" alt="Símbolo de Sensorial: espiral"><canvas aria-label="Símbolo de Sensorial en 3D: arrastrá para girarlo"></canvas></div><figcaption class="rot"><b>Sensorial</b> · espiral</figcaption></figure></div>
     </div>
-  </div>
   <div class="wrap">
     <header class="hd grid">
       <span class="rot hd-eb">En la calle · afiches</span>
@@ -1098,6 +1172,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 <div class="gridov" aria-hidden="true"><div class="wrap grid"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
 <script src="js/crayon.js"></script>
 <script src="js/glue.js"></script>
+<script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
 <script>
@@ -1133,7 +1208,7 @@ const ORDER=['F','E','I','S'];
 const FG={F:['#FFC721','#FF004F'],E:['#FF3D00','#003E55'],I:['#00C4FF','#6E44FF'],S:['#6E44FF','#FFC721']};
 const tg=$('#tipos');
 ORDER.forEach((k,i)=>{const t=T[k];const js=J.filter(j=>j[2]===k);
-  tg.insertAdjacentHTML('beforeend',`<article class="tc rv" style="--bg:${FG[k][0]};--fg:${FG[k][1]};--rd:${i*.1}s"><div class="tc-sym"><span class="rot"><span>0${i+1}</span></span><img src="img/pin_${t.ico}.png" alt="Símbolo ${t.n}"></div><div class="tc-txt"><span class="rot">${t.sub}</span><h3 class="tc-n">${t.n}</h3><p class="small">${t.d}</p></div></article>`);});
+  tg.insertAdjacentHTML('beforeend',`<article class="tc rv" style="--bg:${FG[k][0]};--fg:${FG[k][1]};--rd:${i*.1}s"><div class="tc-sym sym3d" data-k="${t.ico}"><span class="rot"><span>0${i+1}</span><span class="drag">arrastrá ↻</span></span><img src="img/sym_${t.ico}.png" alt="Símbolo ${t.n}"><canvas aria-label="Símbolo de ${t.n} en 3D: arrastrá para girarlo"></canvas></div><div class="tc-txt"><span class="rot">${t.sub}</span><h3 class="tc-n">${t.n}</h3><p class="small">${t.d}</p></div></article>`);});
 $$('#tipos .rv').forEach(e=>io.observe(e));
 const tgl=()=>document.body.classList.toggle('showgrid');
 addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))tgl();});
@@ -1144,10 +1219,18 @@ sc.innerHTML=words.map(w=>`<span class="${/urbanos|infancias/i.test(w)?'hl':''}"
 const ws=$$('#scrub span');
 
 const counters=$$('[data-count]');let counted=false;
+/* escalas */
+let escCur=-1, escHold=0; const ESCD=['¡Bajá y crece!','¡Ya me llega!','¡Es más alto que yo!'];
+function setEsc(i){ if(i===escCur)return; escCur=i; $$('#escSz button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i);});
+  $$('#escScene .md,#escScene .tr').forEach(g=>{const j=+g.dataset.i; g.classList.toggle('on',j===i); g.classList.toggle('past',j<i);});
+  const d=$('#escDice'); d.textContent=ESCD[i]; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); }
+$$('#escSz button').forEach(b=>b.addEventListener('click',()=>{ setEsc(+b.dataset.i); escHold=1; clearTimeout(setEsc.t); setEsc.t=setTimeout(()=>escHold=0,2500); }));
+setEsc(0);
+$$('.cat').forEach(c=>c.addEventListener('click',()=>{const o=!c.classList.contains('open'); $$('.cat').forEach(x=>x.classList.remove('open')); c.classList.toggle('open',o);}));
 
 function frame(){
   
-    if(lite()){ JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); return; }
+    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); return; }
   /* PORTADA */
   { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); $('.hero-deco').style.transform=`translateY(${-p*60}px)`; }
   /* SCRUB */
@@ -1164,8 +1247,8 @@ function frame(){
   { const p=prog($('#camino')); const sv=$('#camSvg'); const hpx=sv.getBoundingClientRect().height; const s=hpx/1000; const wpx=JG_CAM.W*s;
     if(sv._w!==wpx){sv.style.width=wpx+'px';sv._w=wpx;} const max=Math.max(0,wpx-innerWidth); const q=map(p,.03,.97);
     sv.style.transform=`translateX(${-max*q}px)`; JG_CAM.update((max*q+innerWidth*(.25+.75*q))/s); }
-  /* TIPOLOGÍAS: el cartel se mece con el scroll */
-  $$('#tipos .tc-sym img').forEach((im,i)=>{const p=inview(im); im.style.transform=`rotate(${(p-.5)*(i%2?-8:8)}deg)`;});
+  /* ESCALAS: al bajar se pasa de pequeña a mediana a grande */
+  { const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
   /* AFICHES: recorrido horizontal */
   { const p=prog($('#afiches')); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
   /* ESQUEMA: capas y después se entra en la última */
