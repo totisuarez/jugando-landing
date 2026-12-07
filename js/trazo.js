@@ -1,4 +1,4 @@
-/* jugando · un crayón rosa va dibujando un camino suelto por los márgenes mientras se baja,
+/* jugando · un crayón rosa dibuja un tramo de camino cada vez que se pasa de un capítulo a otro,
    y en la portada escribe la bajada */
 (function(){
 const NS='http://www.w3.org/2000/svg';
@@ -51,44 +51,29 @@ function build(){
   const side=s=>s?[W-hi,W-lo]:[lo,hi];
   const mtop=main.getBoundingClientRect().top+scrollY;
   const secs=IDS.map(id=>document.getElementById(id)).filter(Boolean).map(s=>{const r=s.getBoundingClientRect();const hd=s.firstElementChild&&s.firstElementChild.querySelector&&s.firstElementChild.querySelector(':scope > header.hd');return {t:r.top+scrollY-mtop,b:r.bottom+scrollY-mtop,open:!!hd};});
-  const P=[]; let sdx=0; let [a,b]=side(0); let x=(a+b)/2, y=Math.max(0,(secs[0]?secs[0].t:0)+40);
-  P.push(`M${W*.47},${y-40} C${W*.3},${y-30} ${x+90},${y-10} ${x},${y+120}`); y+=120;
-  // tramo suelto: curvas de período variable que se mecen de un borde al otro del margen, a veces un rulito
-  const run=y1=>{ while(y1-y>60){ const yy=Math.min(y1,y+1500); let d=`M${x.toFixed(1)},${y.toFixed(1)}`; let cy=y;
-      while(cy<yy-1){ const st=Math.min(yy-cy,200+rnd()*300); const [a,b]=side(sdx); const nx=a+(b-a)*(.15+rnd()*.7);
-        if(rnd()<.3 && st>240 && b-a>50){ // rulito
-          const r=Math.min(30,(b-a)*.4), my=cy+st*.5, dir=x<(a+b)/2?1:-1;
-          d+=` C${x},${cy+st*.25} ${x+dir*r*1.6},${my-r*1.4} ${x+dir*r*1.2},${my}`;
-          d+=` C${x+dir*r*.9},${my+r*1.1} ${x-dir*r*.4},${my+r*.6} ${x+dir*r*.2},${my-r*.4}`;
-          d+=` C${x+dir*r*.8},${my-r*1.2} ${nx},${cy+st*.7} ${nx},${cy+st}`;
-        } else { const k1=(rnd()-.5)*(b-a)*1.1, k2=(rnd()-.5)*(b-a)*1.1;
-          d+=` C${(x+k1).toFixed(1)},${(cy+st*.38).toFixed(1)} ${(nx+k2).toFixed(1)},${(cy+st*.62).toFixed(1)} ${nx.toFixed(1)},${(cy+st).toFixed(1)}`; }
-        x=nx; cy+=st; }
-      P.push(d); y=yy; } };
-  secs.forEach((s,i)=>{
-    const nx=secs[i+1]; if(!nx){ run(s.b-80); return; }
-    if(!nx.open){ run(nx.t+40); return; }           // cruza sólo donde arranca un capítulo con aire arriba
-    const y0=nx.t+20, y1=nx.t+150; run(y0);
-    const [a2,b2]=side(1-sdx); const x2=(a2+b2)/2, dir=x2>x?1:-1, ym=y0+55;
-    const d=`M${x},${y0} C${x+dir*40},${y0+50} ${x+dir*W*.2},${ym+30} ${W*.5},${ym+10} S${x2-dir*W*.12},${ym-30} ${x2},${y1}`;
-    P.push(d); sdx=1-sdx; x=x2; y=y1; });
+  // v29: el crayón sólo dibuja al pasar de un capítulo a otro; dentro de cada sección queda quieto
+  const P=[]; let sdx=0;
+  const cross=(y0,y1,k)=>{ const [a,b]=side(sdx), [a2,b2]=side(1-sdx); const x=(a+b)/2, x2=(a2+b2)/2, dir=x2>x?1:-1, ym=(y0+y1)/2;
+    const rx=W*(.3+rnd()*.4), r=18+rnd()*8;
+    let d=`M${x},${y0-12} C${x},${y0+8} ${x+dir*W*.08},${ym} ${rx-dir*r*2},${ym}`;
+    d+=` C${rx},${ym} ${rx+dir*r},${ym-r*1.6} ${rx},${ym-r*1.5} C${rx-dir*r*1.2},${ym-r*1.4} ${rx-dir*r*.6},${ym+r*.2} ${rx+dir*r*1.2},${ym+r*.1}`;
+    d+=` S${x2-dir*W*.1},${ym+20} ${x2},${y1+14}`;
+    P.push({d,a:y0-140,b:y1+260}); sdx=1-sdx; };
+  secs.forEach((s,i)=>{ const nx=secs[i+1]; if(i===0){ cross(s.t+70,s.t+165); } if(nx&&nx.open) cross(nx.t+70,nx.t+165); });
   const meas=el('path',{},svg); meas.style.visibility='hidden';
-  P.forEach(d=>{ meas.setAttribute('d',d); const L=meas.getTotalLength(); const S=[]; const n=Math.max(16,Math.ceil(L/24));
+  P.forEach(({d,a,b})=>{ meas.setAttribute('d',d); const L=meas.getTotalLength(); const S=[]; const n=Math.max(16,Math.ceil(L/24));
     for(let i=0;i<=n;i++){const q=meas.getPointAtLength(L*i/n); S.push([q.x,q.y]);}
-    const g=JG.crayon(svg,d,'#FF004F',12,{cls:'road tz'}); pieces.push({g,S,f:-1}); });
+    const g=JG.crayon(svg,d,'#FF004F',12,{cls:'road tz'}); pieces.push({g,S,f:-1,a,b}); });
   meas.remove(); head=el('g',{class:'tz-head'},svg); crayonGfx(head,.95); update();
 }
 function update(){
   if(!pieces.length||lite()) return;
   const Y=-main.getBoundingClientRect().top+innerHeight*.6;
   let hp=null;
-  for(const p of pieces){ const S=p.S; let i=0; while(i<S.length&&S[i][1]<=Y)i++;
-    // la parte que va "para arriba" de un rulo se dibuja junto con lo anterior: avanzo por índice monótono
-    let f; if(i>=S.length) f=1; else if(i===0) f=0; else { const a=S[i-1],b=S[i]; const t=(Y-a[1])/Math.max(1e-3,b[1]-a[1]); f=(i-1+Math.max(0,Math.min(1,t)))/(S.length-1); }
+  for(const p of pieces){ const S=p.S; const f=Math.max(0,Math.min(1,(Y-p.a)/(p.b-p.a)));
     if(f!==p.f){ p.f=f; const m=p.g.querySelector('.cy-p'); if(m) m.style.strokeDashoffset=1-f; }
-    if(f>0&&f<1){ const k=f*(S.length-1), j=Math.min(S.length-2,Math.floor(k)), t=k-j; const A=S[j],B=S[j+1];
-      hp=[A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, B[0]-A[0], B[1]-A[1]]; }
-    else if(f>=1&&!hp){ const e=S[S.length-1],q=S[S.length-2]; hp=[e[0],e[1],e[0]-q[0],e[1]-q[1]]; } }
+    if(f>0){ const k=f*(S.length-1), j=Math.min(S.length-2,Math.floor(k)), t=k-j; const A=S[j],B=S[j+1];
+      hp=[A[0]+(B[0]-A[0])*t, A[1]+(B[1]-A[1])*t, B[0]-A[0], B[1]-A[1]]; } }
   if(!head) return;
   if(!hp){ head.style.opacity=0; return; }
   // el crayón queda inclinado: el cuerpo va hacia atrás del trazo y un poco hacia arriba
