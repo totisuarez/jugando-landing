@@ -2,11 +2,7 @@
 (function(){
 const $=s=>document.querySelector(s);
 const JGv=window.JG;
-window.JG_HERO=JGv.street($('#heroStreet'),{seed:5,start:30,gap:110,tgap:150,walker:true,tramos:[
-  {name:'pared',kind:'pared',j:[{id:'18',t:'E',h:180,lift:220,act:'slide'},{id:'10',t:'S',h:204,lift:170,act:'wave'}]},
-  {name:'reja',kind:'reja',j:[{id:'06',t:'E',h:252,act:'spin'}]},
-  {name:'vereda',kind:'arboles',j:[{id:'17',t:'E',h:300,act:'spin'},{id:'08',t:'F',h:156,act:'hop'},{id:'20',t:'S',h:360,act:'shine'}]}]});
-$('#heroStreet').setAttribute('preserveAspectRatio','xMidYMax meet');
+window.JG_HERO={W:1,update(){}}; /* v28: la portada ya no tiene la tira de juegos */
 const SAY={spin:'¡A girar!',hop:'¡Saltá!',wave:'¡Escuchá!',shine:'¡Mirá!',slide:'¡Deslizá la bolita!',xo:'¡Tres en línea!'};
 const tr=$('#camTramos'); let tramoEls=[];
 window.JG_CAM=JGv.street($('#camSvg'),{seed:21,start:40,gap:200,tgap:420,casa:true,escuela:true,walker:true,names:true,tramoLabels:true,tramos:[

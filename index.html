@@ -830,6 +830,27 @@ main{position:relative}
 #trazo{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
 main > section{z-index:1}
 #trazo .tz-head{transition:opacity .3s}
+
+/* v28 · portada: título, bajada que escribe el crayón y personajes que saludan */
+#hero{height:100vh;min-height:640px}
+#hero .sticky{position:relative;height:100%}
+.hero-logo{top:50%;transform:translateY(-62%)}
+.hero-logo .tag{position:relative;display:block}
+.tag-t{display:inline-block;position:relative}
+.tag.writing .tag-t{clip-path:inset(-20% 100% -40% 0);animation:tagw 2.6s cubic-bezier(.45,.1,.4,1) 1.2s forwards}
+@keyframes tagw{to{clip-path:inset(-20% -2% -40% 0)}}
+.tag-pen{position:absolute;width:clamp(90px,8vw,150px);height:auto;aspect-ratio:1;pointer-events:none;opacity:0;
+  left:calc(50% - var(--tw,0px)/2);top:50%;translate:-8% -86%;animation:tagp 2.6s cubic-bezier(.45,.1,.4,1) 1.2s forwards,tagq .18s ease-in-out 1.2s 15 alternate}
+@keyframes tagp{0%{opacity:1;left:calc(50% - var(--tw)/2)}92%{opacity:1}100%{opacity:0;left:calc(50% + var(--tw)/2)}}
+@keyframes tagq{from{transform:translateY(-3px) rotate(-2deg)}to{transform:translateY(3px) rotate(2deg)}}
+.hero-say{position:absolute;inset:0;pointer-events:none;z-index:3}
+.hero-say .dice{position:absolute;bottom:calc(2.4vh + 9vw);font-size:clamp(18px,1.7vw,32px);color:var(--rosa);opacity:0;transform:translateY(10px) scale(.9);animation:hsay .5s cubic-bezier(.3,1.6,.5,1) forwards}
+.hero-say .hs1{left:calc(var(--m) + 2vw);animation-delay:2.6s}
+.hero-say .hs2{right:calc(var(--m) + 1vw);max-width:15em;text-align:right;color:var(--violeta);animation-delay:3.4s}
+@keyframes hsay{to{opacity:1;transform:none}}
+#trazo .tz-head{transition:opacity .3s}
+@media (max-width:900px){.hero-say .dice{bottom:calc(2.4vh + 16vw)}.hero-say .hs2{max-width:10em}}
+@media (prefers-reduced-motion:reduce){.tag.writing .tag-t{clip-path:none}.tag-pen{display:none}.hero-say .dice{opacity:1;transform:none}}
 </style>
 
 <main>
@@ -838,11 +859,11 @@ main > section{z-index:1}
   <div class="sticky">
     <div class="hero-logo">
       <h1 class="word">jugando<img src="img/b_gusano.png" alt=""></h1>
-      <p class="tag">Donde el <span class="mk u" data-c="rosa" id="heroMk">camino</span> de todos los días se vuelve juego.</p>
+      <p class="tag"><span class="tag-t">Donde el <span class="mk u" data-c="rosa" id="heroMk">camino</span> de todos los días se vuelve juego.</span></p>
     </div>
     <div class="hero-deco" aria-hidden="true"><img class="hm wipe" src="img/rc_estrella_violeta.png" alt="" style="left:8%;top:9%;width:6.4vw;--r:-12deg;--d:0.9s"><img class="hm round" src="img/rc_sol_naranja.png" alt="" style="right:7%;top:7%;width:8.4vw;--r:6deg;--d:1.15s"><img class="hm wipe" src="img/rc_arcoiris_amarillo.png" alt="" style="left:4%;top:31%;width:7.6vw;--r:-6deg;--d:1.4s"><img class="hm round" src="img/rc_flor_rosa.png" alt="" style="right:5%;top:29%;width:6.6vw;--r:10deg;--d:1.65s"><img class="hm wipe" src="img/rc_corazon_rosa.png" alt="" style="left:15%;top:47%;width:3.6vw;--r:-14deg;--d:1.9s"><img class="hm down" src="img/rc_zigzag_celeste.png" alt="" style="right:15%;top:45%;width:3.4vw;--r:18deg;--d:2.1s"><img class="hm wipe" src="img/rc_onda_violeta.png" alt="" style="left:29%;top:6%;width:5vw;--r:-4deg;--d:2.3s"><img class="hm round" src="img/rc_garabato_amarillo.png" alt="" style="right:27%;top:3%;width:3.6vw;--r:0deg;--d:2.5s"></div>
     <div class="hero-chars" aria-hidden="true"><img class="hc l" src="img/b_amarillo.png" alt="" style="left:calc(var(--m) - 1vw);width:7.2vw;--d:0.6s"><img class="hc l" src="img/b_banana.png" alt="" style="left:calc(var(--m) + 5.4vw);width:4.2vw;--d:1.3s"><img class="hc r" src="img/b_trompeta.png" alt="" style="right:calc(var(--m) - 1vw);width:9vw;--d:0.9s"><img class="hc r" src="img/b_violeta.png" alt="" style="right:calc(var(--m) + 7.4vw);width:6.4vw;--d:1.6s"></div>
-    <div class="hero-street"><svg id="heroStreet" role="img" aria-label="Una cuadra dibujada: al bajar, un camino de crayón rosa la recorre y los juegos aparecen en la pared, la reja y la vereda"></svg></div>
+    <div class="hero-say" aria-hidden="true"><p class="dice hs1">¡Hola!</p><p class="dice hs2">¡Bienvenidos a la ciudad de los niños!</p></div>
   </div>
 </section>
 
@@ -1189,7 +1210,7 @@ $$('.mk').forEach(m=>{const c=m.dataset.c||'rosa'; m.style.setProperty('--img',`
 $$('.cam-pin .mk').forEach(m=>m.classList.add('in'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -18% 0px'});
 $$('.ch,.hd,.rv').forEach(e=>io.observe(e));
-setTimeout(()=>$('#heroMk').classList.add('in'),900);
+
 
 /* gesto de crayón sobre el video */
 if(window.JG){ const g=JG.crayon($('#vGes'),'M40,110 C140,40 230,30 300,90 S420,150 470,80 C505,30 575,35 572,90 C569,140 495,130 515,82 C545,20 650,30 720,95 S880,130 960,60','#FFC721',18,{cls:'vg'});
