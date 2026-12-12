@@ -1,4 +1,4 @@
-/* jugando · crayón, calle y juegos en acción */
+/* jugando · crayón, calle y juegos en acción (v31: en el camino un crayón barre y va revelando cada juego) */
 (function(){
 const NS='http://www.w3.org/2000/svg';
 const COL={F:'#FFC721',E:'#FF3D00',I:'#00C4FF',S:'#6E44FF',R:'#FF004F',P:'#003E55'};
@@ -108,7 +108,7 @@ function tree(par,x,G){const g=el('g',{class:'tree'},par);el('path',{d:`M${x},${
 /* arma una calle: tramos con juegos, devuelve update(tipX) */
 function street(svg,cfg){
   seed=cfg.seed||11; const G=860, H=1000; const gap=cfg.gap||170, tgap=cfg.tgap||260;
-  const back=el('g',{},svg), front=el('g',{},svg), acts=el('g',{},svg), labels=el('g',{},svg), top=el('g',{},svg);
+  const back=el('g',{},svg), sweepL=el('g',{class:'sweeps'},svg), front=el('g',{},svg), acts=el('g',{},svg), labels=el('g',{},svg), top=el('g',{},svg);
   let x=cfg.start||60; const items=[], tramos=[];
   if(cfg.casa){facade(back,x,420,470,G,'casa');el('text',{x:x+210,y:G-500,'text-anchor':'middle',class:'st-big'},labels).textContent='casa';x+=420+tgap*.6;}
   cfg.tramos.forEach((t,ti)=>{const x0=x;
@@ -136,6 +136,10 @@ function street(svg,cfg){
     const g=el('g',{class:'jg act-'+j.act},front);
     if(lift){el('path',{d:`M${j.x+j.w*.2},${y+j.h} V${G} M${j.x+j.w*.8},${y+j.h} V${G}`,stroke:COL.P,'stroke-width':1.2,'stroke-dasharray':'4 8',opacity:.0},g);}
     const im=el('image',{href:`img/jf_${j.id}.png`,x:j.x,y,width:j.w,height:j.h,class:'jg-img'},g);
+    if(cfg.sweep){ g.classList.add('swp'); const cid='swc'+(++mid); const cp=el('clipPath',{id:cid,clipPathUnits:'userSpaceOnUse'},svg);
+      j.cr=el('rect',{x:j.x-30,y:y-60,width:0,height:j.h+120},cp); im.setAttribute('clip-path',`url(#${cid})`);
+      const st=Math.max(34,Math.min(60,j.w/9)); j.sw=crayon(sweepL,scribble(j.x-14,y-10,j.w+28,j.h+20,st),COL[j.t],Math.max(26,st*.62),{cls:'sweep',reveal:2.4});
+      j.swP=[...j.sw.querySelectorAll('.cy-p')]; j.q=-1; }
     j.g=g; j.b={x:j.x,y,w:j.w,h:j.h};
     j.a=action(acts,j.act,j.b,COL[j.t]);
     if(cfg.names){const lg=el('g',{class:'jg-lab'},labels); const ly=y-(j.act==='hop'?250:190); const bg=el('rect',{x:j.x-14,y:ly-100,height:118,width:Math.max(260,j.n.length*24+110),fill:'#FEF7EC'},lg);
@@ -160,11 +164,18 @@ function street(svg,cfg){
   // caminante
   let walker=null; if(cfg.walker){walker=el('image',{href:'img/b_gusano.png',width:190,height:105,x:0,y:G-96,class:'walker'},top);}
   svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  let last=-1;
+  let last=-1, head=null;
   function update(tip){ // tip en unidades de la calle
     tip=Math.max(0,Math.min(W,tip)); const f=tip/W;
     roadPaths.forEach(p=>p.style.strokeDashoffset=1-f);
-    items.forEach(j=>{const on=tip>j.x+j.w*.25; j.g.classList.toggle('on',on); j.a.classList.toggle('on',on); if(j.lab)j.lab.classList.toggle('on',on);});
+    let pen=null;
+    items.forEach(j=>{let on=tip>j.x+j.w*.25;
+      if(cfg.sweep){ const q=Math.max(0,Math.min(1,(tip-j.x+j.w*.04)/(j.w*1.0))); on=q>.55;
+        if(q!==j.q){ j.q=q; j.cr.setAttribute('width',q*(j.w+60)); j.swP.forEach(p=>p.style.strokeDashoffset=1-q); j.sw.classList.toggle('done',q>=1);
+          if(q>0&&q<1&&j.swP[0]){ const p=j.swP[0], L=p.getTotalLength(); pen=p.getPointAtLength(L*q); } } else if(q>0&&q<1&&j.swP[0]){ const p=j.swP[0]; pen=p.getPointAtLength(p.getTotalLength()*q); } }
+      j.g.classList.toggle('on',on); j.a.classList.toggle('on',on); if(j.lab)j.lab.classList.toggle('on',on);});
+    if(cfg.sweep&&window.JG_CRAYON){ if(!head){head=window.JG_CRAYON(top,2.6); head.classList.add('sw-pen');}
+      head.style.opacity=pen?1:0; if(pen)head.setAttribute('transform',`translate(${pen.x},${pen.y}) rotate(-58)`); }
     if(branch){const on=tip>branch.x+20; branch.g.classList.toggle('on',on); branch.bub.classList.toggle('on',on);}
     if(walker){walker.setAttribute('x',tip-150); walker.style.transform=`translateY(${Math.sin(tip/38)*5}px)`;}
     const n=items.filter(j=>tip>j.x+j.w*.25).length; if(n!==last){last=n; if(cfg.onCount)cfg.onCount(n,items.length);}

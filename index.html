@@ -851,6 +851,24 @@ main > section{z-index:1}
 #trazo .tz-head{transition:opacity .3s}
 @media (max-width:900px){.hero-say .dice{bottom:calc(2.4vh + 16vw)}.hero-say .hs2{max-width:10em}}
 @media (prefers-reduced-motion:reduce){.tag.writing .tag-t{clip-path:none}.tag-pen{display:none}.hero-say .dice{opacity:1;transform:none}}
+
+/* v31 · plaza: flechas de las tipologías y la plaza 3D */
+#esqFl{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.esq-ar{stroke-dasharray:1;stroke-dashoffset:1;opacity:.92}
+.esq-flow{animation:esqflow 1.2s linear infinite;transition:opacity .4s}
+@keyframes esqflow{to{stroke-dashoffset:-16}}
+.esq-glow{opacity:0;mix-blend-mode:multiply}
+.esq-pin{opacity:0}
+.pz-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:4;opacity:0;transition:opacity .3s}
+.pz-cap{position:absolute;left:var(--m);bottom:clamp(24px,5vh,64px);z-index:6;opacity:0;max-width:34ch;pointer-events:none}
+.pz-cap .t-m{margin-top:6px}
+#esquema .sticky{overflow:hidden}
+/* v31 · camino: el crayón barre y revela cada juego */
+.jg.swp{transform:none;opacity:1;transition:none}
+.sweeps .cy{opacity:.5;transition:opacity 1.2s}
+.sweeps .cy.done{opacity:.16}
+.sw-pen{pointer-events:none;transition:opacity .25s}
+@media (max-width:900px){.pz-cap{position:relative;left:auto;bottom:auto}}
 </style>
 
 <main>
@@ -883,12 +901,6 @@ main > section{z-index:1}
   </div>
 </section>
 
-<!-- 03b · LOS 18 JUEGOS SE ARMAN -->
-<section id="juegos3d" aria-label="Los 18 juegos se arman en 3D">
-  <div class="scene" id="j3scene">
-    <div class="sticky"><div class="j3-top"><span class="rot">Los 18 juegos</span><div class="say on" aria-hidden="true"><img src="img/b_amarillo.png" alt=""><p class="dice" id="j3Dice">¡Mirá, se arman!</p></div><span class="rot j3-n"><b id="j3N">2</b> de 18</span></div><div class="j3-stage" id="j3stage"></div></div>
-  </div>
-</section>
 
 <!-- 03 · PROPUESTA · QUÉ ES JUGANDO -->
 <section id="propuesta" aria-label="Propuesta: qué es jugando">
@@ -898,7 +910,7 @@ main > section{z-index:1}
     </header>
     <div class="grid blk"><p class="scrub" id="scrub">Sistema de juegos urbanos para que los recorridos de todos los días amplíen las oportunidades de juego de las infancias.</p></div>
     <div class="grid blk stats3" id="stats">
-      <div class="st rv"><div class="n" data-count="18">18</div><p class="lead">juegos en el camino</p></div>
+      <div class="st rv"><div class="n" data-count="14">14</div><p class="lead">juegos en el camino</p></div>
       <div class="st rv" style="--rd:.1s"><div class="n" data-count="4">4</div><p class="lead">tipologías</p></div>
       <div class="st rv" style="--rd:.2s"><div class="n" data-count="3">3</div><p class="lead">escalas: pieza, cuadra y plaza</p></div>
     </div>
@@ -923,6 +935,12 @@ main > section{z-index:1}
       <div class="act" style="background:var(--amarillo)"><span class="rot">Actor principal</span><h3 class="t-l">Infancias de<br>2 a 8 años</h3><p class="body">Juegan con el cuerpo, la cabeza y los sentidos, siempre acompañados. Para ellos el camino es el lugar de juego.</p><img class="ab" src="img/b_arco.png" alt="Bicho violeta"></div>
       <div class="act" style="background:var(--petroleo);color:var(--crema)"><span class="rot">Acompañan</span><h3 class="t-l">Adultos<br>responsables</h3><p class="body">Madres, padres, abuelos, cuidadores y docentes. Acompañan el recorrido, se suman al juego y deciden cuánto dura el juego.</p><img class="ab" src="img/b_pan.png" alt="Bicho naranja"></div>
     </div>
+  </div>
+  <!-- LOS 14 JUEGOS SE ARMAN -->
+  <div class="scene" id="j3scene" role="region" aria-label="Los 14 juegos se arman en 3D">
+    <div class="sticky"><div class="j3-top"><span class="rot">Los 14 juegos</span><div class="say on" aria-hidden="true"><img src="img/b_amarillo.png" alt=""><p class="dice" id="j3Dice">¡Mirá, se arman!</p></div><span class="rot j3-n"><b id="j3N">2</b> de 14</span></div><div class="j3-stage" id="j3stage"></div></div>
+  </div>
+  <div class="wrap">
     <div class="blk"><span class="rot eb">Cuatro condiciones para que el sistema funcione</span>
       <div class="cond4">
         <div class="c rv"><img src="img/b_trompeta.png" alt=""><h3 class="t-m">Presencia infantil</h3><p class="small">Cuadras donde los niños ya están: escuelas, jardines, clubes.</p></div>
@@ -989,11 +1007,11 @@ main > section{z-index:1}
   <div class="scene" id="camino">
     <div class="sticky">
       <div class="cam-top wrap grid">
-        <span class="rot">Un recorrido posible · los 18 juegos</span>
+        <span class="rot">Un recorrido posible · los 14 juegos</span>
         <div class="cam-tramos rot" id="camTramos"></div>
-        <div class="cam-cnt"><b id="camN">0</b><span class="rot">de <span id="camT">18</span> juegos</span></div>
+        <div class="cam-cnt"><b id="camN">0</b><span class="rot">de <span id="camT">14</span> juegos</span></div>
       </div>
-      <div class="cam-track" id="camTrack"><svg id="camSvg" role="img" aria-label="Alzado de una cuadra de Balvanera de casa a la escuela: al avanzar aparecen los 18 juegos y un desvío hacia la plaza"></svg></div>
+      <div class="cam-track" id="camTrack"><svg id="camSvg" role="img" aria-label="Alzado de una cuadra de Balvanera de casa a la escuela: al avanzar un crayón barre la cuadra y van apareciendo los 14 juegos y un desvío hacia la plaza"></svg></div>
       <div class="cam-dice" aria-hidden="true"><p class="dice" id="camDice">¡Vamos!</p><img src="img/b_gusano.png" alt=""></div>
     </div>
   </div>
@@ -1011,20 +1029,21 @@ main > section{z-index:1}
   <div class="scene" id="esquema" style="margin-top:var(--row)">
     <div class="sticky wrap grid">
       <div class="esq-text">
-        <p class="body">Donde los caminos se cruzan, la plaza de Ayacucho y Perón es el nodo del sistema: el lugar donde las cuatro tipologías se unen.</p>
+        <p class="body">En la calle, cada tipología aparece por separado. En la manzana de Ayacucho y Perón las cuatro se unen y forman la plaza: el nodo del sistema.</p>
         <div class="esq-steps small" id="esqSteps">
-          <div><b>01</b><span><span class="rot">La plaza · el nodo</span><br>Donde los caminos se cruzan, una manzana reúne todo.</span></div>
-          <div><b>02</b><span><span class="rot">4 tipologías</span><br>Físico, exploración, ingenio y sensorial, cada una en su zona.</span></div>
-          <div><b>03</b><span><span class="rot">Juegos</span><br>Un lugar para ver todo junto. Suma al sistema, no lo reemplaza.</span></div>
+          <div><b>01</b><span><span class="rot">Los caminos se cruzan</span><br>Desde las cuatro calles, los recorridos de todos los días llegan a la misma manzana.</span></div>
+          <div><b>02</b><span><span class="rot">Las 4 tipologías se unen</span><br>Físico, exploración, ingenio y sensorial llegan cada una por su camino y se juntan en el centro.</span></div>
+          <div><b>03</b><span><span class="rot">Forman la plaza</span><br>Nace una plaza con las cuatro tipologías juntas. Suma al sistema, no lo reemplaza.</span></div>
         </div>
         <div class="say rv" aria-hidden="true"><img src="img/b_violeta.png" alt=""><p class="dice">¡Acá se juntan todos!</p></div>
       </div>
       <div class="esq-box" id="esqBox">
-        <img src="img/esq_base.svg" alt="Axonometría de 3 por 3 manzanas con juegos en las veredas y la plaza en el centro" id="l1">
+        <img src="img/esq_base_v31.svg" alt="Axonometría de 3 por 3 manzanas con juegos en las veredas y la plaza en el centro" id="l1">
         <img src="img/esq_lineas.svg" alt="" id="llin">
-        <img src="img/esq_l2.svg" alt="Capa de las 4 tipologías" id="l2">
-        <img src="img/esq_l3.svg" alt="Capa de los juegos en la plaza" id="l3">
+        <img src="img/esq_l2.svg" alt="Las 4 tipologías se juntan en la manzana del centro" id="l2">
+        <svg id="esqFl" viewBox="0 60 497 590" aria-hidden="true"></svg>
       </div>
+      <div class="pz-cap" id="pzCap"><span class="rot">Plaza · Ayacucho y Perón</span><p class="t-m">Las cuatro tipologías, juntas en una manzana.</p></div>
       <img class="esq-render" id="l4" src="img/plaza_hero.jpg" alt="Render de la plaza de Ayacucho y Perón: niños jugando en los juegos de las cuatro tipologías, unidos por caminos de colores">
     </div>
   </div>
@@ -1046,10 +1065,10 @@ main > section{z-index:1}
   </div></div>
   <div class="scene" id="sen4">
     <div class="sticky"><div class="sen-split" id="senSplit">
-      <figure class="sq"><img src="img/sen_calle.jpg" alt="Una cuadra de Balvanera: a lo lejos, el símbolo espiral violeta sale de la pared"><figcaption><b>01</b> Desde la esquina, el símbolo se ve de lejos.</figcaption></figure>
-      <figure class="sq"><img src="img/sen_brazo.jpg" alt="El símbolo espiral violeta amurado a la fachada"><figcaption><b>02</b> Más cerca, el símbolo de la tipología.</figcaption></figure>
+      <figure class="sq"><img src="img/sen_calle_v31.jpg" alt="Una cuadra de Balvanera: a lo lejos, el símbolo espiral violeta de Sensorial sale de la fachada"><figcaption><b>01</b> Desde la esquina, el símbolo se ve de lejos.</figcaption></figure>
+      <figure class="sq"><img src="img/sen_brazo_v31.jpg" alt="Más cerca, el símbolo espiral violeta amurado a la fachada con su cartel Sensorial"><figcaption><b>02</b> Más cerca, el símbolo de la tipología.</figcaption></figure>
       <figure class="sq"><img src="img/sen_placa2.jpg" alt="Placa nube del juego Ta te tú con QR"><figcaption><b>03</b> La placa nube cuenta qué juego es.</figcaption></figure>
-      <figure class="sq"><img src="img/sen_tateti.jpg" alt="Niños jugando al Ta te tú en una pared, con la placa nube y el símbolo de Ingenio"><figcaption><b>04</b> El juego completo, en la pared.</figcaption></figure>
+      <figure class="sq"><img src="img/sen_tateti_v31.jpg" alt="Cuatro niños juegan al Ta te tú en una pared de la vereda, con la placa nube del juego"><figcaption><b>04</b> El juego completo, en la pared.</figcaption></figure>
     </div></div>
   </div>
   <div class="wrap">
@@ -1064,7 +1083,7 @@ main > section{z-index:1}
     </div></div>
     <div class="web-scene" id="webScene"><div class="grid blk saw" id="web">
       <div class="saw-t"><span class="rot">03 · Web</span><h3 class="t-l">Entender para acompañar.</h3><p class="body">Soporte informativo y educativo para adultos: qué es el juego libre y el reglado, qué aporta cada juego y por qué la ciudad y los recorridos amplían el juego.</p><div class="web-ch" id="webCh" aria-hidden="true"><img class="wc-h" src="img/rc_corazon_rosa.png" alt=""><img class="wc-b" src="img/b_banana.png" alt=""><p class="dice">¡Vamos juntos!</p></div></div>
-      <div class="laptop"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>jugando.ar</span></div><div class="view"><img src="img/web2.jpg" alt="Web de jugando: Cada paso una nueva oportunidad para jugar, los 18 juegos, el color y qué es jugar" id="webimg"></div></div><span class="lp-base" aria-hidden="true"></span></div>
+      <div class="laptop"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>jugando.ar</span></div><div class="view"><img src="img/web2.jpg" alt="Web de jugando: Cada paso una nueva oportunidad para jugar, los juegos, el color y qué es jugar" id="webimg"></div></div><span class="lp-base" aria-hidden="true"></span></div>
     </div></div>
   </div>
 </section>
@@ -1156,7 +1175,7 @@ main > section{z-index:1}
       <p class="lead hd-w rv">Manuales, piezas y materiales para conocer el sistema completo.</p>
     </header>
     <div class="grid blk lk8">
-      <a class="lk rv" href="https://drive.google.com/file/d/1RRsgPsizfulCdUYDiTV6iyq6vMqTMsgQ/view?usp=sharing" target="_blank" rel="noopener"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Catálogo de juegos</span><span class="small">Los 18 juegos por tipología</span></a>
+      <a class="lk rv" href="https://drive.google.com/file/d/1RRsgPsizfulCdUYDiTV6iyq6vMqTMsgQ/view?usp=sharing" target="_blank" rel="noopener"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Catálogo de juegos</span><span class="small">Los juegos por tipología</span></a>
       <a class="lk rv" href="https://drive.google.com/file/d/1bScLLPDMXcnEFYzci8xnHH1XJDq6PoM8/view?usp=drivesdk" target="_blank" rel="noopener" style="--rd:0.06s"><span class="rot">Prototipo</span><span class="ar" aria-hidden="true">→</span><span class="t-m">App</span><span class="small">Planificar el recorrido</span></a>
       <a class="lk rv" href="https://finibulbarella.github.io/jugando-web/" target="_blank" rel="noopener" style="--rd:0.12s"><span class="rot">Sitio</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Web</span><span class="small">Entender para acompañar</span></a>
       <a class="lk rv" href="https://drive.google.com/file/d/13oPTnEblUi4jmJcv4hsUXlJGju1f6YVU/view?usp=sharing" target="_blank" rel="noopener" style="--rd:0.18s"><span class="rot">PDF</span><span class="ar" aria-hidden="true">→</span><span class="t-m">Librito para niños</span><span class="small">Colorear, stickers y personajes escondidos</span></a>
@@ -1196,6 +1215,7 @@ main > section{z-index:1}
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
+<script type="module" src="js/plaza3d.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1249,9 +1269,34 @@ $$('#escSz button').forEach(b=>b.addEventListener('click',()=>{ setEsc(+b.datase
 setEsc(0);
 $$('.cat').forEach(c=>c.addEventListener('click',()=>{const o=!c.classList.contains('open'); $$('.cat').forEach(x=>x.classList.remove('open')); c.classList.toggle('open',o);}));
 
+
+/* v31 · plaza: flechas de las 4 tipologías que se juntan (SVG) */
+const JG_ESQ=(()=>{ const sv=$('#esqFl'); if(!sv) return ()=>{}; const NS='http://www.w3.org/2000/svg'; const mk=(t,a,p)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);(p||sv).appendChild(n);return n;};
+  const A=[{S:[331,386],B:[254,430.4],H:'247.8,426.8 243.7,436.4 260.3,434.0',c:'#FFC721',k:'fisico'},
+           {S:[85.7,432.4],B:[162.6,476.8],H:'156.4,480.4 173.0,482.8 168.8,473.2',c:'#FF3D00',k:'exploracion'},
+           {S:[166,574],B:[243,529.6],H:'249.2,533.2 253.3,523.6 236.7,526.0',c:'#00C4FF',k:'ingenio'},
+           {S:[411.3,527.6],B:[334.4,483.2],H:'340.6,479.6 324.0,477.2 328.2,486.8',c:'#6E44FF',k:'sensorial'}];
+  const glow=mk('polygon',{points:'248.5,444.0 310.9,480.0 248.5,516.0 186.1,480.0',fill:'#FF004F',class:'esq-glow'});
+  A.forEach(a=>{ const d=`M${a.S[0]},${a.S[1]} L${a.B[0]},${a.B[1]}`;
+    a.sh=mk('path',{d,stroke:a.c,'stroke-width':6,'stroke-linecap':'round',fill:'none',pathLength:1,class:'esq-ar'});
+    a.fl=mk('path',{d,stroke:'#FEF7EC','stroke-width':1.6,'stroke-linecap':'round','stroke-dasharray':'2 6',fill:'none',class:'esq-flow'});
+    a.hd=mk('polygon',{points:a.H,fill:a.c}); a.pin=mk('image',{href:`img/pin_${a.k}.png`,width:12,height:29.5,class:'esq-pin'}); });
+  const L2=$('#l2'), L1=$('#l1'), LL=$('#llin'), TX=$('.esq-text'), CAP=$('#pzCap'), FL=sv, L4=$('#l4');
+  return p=>{ const pz=!!window.JG_PZ;
+    A.forEach((a,i)=>{ const q=ease(map(p,.03+i*.03,.2+i*.03)); a.sh.style.strokeDashoffset=1-q; a.fl.style.opacity=q>=1?.9:0; a.hd.style.opacity=map(q,.85,1);
+      const m=ease(map(p,.26,.36)); const x=lerp(a.S[0],a.B[0],q), y=lerp(a.S[1],a.B[1],q); const X=lerp(x,248.5,m), Y=lerp(y,480,m), sc=lerp(1,.2,m);
+      a.pin.setAttribute('transform',`translate(${X},${Y}) scale(${sc}) translate(-6,-29.5)`); a.pin.style.opacity=q>0?(1-map(m,.85,1)):0; });
+    const j=ease(map(p,.3,.38)); glow.style.opacity=(Math.sin(map(p,.3,.4)*Math.PI)*.55).toFixed(3);
+    L2.style.opacity=(pz?map(p,.31,.35)*(1-map(p,.44,.54)):map(p,.31,.35)*(1-map(p,.66,.74))).toFixed(3);
+    L2.style.transformOrigin=''; L2.style.transform=`translateY(${lerp(14,25.9,j)}%) scale(${1/1.3})`;
+    const z=ease(map(p,.64,.8)); L1.style.opacity=1-z; LL.style.opacity=0; FL.style.opacity=1-z; TX.style.opacity=1-z*1.4;
+    L4.style.opacity=pz?0:ease(map(p,.74,.86)); L4.style.transform=`scale(${lerp(1.2,1,ease(map(p,.74,1)))})`;
+    CAP.style.opacity=map(p,.84,.92); CAP.style.transform=`translateY(${lerp(20,0,map(p,.84,.92))}px)`;
+    const step=p<.22?0:(p<.38?1:2); $$('#esqSteps > div').forEach((d,i)=>d.classList.toggle('on',i<=step)); };
+})();
 function frame(){
   
-    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); return; }
+    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); JG_ESQ(1); return; }
   /* PORTADA */
   { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); $('.hero-deco').style.transform=`translateY(${-p*60}px)`; }
   /* SCRUB */
@@ -1272,12 +1317,8 @@ function frame(){
   { const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
   /* AFICHES: recorrido horizontal */
   { const p=prog($('#afiches')); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
-  /* ESQUEMA: capas y después se entra en la última */
-  { const p0=prog($('#esquema')); const p=map(p0,0,.58); const a2=ease(map(p,.12,.45)), a3=ease(map(p,.42,.78)); const z=ease(map(p0,.6,.8)); const r4=ease(map(p0,.76,.9)); const L4=$('#l4'); L4.style.opacity=r4; L4.style.transform=`scale(${lerp(1.25,1,ease(map(p0,.76,1)))})`;
-    $('#l2').style.opacity=map(p,.1,.18)*(1-z); $('#l3').style.opacity=map(p,.4,.48);
-    $('#l2').style.transform=`translateY(${lerp(25.9,0,a2)}%) scale(${lerp(1/1.3,1,a2)})`;
-    $('#l3').style.transformOrigin='50% 21%'; $('#l3').style.transform=`translateY(${lerp(51.9,0,a3)+z*26}%) scale(${lerp(1/1.7,1,a3)*(1+z*1.5)})`;
-    $('#l1').style.opacity=1-z; $('#llin').style.opacity=map(p,.78,.9)*(1-z); $('.esq-text').style.opacity=1-z*1.4; const step=p<.3?0:(p<.6?1:2); $$('#esqSteps > div').forEach((d,i)=>d.classList.toggle('on',i<=step)); }
+  /* ESQUEMA v31: por las 4 calles llegan las 4 tipologías, se juntan en la manzana del centro y de ahí nace la plaza 3D, que crece */
+  { const p=prog($('#esquema')); JG_ESQ(p); }
   /* SEÑALÉTICA: las fotos se superponen, de lejos a cerca */
   { const p=prog($('#sen4')), box=$('#senSplit'), W=box.clientWidth, H=box.clientHeight, gp=Math.max(10,W*.008);
     const n=p<.22?1:(p<.45?2:4); const L=n===1?[[0,0,1,1]]:n===2?[[0,0,.5,1],[.5,0,.5,1]]:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]];

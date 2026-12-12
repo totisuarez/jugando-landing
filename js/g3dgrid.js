@@ -1,16 +1,15 @@
-/* jugando · los 18 juegos se arman a la vez, en una pantalla que se multiplica (modelos del Rhino de las autoras) */
+/* jugando · los 14 juegos se arman a la vez, en una pantalla que se multiplica (modelos del Rhino de las autoras) */
 import * as THREE from './three/three.module.min.js';
 import {RoomEnvironment} from './three/RoomEnvironment.js';
 
 const scene0=document.getElementById('j3scene'), stage=document.getElementById('j3stage');
-const G=[['Por acá pasa','E'],['Toca toca','S'],['A ver si llego','F'],['Dale color','E'],['Gira gira','E'],['Dalo vuelta','E'],
-  ['Paso a paso','F'],['Vuelta y vuelta','E'],['Va y viene','E'],['Arriba y abajo','F'],['Paso a nivel','F'],['¿Me escuchás?','S'],
-  ['Trepa trepa','F'],['Banco loco','E'],['Seguí que llegás','F'],['¿Qué ves?','S'],['Ta te tú','I'],['¿Dónde está?','I']];
+const G=[['¿Dónde está?','I'],['Ta te tú','I'],['Por acá pasa','E'],['Dalo vuelta','E'],['Banco loco','E'],['Gira gira','E'],
+  ['¿Me escuchás?','S'],['Toca toca','S'],['Va y viene','E'],['A ver si llego','F'],['Trepa trepa','F'],['Seguí que llegás','F'],['Paso a paso','F'],['Paso a nivel','F']];
 const TN={F:'Físico',E:'Exploración',I:'Ingenio',S:'Sensorial'}, TC={F:'#FFC721',E:'#FF3D00',I:'#00C4FF',S:'#6E44FF'};
 // orden en que se suman a la pantalla (mezcla tipologías)
-const ORDER=[8,1,16,12,3,15,5,9,2,13,11,4,0,14,6,10,7,17];
-const SAY=['¡Mirá, se arman!','¡Uno más!','¡Y otro!','¡Cuántos juegos!','¡Ya casi!','¡Los 18 juntos!']; let lastSi=-1;
-const STAGES=[[2,2,1],[4,2,2],[6,3,2],[9,3,3],[12,4,3],[18,6,3]];
+const ORDER=[8,0,10,6,3,1,12,7,4,9,2,13,5,11];
+const SAY=['¡Mirá, se arman!','¡Uno más!','¡Y otro!','¡Cuántos juegos!','¡Ya casi!','¡Los 14 juntos!']; let lastSi=-1;
+const STAGES=[[2,2,1],[4,2,2],[6,3,2],[9,3,3],[12,4,3],[14,5,3]];
 let gl=false; try{ gl=!!(document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl')); }catch(e){}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), map=(v,a,b)=>clamp((v-a)/(b-a)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 
@@ -22,7 +21,7 @@ function cellsDOM(){
 async function init(){
   const cells=cellsDOM();
   const cv=document.createElement('canvas'); cv.className='j3-cv'; cv.setAttribute('role','img');
-  cv.setAttribute('aria-label','Los 18 juegos de jugando se arman al mismo tiempo, pieza por pieza, mientras la pantalla se multiplica');
+  cv.setAttribute('aria-label','Los 14 juegos de jugando se arman al mismo tiempo, pieza por pieza, mientras la pantalla se multiplica');
   stage.appendChild(cv);
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   R.setPixelRatio(Math.min(1.75,devicePixelRatio)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.NoToneMapping; R.setScissorTest(true); R.autoClear=false;
@@ -68,7 +67,7 @@ transformed=pv+(transformed-pv)*max(e,0.);`); };
   (function loop(now){ requestAnimationFrame(loop); if(!seen)return;
     const p=prog(); const W=stage.clientWidth, H=stage.clientHeight; const port=W<H;
     const si=Math.min(STAGES.length-1,Math.floor(map(p,.03,.7)*STAGES.length)); let [k,cx,cy]=STAGES[si]; if(port)[cx,cy]=[Math.min(cx,cy),Math.max(cx,cy)];
-    if(port&&k===18){cx=3;cy=6;}
+    if(port&&k===14){cx=3;cy=5;}
     const gap=Math.max(8,Math.min(18,W*.009)), cw=(W-gap*(cx-1))/cx, ch=(H-gap*(cy-1))/cy;
     U.value=map(p,.03,.92);
     if(si!==lastSi){ lastSi=si; const N=document.getElementById('j3N'), D=document.getElementById('j3Dice'); if(N)N.textContent=k; if(D){ D.textContent=SAY[si]; D.classList.add('pop'); setTimeout(()=>D.classList.remove('pop'),320);} }
