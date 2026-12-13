@@ -1014,7 +1014,7 @@ main > section{z-index:1}
       <div class="cat rv" tabindex="0" style="background:var(--petroleo);color:var(--crema);--k:var(--amarillo);--rd:0.00s"><span class="rot">Entorno</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_amarillo.png" alt=""><h3 class="t-m">Dónde se implanta</h3><div class="cat-a"><p class="lead">En la pared, la reja, la ochava o el piso que los niños ya recorren.</p></div></div>
       <div class="cat rv" tabindex="0" style="background:var(--amarillo);color:var(--petroleo);--k:var(--rosa);--rd:0.08s"><span class="rot">Experiencia</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_violeta.png" alt=""><h3 class="t-m">Cómo se juega</h3><div class="cat-a"><p class="lead">Según su tipología, libre o con reglas, con su dinámica y su forma de participar.</p></div></div>
       <div class="cat rv" tabindex="0" style="background:var(--violeta);color:var(--crema);--k:var(--celeste);--rd:0.16s"><span class="rot">Escala</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_trompeta.png" alt=""><h3 class="t-m">Qué tamaño tiene</h3><div class="cat-a"><p class="lead">Objetual, frente al niño y al adulto. Territorial, a lo largo de la cuadra.</p></div></div>
-      <div class="cat rv cat-open" id="catMat" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="argStrip" aria-expanded="false" style="background:var(--naranja);color:var(--petroleo);--k:var(--petroleo);--rd:0.24s"><span class="rot">Material</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_celesteA.png" alt=""><h3 class="t-m">Cómo se construye</h3><div class="cat-a"><p class="lead">Caño de acero galvanizado pintado, chapa y PEAD.</p><span class="cat-go">Tocá para ver las piezas →</span></div></div>
+      <div class="cat rv cat-open" id="catMat" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="argStrip" aria-expanded="false" style="background:var(--naranja);color:var(--petroleo);--k:var(--petroleo);--rd:0.24s"><span class="rot">Material</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_celesteA.png" alt=""><h3 class="t-m">Cómo se construye</h3><div class="cat-a"><p class="lead">Caño de acero galvanizado pintado, chapa y PEAD.</p><span class="cat-go">Pasá el mouse para ver las piezas →</span></div></div>
     </div>
     <div class="grid blk"><span class="rot" style="grid-column:1/4;color:var(--rosa)">Cuatro tipologías</span><p class="lead" style="grid-column:4/10">Los juegos se ordenan por cómo se juega. Cada tipología tiene su color y su símbolo, que se repiten en el juego, en la señalética y en la app para reconocerla.</p></div>
     <div class="grid blk tipos" id="tipos"></div>
@@ -1274,8 +1274,8 @@ main > section{z-index:1}
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv33.js"></script>
-<script type="module" src="js/argollasv33.js"></script>
+<script type="module" src="js/plaza3dv34.js"></script>
+<script type="module" src="js/argollasv34.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1348,7 +1348,7 @@ const JG_ESQ=(()=>{ const sv=$('#esqFl'); if(!sv) return ()=>{}; const NS='http:
       a.pin.setAttribute('transform',`translate(${X},${Y}) scale(${sc}) translate(-6,-29.5)`); a.pin.style.opacity=q>0?(1-map(m,.85,1)):0; });
     const j=ease(map(p,.3,.38)); glow.style.opacity=(Math.sin(map(p,.3,.4)*Math.PI)*.55).toFixed(3);
     L2.style.opacity=(map(p,.31,.35)).toFixed(3); L2.style.transformOrigin=''; L2.style.transform=`translateY(${lerp(14,25.9,j)}%) scale(${1/1.3})`;
-    const zz=ease(map(p,.76,.86)); BX.style.transformOrigin='50% 71.2%'; BX.style.transform=`scale(${lerp(1,1.12,zz)})`; BX.style.opacity=(1-zz).toFixed(3);
+    const zz=ease(map(p,.35,.41)); BX.style.transformOrigin='50% 50%'; BX.style.transform=`scale(${lerp(1,.94,zz)})`; BX.style.opacity=(1-zz).toFixed(3); BX.style.visibility=zz>.99?'hidden':'';
     L1.style.opacity=1; LL.style.opacity=0; FL.style.opacity=1; TX.style.opacity=(1-ease(map(p,.33,.39))).toFixed(3);
     L4.style.opacity=pz?0:ease(map(p,.5,.62)); L4.style.transform=`scale(${lerp(1.2,1,ease(map(p,.5,1)))})`;
     const ds=map(p,.39,.44)*(1-map(p,.72,.77)); DSP.style.opacity=pz?ds.toFixed(3):0;
