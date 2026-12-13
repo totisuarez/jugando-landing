@@ -238,10 +238,14 @@ section{position:relative}
 #esquema{height:330vh}
 #esquema .sticky{align-items:center}
 .esq-text{grid-column:1/5;display:flex;flex-direction:column;gap:24px}
-.esq-steps{display:flex;flex-direction:column;border-top:2px solid var(--petroleo)}
-.esq-steps div{display:grid;grid-template-columns:48px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--linea);opacity:.28;transition:opacity .35s}
-.esq-steps div.on{opacity:1}
-.esq-steps b{font-family:var(--f-voz);font-weight:400;color:var(--rosa);font-size:26px;line-height:1}
+.esq-steps{display:flex;flex-direction:column;gap:clamp(18px,2.6vh,34px);margin-top:clamp(22px,3.4vh,44px)}
+.esq-steps div{display:grid;grid-template-columns:auto 1fr;column-gap:clamp(14px,1.2vw,24px);align-items:start;opacity:0;transform:translateY(34px);transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.25,1.15)}
+.esq-steps div.on{opacity:1;transform:none}
+.esq-steps b{grid-row:1/3;font-family:var(--f-voz);font-weight:400;color:var(--rosa);font-size:clamp(54px,4.6vw,92px);line-height:.8;transform:rotate(-6deg) scale(.6);transition:transform .7s cubic-bezier(.3,1.6,.5,1) .1s}
+.esq-steps div:nth-child(2) b{color:var(--violeta)}.esq-steps div:nth-child(3) b{color:var(--naranja)}
+.esq-steps div.on b{transform:rotate(-6deg)}
+.esq-steps h3{margin:.08em 0 .3em;font-size:clamp(24px,2.1vw,40px)}
+.esq-steps p{margin:0;max-width:30em}
 .esq-box{grid-column:6/13;position:relative;height:88vh;aspect-ratio:497/590;justify-self:center}
 .esq-box > img{position:absolute;inset:0;width:100%;height:100%;will-change:transform,opacity}
 .ctx .f{grid-column:span 2;margin:0;display:flex;flex-direction:column;gap:10px}
@@ -600,7 +604,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 #camino-ch .hd-w .lead{max-width:none}
 .esq-text{grid-column:1/6}
 .esq-text .t-l{text-wrap:balance}
-.esq-steps div{grid-template-columns:40px 1fr}
+
 #esquema{height:460vh}
 #esquema .sticky{overflow:hidden}
 #sen4{height:420vh;margin-top:var(--row)}
@@ -903,16 +907,16 @@ main > section{z-index:1}
 .arg-cv canvas{position:absolute;inset:0;width:100%;height:100%}
 @media (max-width:900px){#argScene{height:auto}#argScene .sticky.arg-sticky{position:relative;height:auto}.arg-flap{position:relative;left:auto;width:auto;height:80vh;margin-top:var(--row);border-radius:20px;transform:none}}
 
-/* v33 · tira de piezas (se abre desde "Cómo se construye") */
+/* v35 · panel de piezas (se abre desde "Cómo se construye") */
 .cat-open{cursor:pointer}
 .cat-go{display:inline-block;margin-top:12px;font-family:var(--f-info);font-size:clamp(11px,.75vw,14px);letter-spacing:.08em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:2px}
-.arg-strip{position:fixed;top:0;left:0;bottom:0;width:clamp(300px,24vw,440px);z-index:60;background:var(--petroleo);color:var(--crema);border-radius:0 clamp(18px,1.6vw,30px) clamp(18px,1.6vw,30px) 0;box-shadow:16px 0 50px rgba(0,62,85,.28);transform:translateX(-104%);transition:transform .7s cubic-bezier(.2,.9,.25,1.05);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,3.4vh,40px) clamp(18px,1.6vw,30px) clamp(16px,2.6vh,28px)}
+.arg-strip{position:fixed;top:0;left:0;bottom:0;width:clamp(360px,70vw,1400px);z-index:60;background:var(--petroleo);color:var(--crema);border-radius:0 clamp(18px,1.6vw,30px) clamp(18px,1.6vw,30px) 0;box-shadow:16px 0 50px rgba(0,62,85,.28);transform:translateX(-104%);transition:transform .7s cubic-bezier(.2,.9,.25,1.05);display:grid;grid-template-rows:auto 1fr auto;padding:clamp(22px,3.4vh,40px) clamp(18px,1.6vw,30px) clamp(16px,2.6vh,28px)}
 .arg-strip.open{transform:none}
 .arg-x{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(254,247,236,.5);background:none;color:var(--crema);font-size:24px;line-height:1;cursor:pointer}
 .arg-x:hover{background:rgba(254,247,236,.12)}
 .arg-hd .rot{color:var(--amarillo)}
 .arg-caps{position:relative;min-height:5.6em;margin-top:10px}
-.arg-caps p{position:absolute;inset:0 44px 0 0;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;font-size:clamp(13px,.9vw,16px);line-height:1.35}
+.arg-caps p{position:absolute;inset:0 44px 0 0;max-width:34em;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;font-size:clamp(13px,.9vw,16px);line-height:1.35}
 .arg-caps p.on{opacity:1;transform:none}
 .arg-caps b{font-family:var(--f-voz);font-weight:400;font-size:1.35em;display:block;margin-bottom:4px;color:var(--crema)}
 .arg-steps{display:flex;gap:8px;justify-content:center}
@@ -1080,10 +1084,10 @@ main > section{z-index:1}
     <div class="sticky wrap grid">
       <div class="esq-text">
         <p class="body">En la calle, cada tipología aparece por separado. En la manzana de Ayacucho y Perón las cuatro se unen y forman la plaza: el nodo del sistema.</p>
-        <div class="esq-steps small" id="esqSteps">
-          <div><b>01</b><span><span class="rot">Los caminos se cruzan</span><br>Desde las cuatro calles, los recorridos de todos los días llegan a la misma manzana.</span></div>
-          <div><b>02</b><span><span class="rot">Las 4 tipologías se unen</span><br>Físico, exploración, ingenio y sensorial llegan cada una por su camino y se juntan en el centro.</span></div>
-          <div><b>03</b><span><span class="rot">Forman la plaza</span><br>Nace una plaza con las cuatro tipologías juntas. Suma al sistema, no lo reemplaza.</span></div>
+        <div class="esq-steps" id="esqSteps">
+          <div><b>1</b><h3 class="t-m">Los caminos <span class="mk u" data-c="naranja">se cruzan.</span></h3><p>Desde las cuatro calles, los recorridos de todos los días llegan a la misma manzana.</p></div>
+          <div><b>2</b><h3 class="t-m">Las <span class="mk o" data-c="celeste">4</span> tipologías se unen.</h3><p>Físico, exploración, ingenio y sensorial llegan cada una por su camino y se juntan en el centro.</p></div>
+          <div><b>3</b><h3 class="t-m">Y forman <span class="mk h" data-c="amarillo">la plaza.</span></h3><p>Una plaza con las cuatro tipologías juntas. Suma al sistema, no lo reemplaza.</p></div>
         </div>
         <div class="say rv" aria-hidden="true"><img src="img/b_violeta.png" alt=""><p class="dice">¡Acá se juntan todos!</p></div>
       </div>
@@ -1275,7 +1279,7 @@ main > section{z-index:1}
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
 <script type="module" src="js/plaza3dv34.js"></script>
-<script type="module" src="js/argollasv34.js"></script>
+<script type="module" src="js/argollasv35.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1353,7 +1357,7 @@ const JG_ESQ=(()=>{ const sv=$('#esqFl'); if(!sv) return ()=>{}; const NS='http:
     L4.style.opacity=pz?0:ease(map(p,.5,.62)); L4.style.transform=`scale(${lerp(1.2,1,ease(map(p,.5,1)))})`;
     const ds=map(p,.39,.44)*(1-map(p,.72,.77)); DSP.style.opacity=pz?ds.toFixed(3):0;
     CAP.style.opacity=map(p,.84,.92); CAP.style.transform=`translateY(${lerp(20,0,map(p,.84,.92))}px)`;
-    const step=p<.2?0:(p<.3?1:2); $$('#esqSteps > div').forEach((d,i)=>d.classList.toggle('on',i<=step)); };
+    const step=p<.005?-1:(p<.12?0:(p<.22?1:2)); $$('#esqSteps > div').forEach((d,i)=>{d.classList.toggle('on',i<=step); d.classList.toggle('in',i<=step);}); };
 })();
 
 /* v33 · app: cada pantalla reproduce sola, en loop, cómo funciona */
@@ -1363,7 +1367,7 @@ const JG_ESQ=(()=>{ const sv=$('#esqFl'); if(!sv) return ()=>{}; const NS='http:
   const sc=$('#appScene'); if(sc) new IntersectionObserver(es=>pl(es[0].isIntersecting),{rootMargin:'200px'}).observe(sc); }
 function frame(){
   
-    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); JG_ESQ(1); return; }
+    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on','in')); JG_ESQ(1); return; }
   /* PORTADA */
   { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); $('.hero-deco').style.transform=`translateY(${-p*60}px)`; }
   /* SCRUB */
