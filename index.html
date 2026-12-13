@@ -869,6 +869,39 @@ main > section{z-index:1}
 .sweeps .cy.done{opacity:.16}
 .sw-pen{pointer-events:none;transition:opacity .25s}
 @media (max-width:900px){.pz-cap{position:relative;left:auto;bottom:auto}}
+
+/* v32 · despiece de la plaza */
+.pz-lv{position:absolute;left:0;top:0;z-index:6;display:flex;align-items:center;gap:10px;font-family:var(--f-voz);font-size:clamp(16px,1.2vw,22px);color:var(--petroleo);opacity:0;pointer-events:none;white-space:nowrap;will-change:transform,opacity}
+.pz-lv i{width:36px;height:2px;background:var(--petroleo);opacity:.5;order:3}
+.pz-lv .rot{color:var(--rosa)}
+.pz-dsp{position:absolute;left:var(--m);top:clamp(24px,6vh,72px);z-index:6;opacity:0;max-width:30ch;pointer-events:none}
+.pz-dsp .t-m{margin-top:6px}
+/* v32 · app que se toca */
+.phone .ph-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .3s;z-index:2}
+.phone.seen .ph-v{opacity:1}
+.ph-play{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:8px 14px 8px 8px;background:var(--rosa);color:var(--crema);font:inherit;font-family:var(--f-info);font-size:clamp(10px,.72vw,13px);letter-spacing:.06em;text-transform:uppercase;cursor:pointer;box-shadow:0 6px 18px rgba(0,62,85,.25);transition:opacity .3s,transform .3s;white-space:nowrap;max-width:92%}
+.ph-play span{overflow:hidden;text-overflow:ellipsis}
+.ph-play i{flex:none;width:26px;height:26px;border-radius:50%;background:var(--crema);position:relative}
+.ph-play i::after{content:"";position:absolute;left:10px;top:7px;border-left:9px solid var(--rosa);border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ph-play:hover{transform:translateX(-50%) scale(1.06)}
+.phone.playing .ph-play{opacity:0;pointer-events:none}
+.phone.seen:not(.playing) .ph-play span::before{content:"Ver de nuevo · "}
+.phone{cursor:pointer}
+/* v32 · solapa de las argollas */
+#argScene{height:260vh}
+#argScene .sticky.arg-sticky{overflow:visible;display:grid;align-content:center}
+#argScene .cats{margin-top:0}
+.arg-flap{position:absolute;top:0;left:calc(50% - 50vw);width:min(60vw,1100px);height:100vh;background:var(--petroleo);color:var(--crema);border-radius:0 clamp(20px,2vw,40px) clamp(20px,2vw,40px) 0;z-index:5;transform:translateX(-104%);display:grid;grid-template-rows:auto 1fr;padding:clamp(28px,5vh,64px) clamp(24px,3vw,56px) 24px var(--m);box-shadow:18px 0 60px rgba(0,62,85,.25);will-change:transform}
+.arg-tx{display:grid;grid-template-columns:1fr auto;column-gap:24px;align-items:end;max-width:880px}
+.arg-tx .rot{color:var(--amarillo);grid-column:1/-1}
+.arg-tx .t-l{margin:8px 0 10px}
+.arg-tx .body{grid-column:1;max-width:46ch;opacity:.9}
+.arg-tx .say{grid-row:2/4;grid-column:2}
+.arg-tx .say .dice{color:var(--amarillo)}
+.arg-cv{position:relative;min-height:0;cursor:grab;touch-action:pan-y}
+.arg-cv.grab{cursor:grabbing}
+.arg-cv canvas{position:absolute;inset:0;width:100%;height:100%}
+@media (max-width:900px){#argScene{height:auto}#argScene .sticky.arg-sticky{position:relative;height:auto}.arg-flap{position:relative;left:auto;width:auto;height:80vh;margin-top:var(--row);border-radius:20px;transform:none}}
 </style>
 
 <main>
@@ -960,12 +993,18 @@ main > section{z-index:1}
       <span class="rot hd-eb">Sistema de piezas</span>
       <h2 class="t-xl hd-t">Un sistema de piezas que se<br>arma con la <span class="mk h" data-c="naranja">ciudad.</span></h2>
     </header>
+    <div class="scene" id="argScene"><div class="sticky arg-sticky">
     <div class="grid blk cats">
       <div class="cat rv" tabindex="0" style="background:var(--petroleo);color:var(--crema);--k:var(--amarillo);--rd:0.00s"><span class="rot">Entorno</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_amarillo.png" alt=""><h3 class="t-m">Dónde se implanta</h3><div class="cat-a"><p class="lead">En la pared, la reja, la ochava o el piso que los niños ya recorren.</p></div></div>
       <div class="cat rv" tabindex="0" style="background:var(--amarillo);color:var(--petroleo);--k:var(--rosa);--rd:0.08s"><span class="rot">Experiencia</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_violeta.png" alt=""><h3 class="t-m">Cómo se juega</h3><div class="cat-a"><p class="lead">Según su tipología, libre o con reglas, con su dinámica y su forma de participar.</p></div></div>
       <div class="cat rv" tabindex="0" style="background:var(--violeta);color:var(--crema);--k:var(--celeste);--rd:0.16s"><span class="rot">Escala</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_trompeta.png" alt=""><h3 class="t-m">Qué tamaño tiene</h3><div class="cat-a"><p class="lead">Objetual, frente al niño y al adulto. Territorial, a lo largo de la cuadra.</p></div></div>
       <div class="cat rv" tabindex="0" style="background:var(--naranja);color:var(--petroleo);--k:var(--petroleo);--rd:0.24s"><span class="rot">Material</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_celesteA.png" alt=""><h3 class="t-m">Cómo se construye</h3><div class="cat-a"><p class="lead">Caño de acero galvanizado pintado, chapa y PEAD.</p></div></div>
     </div>
+    <aside class="arg-flap" id="argFlap" aria-label="Argollas de PEAD en 3D">
+      <div class="arg-tx"><span class="rot">Material · PEAD</span><h3 class="t-l">Argollas para tocar.</h3><p class="body">Se enhebran en el caño. Las grandes tienen un túnel con una bolita que corre por toda la forma; las chicas tienen textura para recorrer con la mano.</p><div class="say on" aria-hidden="true"><img src="img/b_violeta.png" alt=""><p class="dice">¡Giralas!</p></div></div>
+      <div class="arg-cv" id="argCv"></div>
+    </aside>
+    </div></div>
     <div class="grid blk"><span class="rot" style="grid-column:1/4;color:var(--rosa)">Cuatro tipologías</span><p class="lead" style="grid-column:4/10">Los juegos se ordenan por cómo se juega. Cada tipología tiene su color y su símbolo, que se repiten en el juego, en la señalética y en la app para reconocerla.</p></div>
     <div class="grid blk tipos" id="tipos"></div>
   </div>
@@ -1043,6 +1082,7 @@ main > section{z-index:1}
         <img src="img/esq_l2.svg" alt="Las 4 tipologías se juntan en la manzana del centro" id="l2">
         <svg id="esqFl" viewBox="0 60 497 590" aria-hidden="true"></svg>
       </div>
+      <div class="pz-dsp" id="pzDsp"><span class="rot">Despiece de la plaza</span><p class="t-m">Las cuatro tipologías se juntan y la plaza se arma, capa por capa.</p></div>
       <div class="pz-cap" id="pzCap"><span class="rot">Plaza · Ayacucho y Perón</span><p class="t-m">Las cuatro tipologías, juntas en una manzana.</p></div>
       <img class="esq-render" id="l4" src="img/plaza_hero.jpg" alt="Render de la plaza de Ayacucho y Perón: niños jugando en los juegos de las cuatro tipologías, unidos por caminos de colores">
     </div>
@@ -1073,12 +1113,12 @@ main > section{z-index:1}
   </div>
   <div class="wrap">
     <div class="app-scene" id="appScene"><div class="grid blk saw" id="app">
-      <div class="saw-t"><span class="rot">02 · App</span><h3 class="t-l">Antes de salir.</h3><p class="body">Desde el destino, la app muestra los juegos del camino y deja elegir el recorrido según la preferencia: por tipo de juego o por distancia. Anticipa el recorrido y cuenta qué aporta cada juego.</p><div class="say rv" aria-hidden="true"><img src="img/b_pan.png" alt=""><p class="dice">¡Elegí por dónde ir!</p></div></div>
+      <div class="saw-t"><span class="rot">02 · App</span><h3 class="t-l">Antes de salir.</h3><p class="body">Desde el destino, la app muestra los juegos del camino y deja elegir el recorrido según la preferencia: por tipo de juego o por distancia. Anticipa el recorrido y cuenta qué aporta cada juego.</p><div class="say rv" aria-hidden="true"><img src="img/b_pan.png" alt=""><p class="dice">¡Tocá una pantalla y mirá cómo funciona!</p></div></div>
       <div class="phones4" id="phones">
-        <div class="phone"><img src="img/app2_inicio.jpg" alt="App: mapa del barrio con los juegos y la Plaza Jugando"><span class="off" aria-hidden="true"></span></div>
-        <div class="phone"><img src="img/app2_explorar.jpg" alt="App: explorar juegos por tipología"></div>
-        <div class="phone"><img src="img/app2_recorrido.jpg" alt="App: recorrido por Ayacucho con 4 juegos"></div>
-        <div class="phone"><img src="img/app2_ficha.jpg" alt="App: ficha del juego Gira gira"></div>
+        <div class="phone" data-clip="inicio"><img src="img/app2_inicio.jpg" alt="App: mapa del barrio con los juegos y la Plaza Jugando"><span class="off" aria-hidden="true"></span><video class="ph-v" muted playsinline preload="none" aria-hidden="true"></video><button class="ph-play" type="button" aria-label="Ver cómo funciona: Mirá qué hay cerca"><i aria-hidden="true"></i><span>Mirá qué hay cerca</span></button></div>
+        <div class="phone" data-clip="explorar"><img src="img/app2_explorar.jpg" alt="App: explorar juegos por tipología"><video class="ph-v" muted playsinline preload="none" aria-hidden="true"></video><button class="ph-play" type="button" aria-label="Ver cómo funciona: Explorá los juegos"><i aria-hidden="true"></i><span>Explorá los juegos</span></button></div>
+        <div class="phone" data-clip="recorrido"><img src="img/app2_recorrido.jpg" alt="App: recorrido por Ayacucho con 4 juegos"><video class="ph-v" muted playsinline preload="none" aria-hidden="true"></video><button class="ph-play" type="button" aria-label="Ver cómo funciona: Elegí el recorrido y salí a jugar"><i aria-hidden="true"></i><span>Elegí el recorrido y salí a jugar</span></button></div>
+        <div class="phone" data-clip="plaza"><img src="img/app2_ficha.jpg" alt="App: ficha del juego Gira gira"><video class="ph-v" muted playsinline preload="none" aria-hidden="true"></video><button class="ph-play" type="button" aria-label="Ver cómo funciona: Andá a la plaza"><i aria-hidden="true"></i><span>Andá a la plaza</span></button></div>
       </div>
     </div></div>
     <div class="web-scene" id="webScene"><div class="grid blk saw" id="web">
@@ -1160,7 +1200,7 @@ main > section{z-index:1}
   <div class="scene" id="vscene" style="height:220vh">
     <div class="sticky" style="display:grid;place-items:center">
       <div class="vframe" id="vframe">
-        <video src="video/jugando_audiovisual.mp4" poster="img/video_poster2.jpg" controls playsinline preload="metadata" aria-label="Audiovisual de jugando: un día en Balvanera"></video>
+        <video src="video/jugando_v32.mp4" poster="img/video_poster_v32.jpg" controls playsinline preload="metadata" aria-label="Audiovisual de jugando: un día en Balvanera"></video>
       </div>
     </div>
   </div>
@@ -1215,7 +1255,8 @@ main > section{z-index:1}
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3d.js"></script>
+<script type="module" src="js/plaza3dv32.js"></script>
+<script type="module" src="js/argollasv32.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1281,22 +1322,30 @@ const JG_ESQ=(()=>{ const sv=$('#esqFl'); if(!sv) return ()=>{}; const NS='http:
     a.sh=mk('path',{d,stroke:a.c,'stroke-width':6,'stroke-linecap':'round',fill:'none',pathLength:1,class:'esq-ar'});
     a.fl=mk('path',{d,stroke:'#FEF7EC','stroke-width':1.6,'stroke-linecap':'round','stroke-dasharray':'2 6',fill:'none',class:'esq-flow'});
     a.hd=mk('polygon',{points:a.H,fill:a.c}); a.pin=mk('image',{href:`img/pin_${a.k}.png`,width:12,height:29.5,class:'esq-pin'}); });
-  const L2=$('#l2'), L1=$('#l1'), LL=$('#llin'), TX=$('.esq-text'), CAP=$('#pzCap'), FL=sv, L4=$('#l4');
-  return p=>{ const pz=!!window.JG_PZ;
+  const L2=$('#l2'), L1=$('#l1'), LL=$('#llin'), TX=$('.esq-text'), CAP=$('#pzCap'), FL=sv, L4=$('#l4'), BX=$('#esqBox'), DSP=$('#pzDsp');
+  return p=>{ const pz=!!(window.JG_PZ||window.JG_PZ_GL);
     A.forEach((a,i)=>{ const q=ease(map(p,.03+i*.03,.2+i*.03)); a.sh.style.strokeDashoffset=1-q; a.fl.style.opacity=q>=1?.9:0; a.hd.style.opacity=map(q,.85,1);
       const m=ease(map(p,.26,.36)); const x=lerp(a.S[0],a.B[0],q), y=lerp(a.S[1],a.B[1],q); const X=lerp(x,248.5,m), Y=lerp(y,480,m), sc=lerp(1,.2,m);
       a.pin.setAttribute('transform',`translate(${X},${Y}) scale(${sc}) translate(-6,-29.5)`); a.pin.style.opacity=q>0?(1-map(m,.85,1)):0; });
     const j=ease(map(p,.3,.38)); glow.style.opacity=(Math.sin(map(p,.3,.4)*Math.PI)*.55).toFixed(3);
-    L2.style.opacity=(pz?map(p,.31,.35)*(1-map(p,.44,.54)):map(p,.31,.35)*(1-map(p,.66,.74))).toFixed(3);
-    L2.style.transformOrigin=''; L2.style.transform=`translateY(${lerp(14,25.9,j)}%) scale(${1/1.3})`;
-    const z=ease(map(p,.64,.8)); L1.style.opacity=1-z; LL.style.opacity=0; FL.style.opacity=1-z; TX.style.opacity=1-z*1.4;
-    L4.style.opacity=pz?0:ease(map(p,.74,.86)); L4.style.transform=`scale(${lerp(1.2,1,ease(map(p,.74,1)))})`;
+    L2.style.opacity=(map(p,.31,.35)).toFixed(3); L2.style.transformOrigin=''; L2.style.transform=`translateY(${lerp(14,25.9,j)}%) scale(${1/1.3})`;
+    const zz=ease(map(p,.36,.45)); BX.style.transformOrigin='50% 71.2%'; BX.style.transform=`scale(${lerp(1,pz?3.2:1.6,zz)})`; BX.style.opacity=(1-zz).toFixed(3);
+    L1.style.opacity=1; LL.style.opacity=0; FL.style.opacity=1; TX.style.opacity=(1-ease(map(p,.35,.42))).toFixed(3);
+    L4.style.opacity=pz?0:ease(map(p,.5,.62)); L4.style.transform=`scale(${lerp(1.2,1,ease(map(p,.5,1)))})`;
+    const ds=map(p,.43,.48)*(1-map(p,.66,.71)); DSP.style.opacity=pz?ds.toFixed(3):0;
     CAP.style.opacity=map(p,.84,.92); CAP.style.transform=`translateY(${lerp(20,0,map(p,.84,.92))}px)`;
-    const step=p<.22?0:(p<.38?1:2); $$('#esqSteps > div').forEach((d,i)=>d.classList.toggle('on',i<=step)); };
+    const step=p<.2?0:(p<.3?1:2); $$('#esqSteps > div').forEach((d,i)=>d.classList.toggle('on',i<=step)); };
 })();
+
+/* v32 · app: cada pantalla se toca y reproduce cómo funciona */
+$$('#phones .phone[data-clip]').forEach(ph=>{ const v=ph.querySelector('.ph-v'), bt=ph.querySelector('.ph-play');
+  const go=()=>{ if(!v.src) v.src=`video/app_${ph.dataset.clip}.mp4`; $$('#phones .phone.playing').forEach(o=>{ if(o!==ph){o.classList.remove('playing');o.querySelector('.ph-v').pause();} });
+    v.currentTime=0; ph.classList.add('playing','seen'); const pr=v.play(); if(pr&&pr.catch)pr.catch(()=>ph.classList.remove('playing')); };
+  bt.addEventListener('click',go); v.addEventListener('click',()=>{ if(v.paused) v.play(); else v.pause(); });
+  v.addEventListener('ended',()=>ph.classList.remove('playing')); });
 function frame(){
   
-    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); JG_ESQ(1); return; }
+    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on')); JG_ESQ(1); const af=$('#argFlap'); if(af)af.style.transform='none'; return; }
   /* PORTADA */
   { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); $('.hero-deco').style.transform=`translateY(${-p*60}px)`; }
   /* SCRUB */
@@ -1315,6 +1364,8 @@ function frame(){
     sv.style.transform=`translateX(${-max*q}px)`; JG_CAM.update((max*q+innerWidth*(.25+.75*q))/s); }
   /* ESCALAS: al bajar se pasa de pequeña a mediana a grande */
   { const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
+  /* ARGOLLAS: la solapa entra por la izquierda y se queda */
+  { const sc=$('#argScene'); if(sc){ const p=prog(sc); const e=ease(map(p,.1,.34)); $('#argFlap').style.transform=`translateX(${lerp(-104,0,e)}%)`; $('#argScene .cats').style.opacity=(1-.55*e).toFixed(3); } }
   /* AFICHES: recorrido horizontal */
   { const p=prog($('#afiches')); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
   /* ESQUEMA v31: por las 4 calles llegan las 4 tipologías, se juntan en la manzana del centro y de ahí nace la plaza 3D, que crece */
