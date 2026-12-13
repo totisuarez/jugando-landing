@@ -26,8 +26,8 @@ async function init(){
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   R.setPixelRatio(Math.min(1.75,devicePixelRatio)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.NoToneMapping; R.setScissorTest(true); R.autoClear=false;
   const S=new THREE.Scene(); const pm=new THREE.PMREMGenerator(R); S.environment=pm.fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=.35;
-  S.add(new THREE.HemisphereLight(0xfffaf0,0xe6d6bc,.8));
-  const sun=new THREE.DirectionalLight(0xffffff,1.5); sun.position.set(-1.6,3.4,2.6); S.add(sun);
+  S.add(new THREE.HemisphereLight(0xfff4e6,0xd9c9ae,.85));
+  const sun=new THREE.DirectionalLight(0xfff0da,1.4); sun.position.set(-1.6,3.4,2.6); S.add(sun);
   const cam=new THREE.PerspectiveCamera(24,1,.02,60);
   const U={value:0};
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.45,metalness:0,side:THREE.DoubleSide});
@@ -50,7 +50,7 @@ transformed=pv+(transformed-pv)*max(e,0.);`); };
     const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.BufferAttribute(P,3,true)); g.setAttribute('normal',new THREE.BufferAttribute(N,3,true)); g.setIndex(new THREE.BufferAttribute(I,1));
     const C=new Float32Array(nv*3), A=new Float32Array(nv*4), col=new THREE.Color();
-    const pc=d.parts.map(p=>col.setStyle(p[5]).toArray());
+    const pc=d.parts.map(p=>{ col.setStyle(p[5]); const h={}; col.getHSL(h); col.setHSL(h.h,h.s*.86,h.l*.97+.02); return col.toArray(); });
     for(let v=0;v<nv;v++){ const p=d.parts[id[v]], c=pc[id[v]]; C.set(c,v*3); A[v*4]=p[0]*32767/32767; A[v*4]=p[0]; A[v*4+1]=p[3]; A[v*4+2]=p[2]; A[v*4+3]=p[4]; }
     // la posición se guarda normalizada (int16/32767): el pivote de cada pieza es su base, en las mismas unidades
     g.setAttribute('color',new THREE.BufferAttribute(C,3)); g.setAttribute('aCtr',new THREE.BufferAttribute(A,4));
