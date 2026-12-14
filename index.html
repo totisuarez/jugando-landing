@@ -926,20 +926,20 @@ main > section{z-index:1}
 /* v36 · mapa de verde */
 #mapaVerde{height:300vh}
 .mv{align-items:center;height:100vh}
-.mv-t{grid-column:1/6;position:relative;align-self:center;min-height:52vh;display:flex;flex-direction:column;justify-content:center}
-.mv-s{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.25,1.1);pointer-events:none}
-.mv-s.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
-.mv-s .rot{color:var(--rosa);display:block;margin-bottom:14px}
-.mv-s .body{margin-top:18px;max-width:30em}
-.mv-s .say{margin-top:22px}
-.mv-lg{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px}
+.mv-t{grid-column:1/6;align-self:center}
+.mv-h{font-size:clamp(38px,3.9vw,76px)}
+.mv-t .lead{margin-top:clamp(22px,2.6vh,36px);max-width:32em}
+.mv-lg{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:clamp(28px,4vh,56px)}
 .mv-lg i{width:clamp(20px,1.6vw,30px);height:clamp(20px,1.6vw,30px);border-radius:50%}
 .mv-lg .rot{margin:0 6px}
+.mv-lg2{flex-basis:100%;margin:4px 0 0!important;opacity:.6}
+.mv-gr{opacity:0;transition:opacity .5s}
+.mv-on .mv-gr{opacity:1}
 .mv-m{grid-column:6/13;height:88vh;display:flex;align-items:center;justify-content:center}
 .mv-m svg{width:100%;height:100%;overflow:visible}
 .mv-c3{font-family:var(--f-voz);font-size:34px;fill:#FEF7EC}
 .mv-bal{font-family:var(--f-voz);font-size:11px;fill:#FEF7EC}
-.mv-pl text{font-family:var(--f-info);font-weight:500;font-size:4.4px;letter-spacing:.06em;fill:var(--petroleo);text-transform:uppercase}
+.mv-pl text,.mv-g text{font-family:var(--f-info);font-weight:500;font-size:4.4px;letter-spacing:.06em;fill:var(--petroleo);text-transform:uppercase}
 @media (max-width:900px){#mapaVerde{height:auto}#mapaVerde .sticky{position:relative;height:auto}.mv{height:auto}.mv-t,.mv-m{grid-column:1/-1}.mv-m{height:70vh}.mv-s{position:relative;transform:none;top:0;opacity:1}.mv-s+.mv-s{margin-top:30px}.mv-lg{position:relative;margin-top:24px}}
 </style>
 
@@ -959,18 +959,12 @@ main > section{z-index:1}
 
 <!-- 01 · PROBLEMÁTICA · INVESTIGACIÓN -->
 <section id="problema" aria-label="Problemática e investigación">
-  <div class="wrap">
-    <header class="hd grid">
-      <h2 class="t-xl hd-t">En Balvanera el juego libre<br>se fue <span class="mk h" data-c="amarillo">perdiendo</span>.</h2>
-      <p class="lead hd-w rv">En barrios densos como Balvanera hay poco verde y mucho tránsito. Los niños van siempre acompañados y casi no hay lugar para jugar sin un horario ni un destino. Pero todos los días caminan: a la escuela, a la plaza, a casa. Ese recorrido es el tiempo que el proyecto recupera.</p>
-    </header>
-  </div>
   <div class="scene" id="mapaVerde">
     <div class="sticky wrap grid mv">
       <div class="mv-t">
-        <div class="mv-s" data-s="0"><span class="rot">Verde por habitante · por comuna</span><h3 class="t-l">En la ciudad, el verde no alcanza <span class="mk u" data-c="rosa">para todos.</span></h3><p class="body">Metros cuadrados de espacio verde público por habitante. La Organización de las Naciones Unidas recomienda un mínimo de 9 m².</p></div>
-        <div class="mv-s" data-s="1"><span class="rot">Comuna 3 · Balvanera</span><h3 class="t-l">Balvanera es de los barrios con <span class="mk h" data-c="amarillo">menos verde.</span></h3><p class="body">Un barrio denso, con mucho tránsito y pocas plazas para jugar cerca de casa.</p><div class="say" aria-hidden="true"><img src="img/b_gusano.png" alt=""><p class="dice">¿Y dónde jugamos?</p></div></div>
-        <div class="mv-lg" aria-hidden="true"><span class="rot">Menor</span><i style="background:var(--violeta)"></i><i style="background:var(--rosa)"></i><i style="background:var(--amarillo)"></i><i style="background:var(--petroleo)"></i><span class="rot">Mayor</span></div>
+        <h2 class="t-xl mv-h">En Balvanera el juego libre se fue <span class="mk h" data-c="amarillo">perdiendo</span>.</h2>
+        <p class="lead">En barrios densos como Balvanera hay poco verde y mucho tránsito. Los niños van siempre acompañados y casi no hay lugar para jugar sin un horario ni un destino. Pero todos los días caminan: a la escuela, a la plaza, a casa. Ese recorrido es el tiempo que el proyecto recupera.</p>
+        <div class="mv-lg" aria-hidden="true"><span class="rot">Menor</span><i style="background:var(--violeta)"></i><i style="background:var(--rosa)"></i><i style="background:var(--amarillo)"></i><i style="background:var(--petroleo)"></i><span class="rot">Mayor</span><span class="rot mv-lg2">Verde por habitante, por comuna</span></div>
       </div>
       <div class="mv-m" id="mvMap"></div>
     </div>
@@ -1127,7 +1121,7 @@ main > section{z-index:1}
   </div></div>
   <div class="scene" id="sen4">
     <div class="sticky"><div class="sen-split" id="senSplit">
-      <figure class="sq"><img src="img/sen_noche_v36.jpg" alt="Una cuadra de Balvanera de noche: el símbolo de la tipología sale de la fachada y se ve desde lejos"><figcaption><b>01</b> Desde la esquina, el símbolo se ve de lejos.</figcaption></figure>
+      <figure class="sq"><img src="img/sen_noche_v37.jpg" alt="Una cuadra de Balvanera de noche: el símbolo de la tipología sale de la fachada y se ve desde lejos"><figcaption><b>01</b> Desde la esquina, el símbolo se ve de lejos.</figcaption></figure>
       <figure class="sq"><img src="img/sen_brazo_v31.jpg" alt="Más cerca, el símbolo espiral violeta amurado a la fachada con su cartel Sensorial"><figcaption><b>02</b> Más cerca, el símbolo de la tipología.</figcaption></figure>
       <figure class="sq"><img src="img/sen_placa2.jpg" alt="Placa nube del juego Ta te tú con QR"><figcaption><b>03</b> La placa nube cuenta qué juego es.</figcaption></figure>
       <figure class="sq"><img src="img/sen_tateti_v31.jpg" alt="Cuatro niños juegan al Ta te tú en una pared de la vereda, con la placa nube del juego"><figcaption><b>04</b> El juego completo, en la pared.</figcaption></figure>
@@ -1204,12 +1198,12 @@ main > section{z-index:1}
   <div class="scene" id="afiches">
     <div class="sticky">
       <div class="af-track" id="afTrack">
-        <figure><img src="img/af_1.jpg" alt="Afiche amarillo: Cada paso una nueva oportunidad para jugar"></figure>
-        <figure><img src="img/af_4.jpg" alt="Afiche crema: Girando, dale una vuelta al camino de siempre"></figure>
-        <figure><img src="img/af_3.jpg" alt="Afiche frente a una escuela: Mirá. Probá. Inventá."></figure>
-        <figure><img src="img/af_6.jpg" alt="Afiche: Salgan a descubrir, con una membrana y un bicho"></figure>
-        <figure><img src="img/af_2.jpg" alt="Afiche: ¿Me escuchás? Hay sonidos por descubrir cerca de casa"></figure>
-        <figure><img src="img/af_5.jpg" alt="Afiche: disco giratorio en una reja, Más rápido"></figure>
+        <figure><img src="img/af37_1.jpg" alt="Afiche frente a una escuela: Mirá. Agarrá. Trepá."></figure>
+        <figure><img src="img/af37_2.jpg" alt="Afiche en una persiana: ¿Me escuchas? Hay sonidos por descubrir cerca de casa"></figure>
+        <figure><img src="img/af37_3.jpg" alt="Afiche en una esquina: Salgan a descubrir"></figure>
+        <figure><img src="img/af37_4.jpg" alt="Afiche angosto en una fachada amarilla: disco giratorio en una reja, ¡Escaneá!"></figure>
+        <figure><img src="img/af37_5.jpg" alt="Afiche en una fachada terracota: disco giratorio naranja en una reja"></figure>
+        <figure><img src="img/af37_6.jpg" alt="Afiche en una fachada de Balvanera: mano en una flor magenta, Mamá, papá, es importante"></figure>
       </div>
     </div>
   </div>
@@ -1281,13 +1275,13 @@ main > section{z-index:1}
   <div class="arg-steps" id="argSteps" role="tablist" aria-label="Piezas"><button class="on" type="button">Bolita</button><button type="button">Textura</button><button type="button">Caños</button></div>
 </aside>
 <script src="js/crayon.js"></script>
-<script src="js/mapav36.js"></script>
+<script src="js/mapav37.js"></script>
 <script src="js/glue.js"></script>
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv36.js"></script>
-<script type="module" src="js/argollasv36.js"></script>
+<script type="module" src="js/plaza3dv37.js"></script>
+<script type="module" src="js/argollasv37.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
