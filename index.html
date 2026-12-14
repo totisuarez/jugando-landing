@@ -958,6 +958,18 @@ main > section{z-index:1}
 #afiches .af-hd{margin-bottom:0;padding-top:0}
 .af-track img{height:min(54vh,calc((100vw - 2*var(--m))*.4))}
 @media (max-width:900px){.cond4{grid-template-columns:1fr 1fr}}
+
+/* v40 */
+.tc-txt,.tc-txt .rot,.tc-txt .tc-n,.tc-txt p{color:var(--crema)!important}
+.cam-title{background-clip:content-box}
+.sen-say2{grid-column:8/13;justify-self:end;align-self:end}
+@media (max-width:900px){.sen-say2{grid-column:1/-1;justify-self:start}}
+#afiches .af-hd .mk.h:not(.go)::after{clip-path:inset(0 100% 0 0)!important}
+.say.in-cell{position:absolute;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
+.say.in-cell img{width:clamp(70px,6vw,120px)!important}
+.say.in-cell .dice{font-size:clamp(20px,1.6vw,30px)}
+.pz-lv{font-size:clamp(19px,1.45vw,28px);width:clamp(300px,22vw,420px)}
+.pz-d{font-size:clamp(14px,.95vw,18px)}
 </style>
 
 <main>
@@ -1022,11 +1034,11 @@ main > section{z-index:1}
   <div class="wrap">
     <header class="hd grid">
       <h2 class="t-xl hd-t">¿Para quién <span class="mk r" data-c="rosa">es?</span></h2>
-      <p class="lead hd-l rv">Jugando está pensado para el niño que juega y para el adulto que lo acompaña en el recorrido de todos los días.</p>
+      <p class="lead hd-l rv" style="grid-column:1/-1">Jugando está pensado para el niño que juega y para el adulto<br>que lo acompaña en el recorrido de todos los días.</p>
     </header>
     <div class="grid blk actores">
       <div class="act" style="background:var(--rosa);color:var(--crema)"><span class="rot">Actor principal</span><h3 class="t-l" style="color:var(--crema)">Infancias de<br>2 a 8 años</h3><p class="body">Juegan con el cuerpo, la cabeza y los sentidos, siempre acompañados. Para ellos el camino es el lugar de juego.</p><img class="ab" src="img/b_arco.png" alt="Bicho violeta"></div>
-      <div class="act" style="background:var(--petroleo);color:var(--crema)"><span class="rot">Acompañan</span><h3 class="t-l">Adultos<br>responsables</h3><p class="body">Madres, padres, abuelos, cuidadores y docentes. Acompañan el recorrido, se suman al juego y deciden cuánto dura el juego.</p><img class="ab" src="img/b_pan.png" alt="Bicho naranja"></div>
+      <div class="act" style="background:var(--petroleo);color:var(--crema)"><span class="rot">Acompañan</span><h3 class="t-l">Adultos<br>responsables</h3><p class="body">Madres, padres, abuelos, cuidadores y docentes. Acompañan el recorrido, se suman al juego y dejan al niño explorar.</p><img class="ab" src="img/b_pan.png" alt="Bicho naranja"></div>
     </div>
   </div>
   <!-- LOS 14 JUEGOS SE ARMAN -->
@@ -1116,7 +1128,7 @@ main > section{z-index:1}
         <svg id="esqFl" viewBox="0 60 497 590" aria-hidden="true"></svg>
       </div>
       <div class="pz-dsp" id="pzDsp"><span class="rot">Despiece de la plaza</span><p class="t-m">Las cuatro tipologías se juntan y la plaza se arma, capa por capa.</p></div>
-      <div class="pz-cap" id="pzCap"><span class="rot">Plaza · Ayacucho y Perón</span><p class="t-m">Las cuatro tipologías, juntas en una manzana.</p></div>
+      <div class="pz-cap" id="pzCap"><span class="rot">Plaza · Ayacucho y Perón</span></div>
       <img class="esq-render" id="l4" src="img/plaza_hero.jpg" alt="Render de la plaza de Ayacucho y Perón: niños jugando en los juegos de las cuatro tipologías, unidos por caminos de colores">
     </div>
   </div>
@@ -1132,8 +1144,8 @@ main > section{z-index:1}
     </header>
   </div>
   <div class="wrap"><div class="grid blk sen-txt">
-    <div class="saw-t"><span class="rot">01 · Señalética</span><h3 class="t-l">En la calle.</h3><p class="body">El símbolo de la tipología sale de la pared, para que se vea en el camino y desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
-    <div class="say rv" aria-hidden="true"><img src="img/b_trompeta.png" alt=""><p class="dice">¡Mirá, ahí hay un juego!</p></div></div>
+    <div class="saw-t"><span class="rot">01 · Señalética</span><h3 class="t-l">En la calle.</h3><p class="body">El símbolo de la tipología sale de la pared, para que se vea en el camino y desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p></div>
+    <div class="say rv sen-say2" aria-hidden="true"><img src="img/b_trompeta.png" alt=""><p class="dice">¡Mirá, ahí hay un juego!</p></div>
   </div></div>
   <div class="scene" id="sen4">
     <div class="sticky"><div class="sen-split" id="senSplit">
@@ -1296,7 +1308,7 @@ main > section{z-index:1}
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv39.js"></script>
+<script type="module" src="js/plaza3dv40.js"></script>
 <script type="module" src="js/argollasv39.js"></script>
 <script>
 (function(){
@@ -1405,14 +1417,18 @@ function frame(){
   /* ESCALAS: al bajar se pasa de pequeña a mediana a grande */
   if($('#escScene')){ const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
   /* AFICHES: recorrido horizontal */
-  { const p=prog($('#afiches')); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
+  { const p=prog($('#afiches')); const vk=$('#afiches .af-hd .mk'); if(vk) vk.classList.toggle('go',p>.03); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
   /* ESQUEMA v31: por las 4 calles llegan las 4 tipologías, se juntan en la manzana del centro y de ahí nace la plaza 3D, que crece */
   { const p=prog($('#esquema')); JG_ESQ(p); }
   /* SEÑALÉTICA: las fotos se superponen, de lejos a cerca */
   { const p=prog($('#sen4')), box=$('#senSplit'), W=box.clientWidth, H=box.clientHeight, gp=Math.max(10,W*.008);
     const n=p<.22?1:(p<.45?2:4); const L=n===1?[[0,0,1,1]]:n===2?[[0,0,.5,1],[.5,0,.5,1]]:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]];
+    if(n===4&&W>900){ const cap=34, ch=(H-gp)/2, ih=ch-cap, cw=Math.min((W-gp)/2, ih*1.5), xo=(W-(2*cw+gp))/2;
+      $$('#senSplit .sq').forEach((f,i)=>{ const im=f.querySelector('img'); const ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:1.5; const w=Math.min(cw,ih*ar), hh=w/ar+cap;
+        const x=xo+(i%2?cw+gp:cw-w), y=(i>1?ch+gp:ch-hh); f.style.transform=`translate(${x}px,${y}px)`; f.style.width=w+'px'; f.style.height=hh+'px'; f.style.opacity=1; f.classList.add('fit'); }); } else {
+    $$('#senSplit .sq').forEach(f=>f.classList.remove('fit'));
     $$('#senSplit .sq').forEach((f,i)=>{ const on=i<n; const t=on?L[i]:[i%2?.5:0,i>1?.5:0,.5,.5]; const [x,y,w,h]=[t[0],t[1],on?t[2]:t[2]*.6,on?t[3]:t[3]*.6]; f.style.transform=`translate(${x*W+(x?gp/2:0)}px,${y*H+(y?gp/2:0)}px)`; f.style.width=Math.max(0,w*W-(w<1?gp/2:0))+'px'; f.style.height=Math.max(0,h*H-(h<1?gp/2:0))+'px';
-      f.style.opacity=on?1:0; }); }
+      f.style.opacity=on?1:0; }); } }
   /* APP: las pantallas suben escalonadas */
   { const p=prog($('#appScene')); const box=$('#phones').getBoundingClientRect(); const cx=box.left+box.width/2; const on=ease(map(p,.12,.3)); const a=ease(map(p,.36,.8));
     $$('#phones .phone').forEach((ph,i)=>{ const b=ph.offsetLeft+ph.offsetWidth/2; const dx=(box.width/2-b)*(1-a);

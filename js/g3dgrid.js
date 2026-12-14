@@ -9,7 +9,7 @@ const G=[['¿Dónde está?','I'],['Ta te tú','I'],['Por acá pasa','E'],['Dalo 
 const TN={F:'Físico',E:'Exploración',I:'Ingenio',S:'Sensorial'}, TC={F:'#FFC721',E:'#FF3D00',I:'#1AA2DE',S:'#6E44FF'};
 // orden en que se suman a la pantalla (mezcla tipologías)
 const ORDER=[8,0,10,6,3,1,12,7,4,9,2,13,5,11];
-const SAY=['¡Mirá, se arman!','¡Uno más!','¡Y otro!','¡Cuántos juegos!','¡Ya casi!','¡Los 14 juntos!']; let lastSi=-1;
+const SAY=['¡Mirá, se arman!','¡Uno más!','¡Y otro!','¡Cuántos juegos!','¡Ya casi!','¡Wow, buenos juegos!']; let lastSi=-1;
 const STAGES=[[2,2,1],[4,2,2],[6,3,2],[9,3,3],[12,4,3],[14,5,3]];
 let gl=false; try{ gl=!!(document.createElement('canvas').getContext('webgl2')||document.createElement('canvas').getContext('webgl')); }catch(e){}
 const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)), map=(v,a,b)=>clamp((v-a)/(b-a)), ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
@@ -72,6 +72,11 @@ transformed=pv+(transformed-pv)*max(e,0.);`); };
     const gap=Math.max(8,Math.min(18,W*.009)), cw=(W-gap*(cx-1))/cx, ch=(H-gap*(cy-1))/cy;
     U.value=map(p,.03,.92);
     if(si!==lastSi){ lastSi=si; const N=document.getElementById('j3N'), D=document.getElementById('j3Dice'); if(N)N.textContent=k; if(D){ D.textContent=SAY[si]; D.classList.add('pop'); setTimeout(()=>D.classList.remove('pop'),320);} }
+    { const sy=document.querySelector('#j3scene .say'), top=document.querySelector('#j3scene .j3-top');
+      if(sy){ const last=si===STAGES.length-1&&cx*cy>k;
+        if(last){ if(sy.parentNode!==stage){ stage.appendChild(sy); sy.classList.add('in-cell'); }
+          const col=k%cx, row=Math.floor(k/cx); Object.assign(sy.style,{left:col*(cw+gap)+'px',top:row*(ch+gap)+'px',width:cw+'px',height:ch+'px'}); }
+        else if(sy.parentNode!==top){ sy.classList.remove('in-cell'); Object.assign(sy.style,{left:'',top:'',width:'',height:''}); top.insertBefore(sy,top.children[1]||null); } } }
     R.setScissor(0,0,W,H); R.setViewport(0,0,W,H); R.clear();
     cells.forEach((c,i)=>{ const on=i<k;
       if(on){ const col=i%cx, row=Math.floor(i/cx); const T={x:col*(cw+gap),y:row*(ch+gap),w:cw,h:ch};
