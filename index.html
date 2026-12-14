@@ -984,6 +984,8 @@ main > section{z-index:1}
 .lk8 .lk{min-height:clamp(100px,6.5vw,125px);padding:clamp(14px,1.1vw,22px) clamp(22px,1.67vw,32px);gap:4px}
 .lk8 .lk .ar{top:clamp(12px,1vw,20px)}
 @media (max-width:900px){.af-flap{position:relative;width:100%;height:70vh;transform:none!important}.af-flap-t{opacity:1;transform:none}}
+/* v43 */
+.af-flap{left:auto;right:0;transform:translateX(104%);box-shadow:-18px 0 40px rgba(0,62,85,.18);border-radius:clamp(14px,1.2vw,24px) 0 0 clamp(14px,1.2vw,24px)}
 </style>
 
 <main>
@@ -1322,7 +1324,7 @@ main > section{z-index:1}
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv42.js"></script>
+<script type="module" src="js/plaza3dv43.js"></script>
 <script type="module" src="js/argollasv39.js"></script>
 <script>
 (function(){
@@ -1431,7 +1433,7 @@ function frame(){
   /* ESCALAS: al bajar se pasa de pequeña a mediana a grande */
   if($('#escScene')){ const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
   /* AFICHES: recorrido horizontal */
-  { const p=prog($('#afiches')); const vk=$('#afiches .af-hd .mk'); if(vk) vk.classList.toggle('go',p>.03); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.7))}px)`; const fl=$('#afFlap'); if(fl){ const q=ease(map(p,.76,.9)); fl.style.transform=`translateX(${(q-1)*104}%)`; fl.classList.toggle('on',q>.6); } }
+  { const p=prog($('#afiches')); const vk=$('#afiches .af-hd .mk'); if(vk) vk.classList.toggle('go',p>.03); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.7))}px)`; const fl=$('#afFlap'); if(fl){ const q=ease(map(p,.76,.9)); fl.style.transform=`translateX(${(1-q)*104}%)`; fl.classList.toggle('on',q>.6); } }
   /* ESQUEMA v31: por las 4 calles llegan las 4 tipologías, se juntan en la manzana del centro y de ahí nace la plaza 3D, que crece */
   { const p=prog($('#esquema')); JG_ESQ(p); }
   /* SEÑALÉTICA: las fotos se superponen, de lejos a cerca */
