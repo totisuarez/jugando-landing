@@ -712,7 +712,7 @@ p,li,figcaption,.lead,.body,.small{text-wrap:pretty}
 #j3scene .sticky{padding:clamp(16px,1.6vw,32px) var(--m)}
 .j3-stage{position:relative;width:100%;height:100%}
 .j3c{position:absolute;left:0;top:0;background:var(--crema-2);border-radius:clamp(10px,1vw,20px);opacity:0;will-change:transform}
-.j3l{position:absolute;left:clamp(10px,1vw,20px);bottom:clamp(8px,.9vw,16px);right:8px;display:flex;align-items:center;gap:.5em;font-family:var(--f-voz);font-size:clamp(14px,1.15vw,22px);line-height:1;white-space:nowrap;overflow:hidden}
+.j3l{position:absolute;left:clamp(10px,1vw,20px);bottom:clamp(4px,.6vw,12px);right:8px;display:flex;align-items:center;gap:.5em;font-family:var(--f-voz);font-size:clamp(14px,1.15vw,22px);line-height:1.35;padding:.12em 0 .18em;white-space:nowrap;overflow:hidden}
 .j3l i{width:.6em;height:.6em;border-radius:50%;flex:none}
 .j3l small{font-family:var(--f-info);font-size:clamp(9px,.6vw,12px);letter-spacing:.12em;text-transform:uppercase;opacity:.6;margin-left:.3em}
 .j3-cv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
@@ -915,14 +915,32 @@ main > section{z-index:1}
 .arg-x{position:absolute;right:14px;top:12px;width:40px;height:40px;border-radius:50%;border:2px solid rgba(254,247,236,.5);background:none;color:var(--crema);font-size:24px;line-height:1;cursor:pointer}
 .arg-x:hover{background:rgba(254,247,236,.12)}
 .arg-hd .rot{color:var(--amarillo)}
-.arg-caps{position:relative;min-height:5.6em;margin-top:10px}
-.arg-caps p{position:absolute;inset:0 44px 0 0;max-width:34em;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;font-size:clamp(13px,.9vw,16px);line-height:1.35}
+.arg-caps{position:relative;min-height:6.4em;margin-top:14px}
+.arg-caps p{position:absolute;inset:0 60px 0 0;max-width:34em;opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;font-size:clamp(17px,1.3vw,25px);line-height:1.35}
 .arg-caps p.on{opacity:1;transform:none}
-.arg-caps b{font-family:var(--f-voz);font-weight:400;font-size:1.35em;display:block;margin-bottom:4px;color:var(--crema)}
+.arg-caps b{font-family:var(--f-voz);font-weight:400;font-size:1.75em;display:block;margin-bottom:4px;color:var(--crema)}
 .arg-steps{display:flex;gap:8px;justify-content:center}
 .arg-steps button{border:2px solid rgba(254,247,236,.45);background:none;color:var(--crema);border-radius:999px;padding:6px 12px;font-family:var(--f-info);font-size:12px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer}
 .arg-steps button.on{background:var(--amarillo);border-color:var(--amarillo);color:var(--petroleo)}
 .phone .ph-v{cursor:default}
+/* v36 · mapa de verde */
+#mapaVerde{height:300vh}
+.mv{align-items:center;height:100vh}
+.mv-t{grid-column:1/6;position:relative;align-self:center;min-height:52vh;display:flex;flex-direction:column;justify-content:center}
+.mv-s{position:absolute;left:0;right:0;top:50%;transform:translateY(-40%);opacity:0;transition:opacity .6s,transform .8s cubic-bezier(.2,.9,.25,1.1);pointer-events:none}
+.mv-s.on{opacity:1;transform:translateY(-50%);pointer-events:auto}
+.mv-s .rot{color:var(--rosa);display:block;margin-bottom:14px}
+.mv-s .body{margin-top:18px;max-width:30em}
+.mv-s .say{margin-top:22px}
+.mv-lg{position:absolute;left:0;bottom:0;display:flex;align-items:center;gap:10px}
+.mv-lg i{width:clamp(20px,1.6vw,30px);height:clamp(20px,1.6vw,30px);border-radius:50%}
+.mv-lg .rot{margin:0 6px}
+.mv-m{grid-column:6/13;height:88vh;display:flex;align-items:center;justify-content:center}
+.mv-m svg{width:100%;height:100%;overflow:visible}
+.mv-c3{font-family:var(--f-voz);font-size:34px;fill:#FEF7EC}
+.mv-bal{font-family:var(--f-voz);font-size:11px;fill:#FEF7EC}
+.mv-pl text{font-family:var(--f-info);font-weight:500;font-size:4.4px;letter-spacing:.06em;fill:var(--petroleo);text-transform:uppercase}
+@media (max-width:900px){#mapaVerde{height:auto}#mapaVerde .sticky{position:relative;height:auto}.mv{height:auto}.mv-t,.mv-m{grid-column:1/-1}.mv-m{height:70vh}.mv-s{position:relative;transform:none;top:0;opacity:1}.mv-s+.mv-s{margin-top:30px}.mv-lg{position:relative;margin-top:24px}}
 </style>
 
 <main>
@@ -935,7 +953,7 @@ main > section{z-index:1}
     </div>
     <div class="hero-deco" aria-hidden="true"><img class="hm wipe" src="img/rc_estrella_violeta.png" alt="" style="left:8%;top:9%;width:6.4vw;--r:-12deg;--d:0.9s"><img class="hm round" src="img/rc_sol_naranja.png" alt="" style="right:7%;top:7%;width:8.4vw;--r:6deg;--d:1.15s"><img class="hm wipe" src="img/rc_arcoiris_amarillo.png" alt="" style="left:4%;top:31%;width:7.6vw;--r:-6deg;--d:1.4s"><img class="hm round" src="img/rc_flor_rosa.png" alt="" style="right:5%;top:29%;width:6.6vw;--r:10deg;--d:1.65s"><img class="hm wipe" src="img/rc_corazon_rosa.png" alt="" style="left:15%;top:47%;width:3.6vw;--r:-14deg;--d:1.9s"><img class="hm down" src="img/rc_zigzag_celeste.png" alt="" style="right:15%;top:45%;width:3.4vw;--r:18deg;--d:2.1s"><img class="hm wipe" src="img/rc_onda_violeta.png" alt="" style="left:29%;top:6%;width:5vw;--r:-4deg;--d:2.3s"><img class="hm round" src="img/rc_garabato_amarillo.png" alt="" style="right:27%;top:3%;width:3.6vw;--r:0deg;--d:2.5s"></div>
     <div class="hero-chars" aria-hidden="true"><img class="hc l" src="img/b_amarillo.png" alt="" style="left:calc(var(--m) - 1vw);width:7.2vw;--d:0.6s"><img class="hc l" src="img/b_banana.png" alt="" style="left:calc(var(--m) + 5.4vw);width:4.2vw;--d:1.3s"><img class="hc r" src="img/b_trompeta.png" alt="" style="right:calc(var(--m) - 1vw);width:9vw;--d:0.9s"><img class="hc r" src="img/b_violeta.png" alt="" style="right:calc(var(--m) + 7.4vw);width:6.4vw;--d:1.6s"></div>
-    <div class="hero-say" aria-hidden="true"><p class="dice hs1">¡Hola!</p><p class="dice hs2">¡Bienvenidos a la ciudad de los niños!</p></div>
+    <div class="hero-say" aria-hidden="true"><p class="dice hs1">¡Hola!</p><p class="dice hs2">¡Bienvenidos a la<br>ciudad de los niños!</p></div>
   </div>
 </section>
 
@@ -946,6 +964,16 @@ main > section{z-index:1}
       <h2 class="t-xl hd-t">En Balvanera el juego libre<br>se fue <span class="mk h" data-c="amarillo">perdiendo</span>.</h2>
       <p class="lead hd-w rv">En barrios densos como Balvanera hay poco verde y mucho tránsito. Los niños van siempre acompañados y casi no hay lugar para jugar sin un horario ni un destino. Pero todos los días caminan: a la escuela, a la plaza, a casa. Ese recorrido es el tiempo que el proyecto recupera.</p>
     </header>
+  </div>
+  <div class="scene" id="mapaVerde">
+    <div class="sticky wrap grid mv">
+      <div class="mv-t">
+        <div class="mv-s" data-s="0"><span class="rot">Verde por habitante · por comuna</span><h3 class="t-l">En la ciudad, el verde no alcanza <span class="mk u" data-c="rosa">para todos.</span></h3><p class="body">Metros cuadrados de espacio verde público por habitante. La Organización de las Naciones Unidas recomienda un mínimo de 9 m².</p></div>
+        <div class="mv-s" data-s="1"><span class="rot">Comuna 3 · Balvanera</span><h3 class="t-l">Balvanera es de los barrios con <span class="mk h" data-c="amarillo">menos verde.</span></h3><p class="body">Un barrio denso, con mucho tránsito y pocas plazas para jugar cerca de casa.</p><div class="say" aria-hidden="true"><img src="img/b_gusano.png" alt=""><p class="dice">¿Y dónde jugamos?</p></div></div>
+        <div class="mv-lg" aria-hidden="true"><span class="rot">Menor</span><i style="background:var(--violeta)"></i><i style="background:var(--rosa)"></i><i style="background:var(--amarillo)"></i><i style="background:var(--petroleo)"></i><span class="rot">Mayor</span></div>
+      </div>
+      <div class="mv-m" id="mvMap"></div>
+    </div>
   </div>
   <div class="scene" id="pregunta">
     <div class="sticky"><div class="wrap preg-c" id="pregC">
@@ -986,7 +1014,7 @@ main > section{z-index:1}
       <p class="lead hd-l rv">Jugando está pensado para el niño que juega y para el adulto que lo acompaña en el recorrido de todos los días.</p>
     </header>
     <div class="grid blk actores">
-      <div class="act" style="background:var(--amarillo)"><span class="rot">Actor principal</span><h3 class="t-l">Infancias de<br>2 a 8 años</h3><p class="body">Juegan con el cuerpo, la cabeza y los sentidos, siempre acompañados. Para ellos el camino es el lugar de juego.</p><img class="ab" src="img/b_arco.png" alt="Bicho violeta"></div>
+      <div class="act" style="background:var(--rosa);color:var(--crema)"><span class="rot">Actor principal</span><h3 class="t-l" style="color:var(--crema)">Infancias de<br>2 a 8 años</h3><p class="body">Juegan con el cuerpo, la cabeza y los sentidos, siempre acompañados. Para ellos el camino es el lugar de juego.</p><img class="ab" src="img/b_arco.png" alt="Bicho violeta"></div>
       <div class="act" style="background:var(--petroleo);color:var(--crema)"><span class="rot">Acompañan</span><h3 class="t-l">Adultos<br>responsables</h3><p class="body">Madres, padres, abuelos, cuidadores y docentes. Acompañan el recorrido, se suman al juego y deciden cuánto dura el juego.</p><img class="ab" src="img/b_pan.png" alt="Bicho naranja"></div>
     </div>
   </div>
@@ -997,10 +1025,10 @@ main > section{z-index:1}
   <div class="wrap">
     <div class="blk"><span class="rot eb">Cuatro condiciones para que el sistema funcione</span>
       <div class="cond4">
-        <div class="c rv"><img src="img/b_trompeta.png" alt=""><h3 class="t-m">Presencia infantil</h3><p class="small">Cuadras donde los niños ya están: escuelas, jardines, clubes.</p></div>
-        <div class="c rv" style="--rd:.08s"><img src="img/b_gusano.png" alt=""><h3 class="t-m">Recorrido habitual</h3><p class="small">Los caminos de todos los días: casa, escuela, plaza.</p></div>
-        <div class="c rv" style="--rd:.16s"><img src="img/b_amarillo.png" alt=""><h3 class="t-m">Seguridad y visibilidad</h3><p class="small">Veredas anchas, retiros y ochavas, a la vista del adulto.</p></div>
-        <div class="c rv" style="--rd:.24s"><img src="img/b_violeta.png" alt=""><h3 class="t-m">Conectividad</h3><p class="small">Juegos cerca unos de otros para que el juego continúe.</p></div>
+        <div class="c rv"><img src="img/b_trompeta.png" alt=""><h3 class="t-m">Presencia infantil</h3><p class="small">Cuadras donde los niños ya están:<br>escuelas, jardines, clubes.</p></div>
+        <div class="c rv" style="--rd:.08s"><img src="img/b_gusano.png" alt=""><h3 class="t-m">Recorrido habitual</h3><p class="small">Los caminos de todos los días:<br>casa, escuela, plaza.</p></div>
+        <div class="c rv" style="--rd:.16s"><img src="img/b_amarillo.png" alt=""><h3 class="t-m">Seguridad y visibilidad</h3><p class="small">Veredas anchas, retiros y ochavas,<br>a la vista del adulto.</p></div>
+        <div class="c rv" style="--rd:.24s"><img src="img/b_violeta.png" alt=""><h3 class="t-m">Conectividad</h3><p class="small">Juegos cerca unos de otros<br>para que el juego continúe.</p></div>
       </div>
     </div>
   </div>
@@ -1018,7 +1046,7 @@ main > section{z-index:1}
       <div class="cat rv" tabindex="0" style="background:var(--petroleo);color:var(--crema);--k:var(--amarillo);--rd:0.00s"><span class="rot">Entorno</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_amarillo.png" alt=""><h3 class="t-m">Dónde se implanta</h3><div class="cat-a"><p class="lead">En la pared, la reja, la ochava o el piso que los niños ya recorren.</p></div></div>
       <div class="cat rv" tabindex="0" style="background:var(--amarillo);color:var(--petroleo);--k:var(--rosa);--rd:0.08s"><span class="rot">Experiencia</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_violeta.png" alt=""><h3 class="t-m">Cómo se juega</h3><div class="cat-a"><p class="lead">Según su tipología, libre o con reglas, con su dinámica y su forma de participar.</p></div></div>
       <div class="cat rv" tabindex="0" style="background:var(--violeta);color:var(--crema);--k:var(--celeste);--rd:0.16s"><span class="rot">Escala</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_trompeta.png" alt=""><h3 class="t-m">Qué tamaño tiene</h3><div class="cat-a"><p class="lead">Objetual, frente al niño y al adulto. Territorial, a lo largo de la cuadra.</p></div></div>
-      <div class="cat rv cat-open" id="catMat" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="argStrip" aria-expanded="false" style="background:var(--naranja);color:var(--petroleo);--k:var(--petroleo);--rd:0.24s"><span class="rot">Material</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_celesteA.png" alt=""><h3 class="t-m">Cómo se construye</h3><div class="cat-a"><p class="lead">Caño de acero galvanizado pintado, chapa y PEAD.</p><span class="cat-go">Pasá el mouse para ver las piezas →</span></div></div>
+      <div class="cat rv cat-open" id="catMat" tabindex="0" role="button" aria-haspopup="dialog" aria-controls="argStrip" aria-expanded="false" style="background:var(--naranja);color:var(--petroleo);--k:var(--petroleo);--rd:0.24s"><span class="rot">Material</span><span class="cat-plus" aria-hidden="true"></span><img class="cat-b" src="img/b_celesteA.png" alt=""><h3 class="t-m">Cómo se construye</h3><div class="cat-a"><p class="lead">Caño de acero galvanizado pintado, chapa y PEAD.</p></div></div>
     </div>
     <div class="grid blk"><span class="rot" style="grid-column:1/4;color:var(--rosa)">Cuatro tipologías</span><p class="lead" style="grid-column:4/10">Los juegos se ordenan por cómo se juega. Cada tipología tiene su color y su símbolo, que se repiten en el juego, en la señalética y en la app para reconocerla.</p></div>
     <div class="grid blk tipos" id="tipos"></div>
@@ -1026,42 +1054,21 @@ main > section{z-index:1}
 </section>
 
 
-<!-- 08 · ESCALAS · CONTEXTOS -->
-<section id="escalas" aria-label="Escalas y contextos">
-  <div class="wrap">
-    <header class="hd grid">
-      <span class="rot hd-eb">Escalas</span>
-      <h2 class="t-xl hd-t">Cada juego, su <span class="mk w" data-c="violeta">escala.</span></h2>
-      <p class="lead hd-w rv">Cada juego tiene dos escalas, y en cada una puede ser pequeño, mediano o grande.</p>
-    </header>
-  </div>
-  <div class="scene" id="escScene">
-    <div class="sticky"><div class="wrap esc-in">
-      <div class="grid esc2">
-        <article><span class="rot">Escala objetual</span><h3 class="t-l">Frente al niño y al adulto</h3><p class="body">El tamaño del módulo comparado con el niño y el adulto.</p><svg class="esc-svg" viewBox="0 0 600 340" role="img" aria-label="Tres módulos de caño, pequeño, mediano y grande, comparados con la altura de un niño y de un adulto"><line x1="0" x2="600" y1="50" y2="50" class="ref"/><text x="600" y="42" text-anchor="end" class="vz">adulto</text><line x1="0" x2="600" y1="140" y2="140" class="ref"/><text x="600" y="132" text-anchor="end" class="vz">niño</text><image href="img/cy/l_petroleo.png" x="0" y="296" width="600" height="10" preserveAspectRatio="none" opacity=".55"/><g class="md" data-i="0"><path d="M150 300 V246 Q150 230 166 230 H214 Q230 230 230 246 V300" stroke="#FFC721"/><rect x="139" y="294" width="22" height="7" rx="2" class="pl"/><rect x="219" y="294" width="22" height="7" rx="2" class="pl"/></g><g class="md" data-i="1"><path d="M270 300 V194 Q270 178 286 178 H354 Q370 178 370 194 V300" stroke="#FF3D00"/><rect x="259" y="294" width="22" height="7" rx="2" class="pl"/><rect x="359" y="294" width="22" height="7" rx="2" class="pl"/></g><g class="md" data-i="2"><path d="M410 300 V126 Q410 110 426 110 H544 Q560 110 560 126 V300" stroke="#6E44FF"/><rect x="399" y="294" width="22" height="7" rx="2" class="pl"/><rect x="549" y="294" width="22" height="7" rx="2" class="pl"/></g></svg></article>
-        <article><span class="rot">Escala territorial</span><h3 class="t-l">A lo largo de la cuadra</h3><p class="body">Cuánto ocupa el juego a lo largo de la cuadra.</p><svg class="esc-svg" viewBox="0 0 600 340" role="img" aria-label="Una cuadra con sus casas: el juego pequeño ocupa un tramo corto de vereda, el mediano varios frentes y el grande casi toda la cuadra"><rect x="10" y="190" width="140" height="110" class="fa"/><rect x="20" y="212" width="26" height="36" class="w"/><rect x="67" y="212" width="26" height="36" class="w"/><rect x="114" y="212" width="26" height="36" class="w"/><rect x="150" y="150" width="140" height="150" class="fa"/><rect x="160" y="172" width="26" height="36" class="w"/><rect x="207" y="172" width="26" height="36" class="w"/><rect x="254" y="172" width="26" height="36" class="w"/><rect x="290" y="205" width="130" height="95" class="fa"/><rect x="310" y="227" width="26" height="36" class="w"/><rect x="374" y="227" width="26" height="36" class="w"/><rect x="420" y="165" width="170" height="135" class="fa"/><rect x="435" y="187" width="26" height="36" class="w"/><rect x="492" y="187" width="26" height="36" class="w"/><rect x="549" y="187" width="26" height="36" class="w"/><rect x="196" y="248" width="26" height="52" class="w"/><rect x="0" y="300" width="600" height="34" class="vd"/><image href="img/cy/l_petroleo.png" x="0" y="296" width="600" height="10" preserveAspectRatio="none" opacity=".55"/><g class="tr" data-i="0"><image href="img/cy/l_amarillo.png" x="30" y="308" width="100" height="20" preserveAspectRatio="none" class="bar"/><line x1="130" x2="130" y1="304" y2="332" class="tk"/></g><g class="tr" data-i="1"><image href="img/cy/l_naranja.png" x="30" y="308" width="250" height="20" preserveAspectRatio="none" class="bar"/><line x1="280" x2="280" y1="304" y2="332" class="tk"/></g><g class="tr" data-i="2"><image href="img/cy/l_violeta.png" x="30" y="308" width="540" height="20" preserveAspectRatio="none" class="bar"/><line x1="570" x2="570" y1="304" y2="332" class="tk"/></g></svg></article>
-      </div>
-      <div class="esc-sz" id="escSz" role="tablist" aria-label="Tamaño"><button role="tab" data-i="0" class="on">pequeña</button><button role="tab" data-i="1">mediana</button><button role="tab" data-i="2">grande</button><div class="say" aria-hidden="true"><img src="img/b_banana.png" alt=""><p class="dice" id="escDice">¡Bajá y crece!</p></div></div>
-    </div></div>
-  </div>
-</section>
 
 <!-- 05 · PROPUESTA · EL JUEGO EN EL CAMINO -->
 <section id="camino-ch" aria-label="El juego en el camino, de casa a la escuela">
   <div class="wrap">
     <header class="hd grid cam-hd">
-      <span class="rot hd-eb">La respuesta · el camino</span>
     </header>
   </div>
   <div class="cam-pin" id="camPin">
   <div class="wrap cam-title" id="camTitle"><h2 class="t-xl">El juego aparece en el <span class="mk u" data-c="rosa">camino.</span></h2></div>
   <div class="wrap"><div class="grid cam-par">
-      <div class="hd-w rv"><p class="lead">No hay un único recorrido. Los juegos se reparten por el barrio, en la pared, la reja, la ochava y el piso, y cualquier camino de todos los días puede cruzarse con uno. Se juega y se sigue caminando.</p></div>
+      <div class="hd-w rv"><p class="lead">No hay un único recorrido. Los juegos se reparten por el barrio y cualquier camino habitual puede cruzarse con uno de ellos.</p></div>
   </div></div>
   <div class="scene" id="camino">
     <div class="sticky">
       <div class="cam-top wrap grid">
-        <span class="rot">Un recorrido posible · los 14 juegos</span>
         <div class="cam-tramos rot" id="camTramos"></div>
         <div class="cam-cnt"><b id="camN">0</b><span class="rot">de <span id="camT">14</span> juegos</span></div>
       </div>
@@ -1077,17 +1084,17 @@ main > section{z-index:1}
   <div class="wrap">
     <header class="hd grid">
       <span class="rot hd-eb">Plaza · el nodo</span>
-      <h2 class="t-xl hd-t">Y cuando los caminos se cruzan, la <span class="mk o" data-c="violeta">plaza.</span></h2>
+      <h2 class="t-xl hd-t">Y cuando los caminos se cruzan, aparece la <span class="mk o" data-c="violeta" style="color:var(--rosa)">plaza.</span></h2>
     </header>
   </div>
   <div class="scene" id="esquema" style="margin-top:var(--row)">
     <div class="sticky wrap grid">
       <div class="esq-text">
-        <p class="body">En la calle, cada tipología aparece por separado. En la manzana de Ayacucho y Perón las cuatro se unen y forman la plaza: el nodo del sistema.</p>
+        <p class="body">En la calle, cada tipología aparece por separado. En la esquina de Ayacucho y Perón las cuatro se unen y el sistema cobra sentido: aparece la plaza de jugando.</p>
         <div class="esq-steps" id="esqSteps">
           <div><b>1</b><h3 class="t-m">Los caminos <span class="mk u" data-c="naranja">se cruzan.</span></h3><p>Desde las cuatro calles, los recorridos de todos los días llegan a la misma manzana.</p></div>
           <div><b>2</b><h3 class="t-m">Las <span class="mk o" data-c="celeste">4</span> tipologías se unen.</h3><p>Físico, exploración, ingenio y sensorial llegan cada una por su camino y se juntan en el centro.</p></div>
-          <div><b>3</b><h3 class="t-m">Y forman <span class="mk h" data-c="amarillo">la plaza.</span></h3><p>Una plaza con las cuatro tipologías juntas. Suma al sistema, no lo reemplaza.</p></div>
+          <div><b>3</b><h3 class="t-m">Y forman <span class="mk h" data-c="amarillo">la plaza.</span></h3><p>Una plaza para jugar con libertad.</p></div>
         </div>
         <div class="say rv" aria-hidden="true"><img src="img/b_violeta.png" alt=""><p class="dice">¡Acá se juntan todos!</p></div>
       </div>
@@ -1115,12 +1122,12 @@ main > section{z-index:1}
   </div>
   <div class="wrap"><div class="grid blk sen-txt">
     <div class="saw-t"><span class="rot">01 · Señalética</span><h3 class="t-l">En la calle.</h3></div>
-    <div class="sen-r rv"><p class="lead">El símbolo de la tipología sale de la pared, como un cartel de local, y se ve desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
+    <div class="sen-r rv"><p class="lead">El símbolo de la tipología sale de la pared, para que se vea en el camino y desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
     <div class="say" aria-hidden="true"><img src="img/b_trompeta.png" alt=""><p class="dice">¡Mirá, ahí hay un juego!</p></div></div>
   </div></div>
   <div class="scene" id="sen4">
     <div class="sticky"><div class="sen-split" id="senSplit">
-      <figure class="sq"><img src="img/sen_calle_v31.jpg" alt="Una cuadra de Balvanera: a lo lejos, el símbolo espiral violeta de Sensorial sale de la fachada"><figcaption><b>01</b> Desde la esquina, el símbolo se ve de lejos.</figcaption></figure>
+      <figure class="sq"><img src="img/sen_noche_v36.jpg" alt="Una cuadra de Balvanera de noche: el símbolo de la tipología sale de la fachada y se ve desde lejos"><figcaption><b>01</b> Desde la esquina, el símbolo se ve de lejos.</figcaption></figure>
       <figure class="sq"><img src="img/sen_brazo_v31.jpg" alt="Más cerca, el símbolo espiral violeta amurado a la fachada con su cartel Sensorial"><figcaption><b>02</b> Más cerca, el símbolo de la tipología.</figcaption></figure>
       <figure class="sq"><img src="img/sen_placa2.jpg" alt="Placa nube del juego Ta te tú con QR"><figcaption><b>03</b> La placa nube cuenta qué juego es.</figcaption></figure>
       <figure class="sq"><img src="img/sen_tateti_v31.jpg" alt="Cuatro niños juegan al Ta te tú en una pared de la vereda, con la placa nube del juego"><figcaption><b>04</b> El juego completo, en la pared.</figcaption></figure>
@@ -1137,7 +1144,7 @@ main > section{z-index:1}
       </div>
     </div></div>
     <div class="web-scene" id="webScene"><div class="grid blk saw" id="web">
-      <div class="saw-t"><span class="rot">03 · Web</span><h3 class="t-l">Entender para acompañar.</h3><p class="body">Soporte informativo y educativo para adultos: qué es el juego libre y el reglado, qué aporta cada juego y por qué la ciudad y los recorridos amplían el juego.</p><div class="web-ch" id="webCh" aria-hidden="true"><img class="wc-h" src="img/rc_corazon_rosa.png" alt=""><img class="wc-b" src="img/b_banana.png" alt=""><p class="dice">¡Vamos juntos!</p></div></div>
+      <div class="saw-t"><span class="rot">03 · Web</span><h3 class="t-l">Entender para acompañar.</h3><p class="body">Un soporte informativo y educativo para los adultos: crianza lúdica, juego libre, desarrollo infantil y el valor de cada juego del proyecto.</p><div class="web-ch" id="webCh" aria-hidden="true"><img class="wc-h" src="img/rc_corazon_rosa.png" alt=""><img class="wc-b" src="img/b_banana.png" alt=""><p class="dice">¡Vamos juntos!</p></div></div>
       <div class="laptop"><div class="browser"><div class="bar"><i></i><i></i><i></i><span>jugando.ar</span></div><div class="view"><img src="img/web2.jpg" alt="Web de jugando: Cada paso una nueva oportunidad para jugar, los juegos, el color y qué es jugar" id="webimg"></div></div><span class="lp-base" aria-hidden="true"></span></div>
     </div></div>
   </div>
@@ -1268,18 +1275,19 @@ main > section{z-index:1}
 <aside class="arg-strip" id="argStrip" role="dialog" aria-label="Piezas de jugando en 3D" aria-hidden="true">
   <button class="arg-x" type="button" aria-label="Cerrar">×</button>
   <div class="arg-hd"><span class="rot">Material · cómo se construye</span>
-    <div class="arg-caps" id="argCaps"><p class="on"><b>Argollas con bolita.</b> Una bolita recorre el túnel por toda la forma.</p><p><b>Argollas con textura.</b> Para recorrer con la mano.</p><p><b>El caño se pinta.</b> Acero galvanizado pintado, con dos texturas de agarre: estrías en espiral y puntitos.</p></div>
+    <div class="arg-caps" id="argCaps"><p class="on"><b>Argollas con bolita.</b> Una bolita recorre el túnel por toda la forma.</p><p><b>Argollas con textura.</b> Para recorrer con la mano.</p><p><b>El caño se pinta.</b> Acero galvanizado pintado, con dos texturas de agarre.</p></div>
   </div>
   <div class="arg-cv" id="argCv"></div>
   <div class="arg-steps" id="argSteps" role="tablist" aria-label="Piezas"><button class="on" type="button">Bolita</button><button type="button">Textura</button><button type="button">Caños</button></div>
 </aside>
 <script src="js/crayon.js"></script>
+<script src="js/mapav36.js"></script>
 <script src="js/glue.js"></script>
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv34.js"></script>
-<script type="module" src="js/argollasv35.js"></script>
+<script type="module" src="js/plaza3dv36.js"></script>
+<script type="module" src="js/argollasv36.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1302,10 +1310,10 @@ if(window.JG){ const g=JG.crayon($('#vGes'),'M40,110 C140,40 230,30 300,90 S420,
 const camH=()=>$('#camPin').style.setProperty('--camH',$('#camTitle').offsetHeight+'px'); camH(); addEventListener('resize',camH); document.fonts&&document.fonts.ready.then(camH);
 
 /* datos */
-const T={F:{n:'Físico',c:'#FFC721',sub:'Cuerpo en juego',d:'Equilibrio y movimiento: trepar, saltar, pasar por arriba y por abajo.',ico:'fisico'},
-E:{n:'Exploración',c:'#FF3D00',sub:'Creatividad en juego',d:'Girar, deslizar y combinar para probar qué pasa.',ico:'exploracion'},
+const T={F:{n:'Físico',c:'#FFC721',sub:'Cuerpo en juego',d:'Equilibrio y movimiento.',ico:'fisico'},
+E:{n:'Exploración',c:'#FF3D00',sub:'Creatividad en juego',d:'Girar, deslizar y combinar.',ico:'exploracion'},
 I:{n:'Ingenio',c:'#00C4FF',sub:'Cabeza en juego',d:'Memoria, estrategia y turnos.',ico:'ingenio'},
-S:{n:'Sensorial',c:'#6E44FF',sub:'Sentidos en juego',d:'Escuchar, mirar y tocar.',ico:'sensorial'}};
+S:{n:'Sensorial',c:'#6E44FF',sub:'Sentidos en juego',d:'Escuchar y tocar.',ico:'sensorial'}};
 const J=[['03','A ver si llego','F'],['08','Paso a paso','F'],['11','Seguí que llegás','F'],['13','Arriba y abajo','F'],['14','Paso a nivel','F'],['15','Trepa trepa','F'],
 ['01','Va y viene','E'],['05','Dalo vuelta','E'],['06','Gira gira','E'],['12','Banco loco','E'],['16','Dale color','E'],['17','Vuelta y vuelta','E'],['18','Por acá pasa','E'],
 ['02','¿Dónde está?','I'],['07','Ta te tú','I'],['04','¿Me escuchás?','S'],['10','Toca toca','S'],['20','¿Qué ves?','S']];
@@ -1328,7 +1336,7 @@ const counters=$$('[data-count]');let counted=false;
 let escCur=-1, escHold=0; const ESCD=['¡Bajá y crece!','¡Ya me llega!','¡Es más alto que yo!'];
 function setEsc(i){ if(i===escCur)return; escCur=i; $$('#escSz button').forEach((b,j)=>{b.classList.toggle('on',j===i);b.setAttribute('aria-selected',j===i);});
   $$('#escScene .md,#escScene .tr').forEach(g=>{const j=+g.dataset.i; g.classList.toggle('on',j===i); g.classList.toggle('past',j<i);});
-  const d=$('#escDice'); d.textContent=ESCD[i]; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); }
+  const d=$('#escDice'); if(!d)return; d.textContent=ESCD[i]; d.classList.remove('pop'); void d.offsetWidth; d.classList.add('pop'); }
 $$('#escSz button').forEach(b=>b.addEventListener('click',()=>{ setEsc(+b.dataset.i); escHold=1; clearTimeout(setEsc.t); setEsc.t=setTimeout(()=>escHold=0,2500); }));
 setEsc(0);
 $$('.cat').forEach(c=>c.addEventListener('click',()=>{const o=!c.classList.contains('open'); $$('.cat').forEach(x=>x.classList.remove('open')); c.classList.toggle('open',o);}));
@@ -1367,7 +1375,7 @@ const JG_ESQ=(()=>{ const sv=$('#esqFl'); if(!sv) return ()=>{}; const NS='http:
   const sc=$('#appScene'); if(sc) new IntersectionObserver(es=>pl(es[0].isIntersecting),{rootMargin:'200px'}).observe(sc); }
 function frame(){
   
-    if(lite()){ if(!escHold){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on','in')); JG_ESQ(1); return; }
+    if(lite()){ if(!escHold&&$('#escScene')){const p=inview($('#escScene'));setEsc(p<.4?0:(p<.6?1:2));} JG_HERO.update(JG_HERO.W); JG_CAM.update(JG_CAM.W); ws.forEach(w=>w.classList.add('on')); $$('#esqSteps > div').forEach(d=>d.classList.add('on','in')); JG_ESQ(1); return; }
   /* PORTADA */
   { const p=prog($('#hero')); JG_HERO.update(JG_HERO.W*map(p,.04,.9)); $('.hero-deco').style.transform=`translateY(${-p*60}px)`; }
   /* SCRUB */
@@ -1385,7 +1393,7 @@ function frame(){
     if(sv._w!==wpx){sv.style.width=wpx+'px';sv._w=wpx;} const max=Math.max(0,wpx-innerWidth); const q=map(p,.03,.97);
     sv.style.transform=`translateX(${-max*q}px)`; JG_CAM.update((max*q+innerWidth*(.25+.75*q))/s); }
   /* ESCALAS: al bajar se pasa de pequeña a mediana a grande */
-  { const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
+  if($('#escScene')){ const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
   /* AFICHES: recorrido horizontal */
   { const p=prog($('#afiches')); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
   /* ESQUEMA v31: por las 4 calles llegan las 4 tipologías, se juntan en la manzana del centro y de ahí nace la plaza 3D, que crece */

@@ -1,11 +1,12 @@
 /* jugando · los 14 juegos se arman a la vez, en una pantalla que se multiplica (modelos del Rhino de las autoras) */
 import * as THREE from './three/three.module.min.js';
 import {RoomEnvironment} from './three/RoomEnvironment.js';
+const RM={'#00C4FF':'#1AA2DE','#6E44FF':'#6238EC','#FF004F':'#EC0F4C','#FFC721':'#FAC020','#FF3D00':'#F5420E','#26ACE2':'#1AA2DE','#4BA3DA':'#1AA2DE'}; const rmc=h=>RM[String(h).toUpperCase()]||h;
 
 const scene0=document.getElementById('j3scene'), stage=document.getElementById('j3stage');
 const G=[['¿Dónde está?','I'],['Ta te tú','I'],['Por acá pasa','E'],['Dalo vuelta','E'],['Banco loco','E'],['Gira gira','E'],
   ['¿Me escuchás?','S'],['Toca toca','S'],['Va y viene','E'],['A ver si llego','F'],['Trepa trepa','F'],['Seguí que llegás','F'],['Paso a paso','F'],['Paso a nivel','F']];
-const TN={F:'Físico',E:'Exploración',I:'Ingenio',S:'Sensorial'}, TC={F:'#FFC721',E:'#FF3D00',I:'#00C4FF',S:'#6E44FF'};
+const TN={F:'Físico',E:'Exploración',I:'Ingenio',S:'Sensorial'}, TC={F:'#FFC721',E:'#FF3D00',I:'#1AA2DE',S:'#6E44FF'};
 // orden en que se suman a la pantalla (mezcla tipologías)
 const ORDER=[8,0,10,6,3,1,12,7,4,9,2,13,5,11];
 const SAY=['¡Mirá, se arman!','¡Uno más!','¡Y otro!','¡Cuántos juegos!','¡Ya casi!','¡Los 14 juntos!']; let lastSi=-1;
@@ -26,8 +27,8 @@ async function init(){
   const R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
   R.setPixelRatio(Math.min(1.75,devicePixelRatio)); R.outputColorSpace=THREE.SRGBColorSpace; R.toneMapping=THREE.NoToneMapping; R.setScissorTest(true); R.autoClear=false;
   const S=new THREE.Scene(); const pm=new THREE.PMREMGenerator(R); S.environment=pm.fromScene(new RoomEnvironment(),.04).texture; S.environmentIntensity=.12;
-  S.add(new THREE.HemisphereLight(0xffffff,0xe8dcc8,.45));
-  const sun=new THREE.DirectionalLight(0xffffff,.9); sun.position.set(-1.6,3.4,2.6); S.add(sun);
+  S.add(new THREE.HemisphereLight(0xffffff,0xd8cdb8,.4));
+  const sun=new THREE.DirectionalLight(0xfff6ea,1.0); sun.position.set(-1.6,3.4,2.6); S.add(sun);
   const cam=new THREE.PerspectiveCamera(24,1,.02,60);
   const U={value:0};
   const mat=new THREE.MeshStandardMaterial({vertexColors:true,roughness:.35,metalness:0,side:THREE.DoubleSide});
@@ -50,7 +51,7 @@ transformed=pv+(transformed-pv)*max(e,0.);`); };
     const g=new THREE.BufferGeometry();
     g.setAttribute('position',new THREE.BufferAttribute(P,3,true)); g.setAttribute('normal',new THREE.BufferAttribute(N,3,true)); g.setIndex(new THREE.BufferAttribute(I,1));
     const C=new Float32Array(nv*3), A=new Float32Array(nv*4), col=new THREE.Color();
-    const pc=d.parts.map(p=>col.setStyle(p[5]).toArray());
+    const pc=d.parts.map(p=>col.setStyle(rmc(p[5])).toArray());
     for(let v=0;v<nv;v++){ const p=d.parts[id[v]], c=pc[id[v]]; C.set(c,v*3); A[v*4]=p[0]*32767/32767; A[v*4]=p[0]; A[v*4+1]=p[3]; A[v*4+2]=p[2]; A[v*4+3]=p[4]; }
     // la posición se guarda normalizada (int16/32767): el pivote de cada pieza es su base, en las mismas unidades
     g.setAttribute('color',new THREE.BufferAttribute(C,3)); g.setAttribute('aCtr',new THREE.BufferAttribute(A,4));

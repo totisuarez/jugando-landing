@@ -103,7 +103,7 @@ function facade(par,x,w,h,G,kind){
   }
   if(kind==='persiana'){const px=x+w*.55;el('rect',{x:px,y:G-230,width:Math.min(220,w*.35),height:230,fill:'#FEF7EC',stroke:COL.P,'stroke-width':2},g);for(let yy=G-220;yy<G;yy+=16)L(`M${px},${yy} h${Math.min(220,w*.35)}`,{'stroke-width':1.2,opacity:.6});}
 }
-function tree(par,x,G){const g=el('g',{class:'tree'},par);el('path',{d:`M${x},${G} V${G-250} M${x},${G-170} l-40,-50 M${x},${G-200} l36,-42`,fill:'none',stroke:COL.P,'stroke-width':3},g);el('circle',{cx:x,cy:G-370,r:120,fill:'none',stroke:COL.P,'stroke-width':2.4},g);el('rect',{x:x-50,y:G,width:100,height:14,fill:'none',stroke:COL.P,'stroke-width':2},g);}
+function tree(par,x,G){const g=el('g',{class:'tree'},par);el('path',{d:`M${x-5},${G} C${x-3},${G-120} ${x-6},${G-200} ${x},${G-300} M${x+5},${G} C${x+4},${G-120} ${x+7},${G-200} ${x+2},${G-298} M${x},${G-190} q-20,-30 -46,-62 M${x+2},${G-220} q18,-24 40,-52`,fill:'none',stroke:COL.P,'stroke-width':3},g);{const cx=x,cy=G-380,n=10,R=104;let d='';for(let i=0;i<=n;i++){const a=-Math.PI/2+i/n*Math.PI*2+(i%2?.05:0),r=R*(i%3?1:.93),px=cx+Math.cos(a)*r*1.05,py=cy+Math.sin(a)*r;if(!i)d+=`M${px.toFixed(1)},${py.toFixed(1)}`;else d+=` A${(R*.36).toFixed(1)},${(R*.34).toFixed(1)} 0 0 1 ${px.toFixed(1)},${py.toFixed(1)}`;}el('path',{d,fill:'none',stroke:COL.P,'stroke-width':2.6,'stroke-linejoin':'round'},g);el('path',{d:`M${x-30},${G-330} q16,26 30,4 M${x+22},${G-410} q14,20 30,0 M${x-60},${G-420} q12,18 26,4`,fill:'none',stroke:COL.P,'stroke-width':2,'stroke-linecap':'round'},g);}el('rect',{x:x-50,y:G,width:100,height:14,fill:'none',stroke:COL.P,'stroke-width':2},g);}
 
 /* arma una calle: tramos con juegos, devuelve update(tipX) */
 function street(svg,cfg){
