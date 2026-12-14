@@ -942,6 +942,22 @@ main > section{z-index:1}
 .mv-bal{font-family:var(--f-voz);font-size:11px;fill:#FEF7EC}
 .mv-pl text,.mv-g text{font-family:var(--f-info);font-weight:500;font-size:4.4px;letter-spacing:.06em;fill:var(--petroleo);text-transform:uppercase}
 @media (max-width:900px){#mapaVerde{height:auto}#mapaVerde .sticky{position:relative;height:auto}.mv{height:auto}.mv-t,.mv-m{grid-column:1/-1}.mv-m{height:70vh}.mv-s{position:relative;transform:none;top:0;opacity:1}.mv-s+.mv-s{margin-top:30px}.mv-lg{position:relative;margin-top:24px}}
+
+/* v39 */
+.mv-m{position:relative}
+.mv-cap{position:absolute;top:4vh;right:0;color:var(--petroleo);opacity:0;z-index:2}
+.cond4{grid-template-columns:repeat(4,auto);justify-content:space-between}
+.pz-lv{align-items:flex-start;white-space:normal;width:clamp(260px,19vw,360px)}
+.pz-lv i{order:-1;margin-top:.7em;flex:none;width:28px}
+.pz-lv .rot{margin-top:.45em}
+.pz-tx{display:flex;flex-direction:column;gap:4px}
+.pz-tx b{font-weight:400}
+.pz-d{font-family:var(--f-info);font-size:clamp(12px,.78vw,15px);line-height:1.35;color:var(--petroleo)}
+#afiches .sticky{justify-content:center;align-items:flex-start}
+#afiches .sticky>.wrap{width:100%;box-sizing:border-box}
+#afiches .af-hd{margin-bottom:0;padding-top:0}
+.af-track img{height:min(54vh,calc((100vw - 2*var(--m))*.4))}
+@media (max-width:900px){.cond4{grid-template-columns:1fr 1fr}}
 </style>
 
 <main>
@@ -967,13 +983,13 @@ main > section{z-index:1}
         <p class="lead">En barrios densos como Balvanera hay poco verde y mucho tránsito. Los niños van siempre acompañados y casi no hay lugar para jugar sin un horario ni un destino. Pero todos los días caminan: a la escuela, a la plaza, a casa. Ese recorrido es el tiempo que el proyecto recupera.</p>
         <div class="mv-lg" aria-hidden="true"><span class="rot">Menor</span><i style="background:var(--violeta)"></i><i style="background:var(--rosa)"></i><i style="background:var(--amarillo)"></i><i style="background:var(--petroleo)"></i><span class="rot">Mayor</span><span class="rot mv-lg2">Verde por habitante, por comuna</span></div>
       </div>
-      <div class="mv-m" id="mvMap"></div>
+      <div class="mv-m" id="mvMap"><span class="rot mv-cap">Espacios verdes en Balvanera</span></div>
     </div>
   </div>
   <div class="scene" id="pregunta">
     <div class="sticky"><div class="wrap preg-c" id="pregC">
       <span class="rot">La pregunta del proyecto</span>
-      <h2 class="t-xl q-big">¿Y si el juego estuviera en el <span class="mk o" data-c="rosa" id="qMk">camino?</span></h2>
+      <h2 class="t-xl q-big">¿Y si el juego estuviera en el <span class="mk o" data-c="violeta" id="qMk" style="color:var(--rosa)">camino?</span></h2>
     </div></div>
   </div>
 </section>
@@ -1127,14 +1143,14 @@ main > section{z-index:1}
       <figure class="sq"><img src="img/sen_tateti_v31.jpg" alt="Cuatro niños juegan al Ta te tú en una pared de la vereda, con la placa nube del juego"><figcaption><b>04</b> El juego completo, en la pared.</figcaption></figure>
     </div></div>
   </div>
+  <div class="scene" id="afiches">
+    <div class="sticky">
   <div class="wrap">
-    <header class="hd grid">
+    <header class="hd grid af-hd">
       <span class="rot hd-eb">En la calle · afiches</span>
       <h2 class="t-xl hd-t">La identidad sale a la <span class="mk h" data-c="celeste">vereda.</span></h2>
     </header>
   </div>
-  <div class="scene" id="afiches">
-    <div class="sticky">
       <div class="af-track" id="afTrack">
         <figure><img src="img/af37_1.jpg" alt="Afiche frente a una escuela: Mirá. Agarrá. Trepá."></figure>
         <figure><img src="img/af37_2.jpg" alt="Afiche en una persiana: ¿Me escuchas? Hay sonidos por descubrir cerca de casa"></figure>
@@ -1275,13 +1291,13 @@ main > section{z-index:1}
   <div class="arg-steps" id="argSteps" role="tablist" aria-label="Piezas"><button class="on" type="button">Bolita</button><button type="button">Textura</button><button type="button">Caños</button></div>
 </aside>
 <script src="js/crayon.js"></script>
-<script src="js/mapav38.js"></script>
+<script src="js/mapav39.js"></script>
 <script src="js/glue.js"></script>
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv38.js"></script>
-<script type="module" src="js/argollasv38.js"></script>
+<script type="module" src="js/plaza3dv39.js"></script>
+<script type="module" src="js/argollasv39.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
