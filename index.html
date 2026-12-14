@@ -970,6 +970,20 @@ main > section{z-index:1}
 .say.in-cell .dice{font-size:clamp(20px,1.6vw,30px)}
 .pz-lv{font-size:clamp(19px,1.45vw,28px);width:clamp(300px,22vw,420px)}
 .pz-d{font-size:clamp(14px,.95vw,18px)}
+
+/* v42 */
+#afiches{height:460vh}
+.af-flap{position:absolute;left:0;top:0;bottom:0;width:min(46vw,calc(100vh*.8));z-index:5;margin:0;transform:translateX(-104%);box-shadow:18px 0 40px rgba(0,62,85,.18);border-radius:0 clamp(14px,1.2vw,24px) clamp(14px,1.2vw,24px) 0;overflow:hidden;background:var(--crema-2)}
+.af-flap img{width:100%;height:100%;object-fit:cover;display:block}
+.af-flap-t{position:absolute;left:clamp(24px,2.4vw,48px);top:clamp(28px,4vh,64px);margin:0;font-family:var(--f-voz);font-size:clamp(44px,4.6vw,92px);line-height:.95;color:#1AA2DE;opacity:0;transform:translateY(14px);transition:opacity .5s .15s,transform .5s .15s}
+.af-flap.on .af-flap-t{opacity:1;transform:none}
+.by6c{min-height:0;margin-top:14px;align-items:start}
+.by6c .dice{margin:0;text-align:center;font-size:clamp(18px,1.4vw,26px);min-height:1.3em}
+.web-ch{width:calc(var(--col)*.95)}
+.pz-lv i{order:3;margin-left:6px}
+.lk8 .lk{min-height:clamp(100px,6.5vw,125px);padding:clamp(14px,1.1vw,22px) clamp(22px,1.67vw,32px);gap:4px}
+.lk8 .lk .ar{top:clamp(12px,1vw,20px)}
+@media (max-width:900px){.af-flap{position:relative;width:100%;height:70vh;transform:none!important}.af-flap-t{opacity:1;transform:none}}
 </style>
 
 <main>
@@ -1160,14 +1174,14 @@ main > section{z-index:1}
   <div class="wrap">
     <header class="hd grid af-hd">
       <span class="rot hd-eb">En la calle · afiches</span>
-      <h2 class="t-xl hd-t">La identidad sale a la <span class="mk h" data-c="celeste">vereda.</span></h2>
+      <h2 class="t-xl hd-t">La invitación sale a la <span class="mk h" data-c="celeste">vereda.</span></h2>
     </header>
   </div>
+      <aside class="af-flap" id="afFlap" aria-label="El kit llega a las casas"><img src="img/caja_v42.jpg" alt="Caja de jugando, un kit para jugar en casa, abierta con el librito y las tarjetas"><p class="af-flap-t">y llega a<br>las casas.</p></aside>
       <div class="af-track" id="afTrack">
         <figure><img src="img/af37_1.jpg" alt="Afiche frente a una escuela: Mirá. Agarrá. Trepá."></figure>
         <figure><img src="img/af37_2.jpg" alt="Afiche en una persiana: ¿Me escuchas? Hay sonidos por descubrir cerca de casa"></figure>
         <figure><img src="img/af37_3.jpg" alt="Afiche en una esquina: Salgan a descubrir"></figure>
-        <figure><img src="img/af37_4.jpg" alt="Afiche angosto en una fachada amarilla: disco giratorio en una reja, ¡Escaneá!"></figure>
         <figure><img src="img/af37_5.jpg" alt="Afiche en una fachada terracota: disco giratorio naranja en una reja"></figure>
         <figure><img src="img/af37_6.jpg" alt="Afiche en una fachada de Balvanera: mano en una flor magenta, Mamá, papá, es importante"></figure>
       </div>
@@ -1231,7 +1245,7 @@ main > section{z-index:1}
     </div>
     <div class="grid blk bys">
       <div class="by" id="bichoRow"><span class="rot eb">Personajes · crayón real escaneado</span>
-        <div class="by6"><img src="img/b_celesteA.png" alt="Bicho celeste"><img src="img/b_amarillo.png" alt="Bicho amarillo"><img src="img/b_violeta.png" alt="Bicho violeta"><img src="img/b_banana.png" alt="Bicho banana"><img src="img/b_trompeta.png" alt="Bicho trompeta"><img src="img/b_rosa.png" alt="Bicho rosa"></div>
+        <div class="by6"><img src="img/b_celesteA.png" alt="Bicho celeste"><img src="img/b_amarillo.png" alt="Bicho amarillo"><img src="img/b_violeta.png" alt="Bicho violeta"><img src="img/b_banana.png" alt="Bicho banana"><img src="img/b_trompeta.png" alt="Bicho trompeta"><img src="img/b_rosa.png" alt="Bicho rosa"></div><div class="by6 by6c" aria-hidden="true"><p class="dice" data-t="¡Hola!" style="color:var(--celeste)"></p><p class="dice" data-t="¡A trepar!" style="color:#E0A800"></p><p class="dice" data-t="¡Girá!" style="color:var(--violeta)"></p><p class="dice" data-t="¡Vamos juntos!" style="color:var(--naranja)"></p><p class="dice" data-t="¡Escuchá!" style="color:var(--rosa)"></p><p class="dice" data-t="¡A jugar!" style="color:var(--petroleo)"></p></div>
         <p class="dice pill">¡Vení a jugar!</p></div>
     </div>
     </div>
@@ -1303,12 +1317,12 @@ main > section{z-index:1}
   <div class="arg-steps" id="argSteps" role="tablist" aria-label="Piezas"><button class="on" type="button">Bolita</button><button type="button">Textura</button><button type="button">Caños</button></div>
 </aside>
 <script src="js/crayon.js"></script>
-<script src="js/mapav39.js"></script>
+<script src="js/mapav42.js"></script>
 <script src="js/glue.js"></script>
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv40.js"></script>
+<script type="module" src="js/plaza3dv42.js"></script>
 <script type="module" src="js/argollasv39.js"></script>
 <script>
 (function(){
@@ -1417,7 +1431,7 @@ function frame(){
   /* ESCALAS: al bajar se pasa de pequeña a mediana a grande */
   if($('#escScene')){ const p=prog($('#escScene')); if(!escHold){ setEsc(p<.36?0:(p<.68?1:2)); } }
   /* AFICHES: recorrido horizontal */
-  { const p=prog($('#afiches')); const vk=$('#afiches .af-hd .mk'); if(vk) vk.classList.toggle('go',p>.03); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.96))}px)`; }
+  { const p=prog($('#afiches')); const vk=$('#afiches .af-hd .mk'); if(vk) vk.classList.toggle('go',p>.03); const tr=$('#afTrack'); const max=Math.max(0,tr.scrollWidth-innerWidth); tr.style.transform=`translateX(${-max*ease(map(p,.04,.7))}px)`; const fl=$('#afFlap'); if(fl){ const q=ease(map(p,.76,.9)); fl.style.transform=`translateX(${(q-1)*104}%)`; fl.classList.toggle('on',q>.6); } }
   /* ESQUEMA v31: por las 4 calles llegan las 4 tipologías, se juntan en la manzana del centro y de ahí nace la plaza 3D, que crece */
   { const p=prog($('#esquema')); JG_ESQ(p); }
   /* SEÑALÉTICA: las fotos se superponen, de lejos a cerca */
@@ -1440,7 +1454,7 @@ function frame(){
   /* PALETA */
   $$('#paleta .sw').forEach((d,i)=>{const p=inview($('#paleta')); d.style.transform=`translateY(${lerp(60,0,ease(map(p,.05+i*.03,.35+i*.03)))}%)`;});
   /* BICHOS: saltan de a uno */
-  { const p=inview($('#bichoRow')); $$('.by6 img').forEach((b,i)=>{const a=ease(map(p,.08+i*.04,.3+i*.04)); b.style.transform=`translateY(${lerp(80,0,a)}%) rotate(${Math.sin(p*12+i)*6*a}deg)`; b.style.opacity=a;}); }
+  { const p=inview($('#bichoRow')); $$('.by6c .dice').forEach((d,i)=>{ const t=d.dataset.t; const n=Math.round(t.length*map(p,.3+i*.05,.42+i*.05)); if(d.textContent.length!==n) d.textContent=t.slice(0,n); }); $$('.by6:not(.by6c) img').forEach((b,i)=>{const a=ease(map(p,.08+i*.04,.3+i*.04)); b.style.transform=`translateY(${lerp(80,0,a)}%) rotate(${Math.sin(p*12+i)*6*a}deg)`; b.style.opacity=a;}); }
 }
 let ticking=false;
 addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(()=>{frame();ticking=false;});}},{passive:true});
