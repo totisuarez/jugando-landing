@@ -150,7 +150,7 @@ function street(svg,cfg){
   });
   // camino de crayón
   const pathD=wig(0,W,G+22,9,Math.round(W/120));
-  const road=crayon(top,pathD,COL.R,22,{cls:'road'}); const roadPaths=[...road.querySelectorAll('path')];
+  const road=crayon(top,pathD,COL.R,22,{cls:'road'}); const roadPaths=[...road.querySelectorAll('path')]; if(cfg.sweep) road.style.display='none';
   let branch=null;
   if(cfg.branch){const bx=cfg.branch.after!=null?items[cfg.branch.after].x+items[cfg.branch.after].w+gap*.5:W*.5;
     const d=`M${bx},${G+22} C${bx+40},${G-200} ${bx+60},${420} ${bx+140},${300}`;
@@ -175,7 +175,7 @@ function street(svg,cfg){
           if(q>0&&q<1&&j.swP[0]){ const p=j.swP[0], L=p.getTotalLength(); pen=p.getPointAtLength(L*q); } } else if(q>0&&q<1&&j.swP[0]){ const p=j.swP[0]; pen=p.getPointAtLength(p.getTotalLength()*q); } }
       j.g.classList.toggle('on',on); j.a.classList.toggle('on',on); if(j.lab)j.lab.classList.toggle('on',on);});
     if(cfg.sweep&&window.JG_CRAYON){ if(!head){head=window.JG_CRAYON(top,2.6); head.classList.add('sw-pen');}
-      head.style.opacity=pen?1:0; if(pen)head.setAttribute('transform',`translate(${pen.x},${pen.y}) rotate(-58)`); }
+      if(pen)head.lp=pen; const vis=pen||(head.lp&&tip>0&&tip<W); head.style.opacity=vis?1:0; if(vis){const q=pen||head.lp; head.setAttribute('transform',`translate(${q.x},${q.y}) rotate(-58)`);} }
     if(branch){const on=tip>branch.x+20; branch.g.classList.toggle('on',on); branch.bub.classList.toggle('on',on);}
     if(walker){walker.setAttribute('x',tip-150); walker.style.transform=`translateY(${Math.sin(tip/38)*5}px)`;}
     const n=items.filter(j=>tip>j.x+j.w*.25).length; if(n!==last){last=n; if(cfg.onCount)cfg.onCount(n,items.length);}

@@ -103,7 +103,8 @@ function update(){
   if(!hp){ head.style.opacity=0; return; }
   // el crayón queda inclinado: el cuerpo va hacia atrás del trazo y un poco hacia arriba
   let bx=-hp[2], by=-hp[3]; const L=Math.hypot(bx,by)||1; bx/=L; by/=L; by-=1.1; const ang=Math.atan2(by,bx)*180/Math.PI;
-  head.style.opacity=1; head.setAttribute('transform',`translate(${hp[0].toFixed(1)},${hp[1].toFixed(1)}) rotate(${ang.toFixed(1)})`);
+  const cm=document.getElementById('camino'); let away=false; if(cm){ const r=cm.getBoundingClientRect(); away=r.top<innerHeight*.35&&r.bottom>innerHeight*.65; }
+  head.style.opacity=away?0:1; head.setAttribute('transform',`translate(${hp[0].toFixed(1)},${hp[1].toFixed(1)}) rotate(${ang.toFixed(1)})`);
 }
 let t=null; const later=()=>{clearTimeout(t);t=setTimeout(build,350);};
 addEventListener('scroll',()=>requestAnimationFrame(update),{passive:true});

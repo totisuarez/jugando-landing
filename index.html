@@ -853,6 +853,7 @@ main > section{z-index:1}
 .hero-say .hs2{right:calc(var(--m) + 1vw);max-width:15em;text-align:right;color:var(--violeta);animation-delay:3.4s}
 @keyframes hsay{to{opacity:1;transform:none}}
 #trazo .tz-head{transition:opacity .3s}
+.sw-pen{transition:opacity .3s}
 @media (max-width:900px){.hero-say .dice{bottom:calc(2.4vh + 16vw)}.hero-say .hs2{max-width:10em}}
 @media (prefers-reduced-motion:reduce){.tag.writing .tag-t{clip-path:none}.tag-pen{display:none}.hero-say .dice{opacity:1;transform:none}}
 
@@ -1115,9 +1116,8 @@ main > section{z-index:1}
     </header>
   </div>
   <div class="wrap"><div class="grid blk sen-txt">
-    <div class="saw-t"><span class="rot">01 · Señalética</span><h3 class="t-l">En la calle.</h3></div>
-    <div class="sen-r rv"><p class="lead">El símbolo de la tipología sale de la pared, para que se vea en el camino y desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
-    <div class="say" aria-hidden="true"><img src="img/b_trompeta.png" alt=""><p class="dice">¡Mirá, ahí hay un juego!</p></div></div>
+    <div class="saw-t"><span class="rot">01 · Señalética</span><h3 class="t-l">En la calle.</h3><p class="body">El símbolo de la tipología sale de la pared, para que se vea en el camino y desde lejos. Al lado de cada juego, una placa nube le cuenta al adulto qué juego es, de qué tipo y qué le aporta al niño.</p>
+    <div class="say rv" aria-hidden="true"><img src="img/b_trompeta.png" alt=""><p class="dice">¡Mirá, ahí hay un juego!</p></div></div>
   </div></div>
   <div class="scene" id="sen4">
     <div class="sticky"><div class="sen-split" id="senSplit">
@@ -1126,6 +1126,24 @@ main > section{z-index:1}
       <figure class="sq"><img src="img/sen_placa2.jpg" alt="Placa nube del juego Ta te tú con QR"><figcaption><b>03</b> La placa nube cuenta qué juego es.</figcaption></figure>
       <figure class="sq"><img src="img/sen_tateti_v31.jpg" alt="Cuatro niños juegan al Ta te tú en una pared de la vereda, con la placa nube del juego"><figcaption><b>04</b> El juego completo, en la pared.</figcaption></figure>
     </div></div>
+  </div>
+  <div class="wrap">
+    <header class="hd grid">
+      <span class="rot hd-eb">En la calle · afiches</span>
+      <h2 class="t-xl hd-t">La identidad sale a la <span class="mk h" data-c="celeste">vereda.</span></h2>
+    </header>
+  </div>
+  <div class="scene" id="afiches">
+    <div class="sticky">
+      <div class="af-track" id="afTrack">
+        <figure><img src="img/af37_1.jpg" alt="Afiche frente a una escuela: Mirá. Agarrá. Trepá."></figure>
+        <figure><img src="img/af37_2.jpg" alt="Afiche en una persiana: ¿Me escuchas? Hay sonidos por descubrir cerca de casa"></figure>
+        <figure><img src="img/af37_3.jpg" alt="Afiche en una esquina: Salgan a descubrir"></figure>
+        <figure><img src="img/af37_4.jpg" alt="Afiche angosto en una fachada amarilla: disco giratorio en una reja, ¡Escaneá!"></figure>
+        <figure><img src="img/af37_5.jpg" alt="Afiche en una fachada terracota: disco giratorio naranja en una reja"></figure>
+        <figure><img src="img/af37_6.jpg" alt="Afiche en una fachada de Balvanera: mano en una flor magenta, Mamá, papá, es importante"></figure>
+      </div>
+    </div>
   </div>
   <div class="wrap">
     <div class="app-scene" id="appScene"><div class="grid blk saw" id="app">
@@ -1189,24 +1207,6 @@ main > section{z-index:1}
         <p class="dice pill">¡Vení a jugar!</p></div>
     </div>
     </div>
-  <div class="wrap">
-    <header class="hd grid">
-      <span class="rot hd-eb">En la calle · afiches</span>
-      <h2 class="t-xl hd-t">La identidad sale a la <span class="mk h" data-c="celeste">vereda.</span></h2>
-    </header>
-  </div>
-  <div class="scene" id="afiches">
-    <div class="sticky">
-      <div class="af-track" id="afTrack">
-        <figure><img src="img/af37_1.jpg" alt="Afiche frente a una escuela: Mirá. Agarrá. Trepá."></figure>
-        <figure><img src="img/af37_2.jpg" alt="Afiche en una persiana: ¿Me escuchas? Hay sonidos por descubrir cerca de casa"></figure>
-        <figure><img src="img/af37_3.jpg" alt="Afiche en una esquina: Salgan a descubrir"></figure>
-        <figure><img src="img/af37_4.jpg" alt="Afiche angosto en una fachada amarilla: disco giratorio en una reja, ¡Escaneá!"></figure>
-        <figure><img src="img/af37_5.jpg" alt="Afiche en una fachada terracota: disco giratorio naranja en una reja"></figure>
-        <figure><img src="img/af37_6.jpg" alt="Afiche en una fachada de Balvanera: mano en una flor magenta, Mamá, papá, es importante"></figure>
-      </div>
-    </div>
-  </div>
 </section>
 
 
@@ -1275,13 +1275,13 @@ main > section{z-index:1}
   <div class="arg-steps" id="argSteps" role="tablist" aria-label="Piezas"><button class="on" type="button">Bolita</button><button type="button">Textura</button><button type="button">Caños</button></div>
 </aside>
 <script src="js/crayon.js"></script>
-<script src="js/mapav37.js"></script>
+<script src="js/mapav38.js"></script>
 <script src="js/glue.js"></script>
 <script src="js/trazo.js"></script>
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
-<script type="module" src="js/plaza3dv37.js"></script>
-<script type="module" src="js/argollasv37.js"></script>
+<script type="module" src="js/plaza3dv38.js"></script>
+<script type="module" src="js/argollasv38.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1315,7 +1315,7 @@ const ORDER=['F','E','I','S'];
 const FG={F:['#FFC721','#FF004F'],E:['#FF3D00','#003E55'],I:['#00C4FF','#6E44FF'],S:['#6E44FF','#FFC721']};
 const tg=$('#tipos');
 ORDER.forEach((k,i)=>{const t=T[k];const js=J.filter(j=>j[2]===k);
-  tg.insertAdjacentHTML('beforeend',`<article class="tc rv" style="--bg:${FG[k][0]};--fg:${FG[k][1]};--rd:${i*.1}s"><div class="tc-sym sym3d" data-k="${t.ico}"><span class="rot"><span>0${i+1}</span><span class="drag">arrastrá ↻</span></span><img src="img/sym_${t.ico}.png" alt="Símbolo ${t.n}"><canvas aria-label="Símbolo de ${t.n} en 3D: arrastrá para girarlo"></canvas></div><div class="tc-txt"><span class="rot">${t.sub}</span><h3 class="tc-n">${t.n}</h3><p class="small">${t.d}</p></div></article>`);});
+  tg.insertAdjacentHTML('beforeend',`<article class="tc rv" style="--bg:${FG[k][0]};--fg:${FG[k][1]};--rd:${i*.1}s"><div class="tc-sym sym3d" data-k="${t.ico}"><span class="rot"><span>0${i+1}</span></span><img src="img/sym_${t.ico}.png" alt="Símbolo ${t.n}"><canvas aria-label="Símbolo de ${t.n} en 3D: arrastrá para girarlo"></canvas></div><div class="tc-txt"><span class="rot">${t.sub}</span><h3 class="tc-n">${t.n}</h3><p class="small">${t.d}</p></div></article>`);});
 $$('#tipos .rv').forEach(e=>io.observe(e));
 const tgl=()=>document.body.classList.toggle('showgrid');
 addEventListener('keydown',e=>{if((e.key==='g'||e.key==='G')&&!e.metaKey&&!e.ctrlKey&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName))tgl();});
