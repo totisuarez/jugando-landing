@@ -1424,7 +1424,7 @@ function frame(){
   { const p=prog($('#sen4')), box=$('#senSplit'), W=box.clientWidth, H=box.clientHeight, gp=Math.max(10,W*.008);
     const n=p<.22?1:(p<.45?2:4); const L=n===1?[[0,0,1,1]]:n===2?[[0,0,.5,1],[.5,0,.5,1]]:[[0,0,.5,.5],[.5,0,.5,.5],[0,.5,.5,.5],[.5,.5,.5,.5]];
     if(n===4&&W>900){ const cap=34, ch=(H-gp)/2, ih=ch-cap, cw=Math.min((W-gp)/2, ih*1.5), xo=(W-(2*cw+gp))/2;
-      $$('#senSplit .sq').forEach((f,i)=>{ const im=f.querySelector('img'); const ar=(im.naturalWidth&&im.naturalHeight)?im.naturalWidth/im.naturalHeight:1.5; const w=Math.min(cw,ih*ar), hh=w/ar+cap;
+      $$('#senSplit .sq').forEach((f,i)=>{ const im=f.querySelector('img'); const ar=1.5; const w=cw, hh=w/ar+cap;
         const x=xo+(i%2?cw+gp:cw-w), y=(i>1?ch+gp:ch-hh); f.style.transform=`translate(${x}px,${y}px)`; f.style.width=w+'px'; f.style.height=hh+'px'; f.style.opacity=1; f.classList.add('fit'); }); } else {
     $$('#senSplit .sq').forEach(f=>f.classList.remove('fit'));
     $$('#senSplit .sq').forEach((f,i)=>{ const on=i<n; const t=on?L[i]:[i%2?.5:0,i>1?.5:0,.5,.5]; const [x,y,w,h]=[t[0],t[1],on?t[2]:t[2]*.6,on?t[3]:t[3]*.6]; f.style.transform=`translate(${x*W+(x?gp/2:0)}px,${y*H+(y?gp/2:0)}px)`; f.style.width=Math.max(0,w*W-(w<1?gp/2:0))+'px'; f.style.height=Math.max(0,h*H-(h<1?gp/2:0))+'px';
