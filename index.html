@@ -986,6 +986,21 @@ main > section{z-index:1}
 @media (max-width:900px){.af-flap{position:relative;width:100%;height:70vh;transform:none!important}.af-flap-t{opacity:1;transform:none}}
 /* v43 */
 .af-flap{left:auto;right:0;transform:translateX(104%);box-shadow:-18px 0 40px rgba(0,62,85,.18);border-radius:clamp(14px,1.2vw,24px) 0 0 clamp(14px,1.2vw,24px)}
+
+/* v49 · cierre: el logo se escribe */
+#fin{padding:clamp(80px,12vh,180px) 0 clamp(60px,10vh,140px)}
+.fin-w{display:grid;place-items:center}
+.fin-logo{position:relative;width:min(1100px,82vw)}
+.fin-logo svg{display:block;width:100%;height:auto;overflow:visible}
+.fin-logo text{font-family:var(--f-voz);font-size:250px;fill:var(--rosa);fill-opacity:0;stroke:var(--rosa);stroke-width:3;stroke-dasharray:1400;stroke-dashoffset:1400;stroke-linejoin:round}
+.fin-logo.go text{animation:finW 2.6s cubic-bezier(.45,.05,.35,1) forwards,finF .9s ease 2.1s forwards}
+@keyframes finW{to{stroke-dashoffset:0}}
+@keyframes finF{to{fill-opacity:1;stroke-width:0}}
+.fin-logo img{position:absolute;opacity:0;transform:translateY(30px) scale(.6);transform-origin:50% 100%;transition:opacity .5s,transform .7s cubic-bezier(.3,1.6,.5,1)}
+.fin-gus{left:44%;top:-12%;width:27%}
+.fin-pan{left:72%;top:-4%;width:20%;transition-delay:.25s!important}
+.fin-logo.go img{opacity:1;transform:none;transition-delay:2.6s}
+.fin-logo.go .fin-pan{transition-delay:2.95s!important}
 </style>
 
 <main>
@@ -1150,6 +1165,18 @@ main > section{z-index:1}
   </div>
 </section>
 
+<!-- 04 · AUDIOVISUAL -->
+<section id="video" aria-label="Audiovisual">
+  <div class="wrap v-ges" aria-hidden="true"><svg id="vGes" viewBox="0 0 1000 170" preserveAspectRatio="xMidYMid meet"></svg></div>
+  <div class="scene" id="vscene" style="height:220vh">
+    <div class="sticky" style="display:grid;place-items:center">
+      <div class="vframe" id="vframe">
+        <video src="video/jugando_v49.mp4" poster="img/video_poster_v49.jpg" controls playsinline preload="metadata" aria-label="Audiovisual de jugando: un día en Balvanera"></video>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- 10 · SEÑALÉTICA · APP · WEB -->
 <section id="senal" aria-label="Señalética, app y web">
   <div class="wrap">
@@ -1254,16 +1281,12 @@ main > section{z-index:1}
 </section>
 
 
-<!-- 04 · AUDIOVISUAL -->
-<section id="video" aria-label="Audiovisual">
-  <div class="wrap v-ges" aria-hidden="true"><svg id="vGes" viewBox="0 0 1000 170" preserveAspectRatio="xMidYMid meet"></svg></div>
-  <div class="scene" id="vscene" style="height:220vh">
-    <div class="sticky" style="display:grid;place-items:center">
-      <div class="vframe" id="vframe">
-        <video src="video/jugando_v45.mp4" poster="img/video_poster_v45.jpg" controls playsinline preload="metadata" aria-label="Audiovisual de jugando: un día en Balvanera"></video>
-      </div>
-    </div>
-  </div>
+<!-- 14 · CIERRE · LOGO -->
+<section id="fin" aria-label="jugando">
+  <div class="wrap fin-w"><div class="fin-logo" id="finLogo" role="img" aria-label="jugando">
+    <svg viewBox="0 0 1000 300" aria-hidden="true"><text x="500" y="232" text-anchor="middle">jugando</text></svg>
+    <img class="fin-gus" src="img/b_gusano.png" alt=""><img class="fin-pan" src="img/b_pan.png" alt="">
+  </div></div>
 </section>
 
 <!-- 13 · MATERIAL · LINKS -->
@@ -1313,10 +1336,10 @@ main > section{z-index:1}
 <aside class="arg-strip" id="argStrip" role="dialog" aria-label="Piezas de jugando en 3D" aria-hidden="true">
   <button class="arg-x" type="button" aria-label="Cerrar">×</button>
   <div class="arg-hd"><span class="rot">Material · cómo se construye</span>
-    <div class="arg-caps" id="argCaps"><p class="on"><b>Argollas con bolita.</b> Una bolita recorre el túnel por toda la forma.</p><p><b>Argollas con textura.</b> Para recorrer con la mano.</p><p><b>El caño se pinta.</b> Acero galvanizado pintado, con dos texturas de agarre.</p></div>
+    <div class="arg-caps" id="argCaps"><p class="on"><b>El caño se pinta.</b> Acero galvanizado pintado, con dos texturas de agarre.</p><p><b>Argollas con bolita.</b> Una bolita recorre el túnel por toda la forma.</p><p><b>Argollas con textura.</b> Para recorrer con la mano.</p></div>
   </div>
   <div class="arg-cv" id="argCv"></div>
-  <div class="arg-steps" id="argSteps" role="tablist" aria-label="Piezas"><button class="on" type="button">Bolita</button><button type="button">Textura</button><button type="button">Caños</button></div>
+  <div class="arg-steps" id="argSteps" role="tablist" aria-label="Piezas"><button class="on" type="button">Caños</button><button type="button">Bolita</button><button type="button">Textura</button></div>
 </aside>
 <script src="js/crayon.js"></script>
 <script src="js/mapav42.js"></script>
@@ -1325,7 +1348,7 @@ main > section{z-index:1}
 <script type="module" src="js/sym3d.js"></script>
 <script type="module" src="js/g3dgrid.js"></script>
 <script type="module" src="js/plaza3dv43.js"></script>
-<script type="module" src="js/argollasv39.js"></script>
+<script type="module" src="js/argollasv49.js"></script>
 <script>
 (function(){
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1340,6 +1363,7 @@ $$('.mk').forEach(m=>{const c=m.dataset.c||'rosa'; m.style.setProperty('--img',`
 $$('.cam-pin .mk').forEach(m=>m.classList.add('in'));
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{rootMargin:'0px 0px -18% 0px'});
 $$('.ch,.hd,.rv').forEach(e=>io.observe(e));
+{ const fl=document.getElementById('finLogo'); if(fl){ const o=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ fl.classList.add('go'); o.disconnect(); } },{threshold:.5}); o.observe(fl); } }
 
 
 /* gesto de crayón sobre el video */

@@ -42,7 +42,7 @@ let pieces=[], head=null, lastKey='', G=null, PINS=[];
 // tramos en que la página no baja: [inicio, fin] en scrollY
 const E=s=>{let e=s; for(const [a,b] of PINS) e-=Math.max(0,Math.min(s,b)-a); return e;};
 const C=y=>{let c=y; for(const [a,b] of PINS) c-=Math.max(0,Math.min(y,b)-a); return c;};
-const IDS=['problema','juegos3d','propuesta','usuarios','sistema','escalas','camino-ch','plaza','senal','kit','video','links'];
+const IDS=['problema','juegos3d','propuesta','usuarios','sistema','escalas','camino-ch','plaza','senal','kit','video','fin','links'];
 let sd=11; const rnd=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646;};
 
 function build(){
@@ -59,7 +59,7 @@ function build(){
   const lo=Math.min(14,m*.12), hi=m-16; // el trazo vive en el margen, por fuera del texto
   const side=s=>s?[W-hi,W-lo]:[lo,hi];
   const mtop=main.getBoundingClientRect().top+scrollY;
-  const secs=IDS.map(id=>document.getElementById(id)).filter(Boolean).map(s=>{const r0=s.getBoundingClientRect(); const r={top:C(r0.top+scrollY)-scrollY+mtop-mtopC,bottom:C(r0.bottom+scrollY)-scrollY+mtop-mtopC};const hd=s.firstElementChild&&s.firstElementChild.querySelector&&s.firstElementChild.querySelector(':scope > header.hd');return {t:r.top+scrollY-mtop,b:r.bottom+scrollY-mtop,open:!!hd};});
+  const secs=IDS.map(id=>document.getElementById(id)).filter(Boolean).sort((a,b)=>(a.compareDocumentPosition(b)&2)?1:-1).map(s=>{const r0=s.getBoundingClientRect(); const r={top:C(r0.top+scrollY)-scrollY+mtop-mtopC,bottom:C(r0.bottom+scrollY)-scrollY+mtop-mtopC};const hd=s.firstElementChild&&s.firstElementChild.querySelector&&s.firstElementChild.querySelector(':scope > header.hd');return {t:r.top+scrollY-mtop,b:r.bottom+scrollY-mtop,open:!!hd};});
   const P=[]; let sdx=0; let [a,b]=side(0); let x=(a+b)/2, y=Math.max(0,(secs[0]?secs[0].t:0)+40);
   P.push(`M${W*.47},${y-40} C${W*.3},${y-30} ${x+90},${y-10} ${x},${y+120}`); y+=120;
   // tramo suelto: curvas de período variable que se mecen de un borde al otro del margen, a veces un rulito
